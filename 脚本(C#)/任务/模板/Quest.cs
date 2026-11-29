@@ -1,5 +1,7 @@
 using Battle;
 using Card;
+using Godot;
+using Pack;
 using Play;
 using Quest.String;
 using System;
@@ -48,10 +50,10 @@ public abstract class Quest : IBattleHook
         Title = str.Title;
         Description = str.Description;
         Flavor = str.Flavor;
-        RewardText = str.RewardDes;
         Rewards = str.Rewards;
         Camp = str.Camp;
         Type = str.Type;
+        Rank = str.Rank;
     }
 
     /// <summary>
@@ -99,6 +101,11 @@ public abstract class Quest : IBattleHook
     public uint Id { get; }
 
     /// <summary>
+    /// Gets the rank.
+    /// </summary>
+    public int Rank { get; }
+
+    /// <summary>
     /// 名称
     /// </summary>
     public string Title { get; }
@@ -112,11 +119,6 @@ public abstract class Quest : IBattleHook
     /// 特别描述(支持与 <see cref="Description"/> 相同的关键字语法)
     /// </summary>
     public string Flavor { get; }
-
-    /// <summary>
-    /// 奖励描述(仅用于 UI 显示的文本，支持与 <see cref="Description"/> 相同的关键字语法)
-    /// </summary>
-    public string RewardText { get; }
 
     /// <summary>
     /// 阵营(null 表示无阵营任务)
@@ -258,5 +260,41 @@ public abstract class Quest : IBattleHook
             if (_owner.IsCompleted) return;
             _condition.TryAdvance(hookedTiming, card, parameters);
         }
+    }
+}
+
+public static class QuestExtension
+{
+    public static Texture2D Board(this Quest quest)
+    {
+        if (quest.Type == QuestType.Normal || quest.Type == QuestType.Daily)
+        {
+            if (quest.Rank.In(1, 10))
+            {
+                return "res://素材/ui/任务/QuestBoardWood.png".Load<Texture2D>();
+
+            }
+            else if (quest.Rank.In(11, 20))
+            {
+                return "res://素材/ui/任务/QuestBoardClue.png".Load<Texture2D>();
+            }
+            else if (quest.Rank.In(21, 30))
+            {
+                return "res://素材/ui/任务/QuestBoardIron.png".Load<Texture2D>();
+            }
+            else if (quest.Rank.In(31, 40))
+            {
+                return "res://素材/ui/任务/QuestBoardDiamond.png".Load<Texture2D>();
+            }
+            else
+            {
+                return "res://素材/ui/任务/QuestBoardLegend.png".Load<Texture2D>();
+            }
+        }
+        return quest.Type switch
+        {
+            QuestType.Hero => "res://素材/ui/任务/QuestBoardLegend.png".Load<Texture2D>(),
+            _ => "res://素材/ui/任务/QuestBoardWood.png".Load<Texture2D>()
+        };
     }
 }

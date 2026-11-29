@@ -11,7 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://n8d7v68l4e5y" path="res://素材/ui/段位/frame_0.png" id="4_xqkfi"]
 [ext_resource type="Script" uid="uid://djw2uav0wcgkd" path="res://脚本(C#)/辅助类/MinimumHFlowContainer.cs" id="5_g8d3h"]
 [ext_resource type="Script" uid="uid://bcd08d064sm24" path="res://脚本(C#)/辅助类/MinimumVFlowContainer.cs" id="6_a3nih"]
-[ext_resource type="Texture2D" uid="uid://ddh53raukwl2s" path="res://素材/ui/任务/底边.png" id="6_c84qc"]
+[ext_resource type="Texture2D" path="res://素材/ui/任务/底边.png" id="6_c84qc"]
 [ext_resource type="PackedScene" uid="uid://c818mqun8ep53" path="res://场景(C#)/任务描述.tscn" id="6_eiv5o"]
 [ext_resource type="PackedScene" uid="uid://bhwbw81o6gl03" path="res://场景(C#)/任务页.tscn" id="7_mh3l0"]
 [ext_resource type="FontFile" uid="uid://badjjkcoivak" path="res://素材/字体/CAFLT___.ttf" id="10_qehtt"]
@@ -258,7 +258,7 @@ vertical_alignment = 1
 offset_left = 802.0
 offset_top = 255.0
 offset_right = 1247.0
-offset_bottom = 308.0
+offset_bottom = 371.1111
 theme_override_colors/default_color = Color(1, 1, 1, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 2
@@ -269,51 +269,7 @@ theme_override_font_sizes/bold_font_size = 34
 theme_override_font_sizes/bold_italics_font_size = 34
 theme_override_font_sizes/italics_font_size = 34
 theme_override_font_sizes/mono_font_size = 34
-text = "让英雄看看"
-scroll_active = false
-horizontal_alignment = 1
-vertical_alignment = 1
-script = ExtResource("14_xqkfi")
-metadata/_custom_type_script = "uid://h2i6yqcy4wfu"
-
-[node name="副描述2" type="RichTextLabel" parent="Node2D" unique_id=1855694039]
-offset_left = 802.0
-offset_top = 292.0
-offset_right = 1247.0
-offset_bottom = 345.0
-theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_offset_x = 2
-theme_override_constants/shadow_offset_y = 2
-theme_override_fonts/normal_font = ExtResource("10_qehtt")
-theme_override_font_sizes/normal_font_size = 34
-theme_override_font_sizes/bold_font_size = 34
-theme_override_font_sizes/bold_italics_font_size = 34
-theme_override_font_sizes/italics_font_size = 34
-theme_override_font_sizes/mono_font_size = 34
-text = "让英雄看看"
-scroll_active = false
-horizontal_alignment = 1
-vertical_alignment = 1
-script = ExtResource("14_xqkfi")
-metadata/_custom_type_script = "uid://h2i6yqcy4wfu"
-
-[node name="副描述3" type="RichTextLabel" parent="Node2D" unique_id=882799947]
-offset_left = 802.0
-offset_top = 329.0
-offset_right = 1247.0
-offset_bottom = 382.0
-theme_override_colors/default_color = Color(1, 1, 1, 1)
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_offset_x = 2
-theme_override_constants/shadow_offset_y = 2
-theme_override_fonts/normal_font = ExtResource("10_qehtt")
-theme_override_font_sizes/normal_font_size = 34
-theme_override_font_sizes/bold_font_size = 34
-theme_override_font_sizes/bold_italics_font_size = 34
-theme_override_font_sizes/italics_font_size = 34
-theme_override_font_sizes/mono_font_size = 34
-text = "让英雄看看"
+text = "让英雄看看你的水平"
 scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1

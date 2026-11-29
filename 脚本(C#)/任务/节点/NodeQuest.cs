@@ -12,4 +12,5 @@ namespace Quest;
 public partial class NodeQuest : Control
 {
     private static readonly PackedScene Scene = "res://场景(C#)/任务便签.tscn".Load<PackedScene>();
+
 }

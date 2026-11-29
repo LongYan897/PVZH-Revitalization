@@ -13,7 +13,6 @@ namespace Quest.String;
 ///     名称    : 使用 "Title" 当作 Json 的键<br/>
 ///     描述    : 使用 "Description" 或 "Des" 当作 Json 的键<br/>
 ///     特别描述 : 使用 "Flavor" 当作 Json 的键<br/>
-///     奖励描述 : 使用 "Reward" 当作 Json 的键(仅用于 UI 显示的文本)<br/>
 ///     奖励列表 : 使用 "Rewards" 当作 Json 的键(结构化奖励，用 <see cref="Reward"/> 表示)，值是列表，每个元素包含:<br/>
 ///         Type   : 奖励类型，字符串，取值 Gem / Spark / Ticket / Card / Hero<br/>
 ///         Amount : 数量，整数，Card 为张数，其余为数值，缺省 1<br/>
@@ -43,7 +42,6 @@ namespace Quest.String;
 ///         "DamageAndKillQuest.Id": 2,<br/>
 ///         "DamageAndKillQuest.Title": "造成伤害并击杀单位",<br/>
 ///         "DamageAndKillQuest.Des": "造成 =伤害={N} 点伤害，并击杀 =击杀={N} 个单位。",<br/>
-///         "DamageAndKillQuest.Reward": "获得 =金币={N} 宝石与一张豌豆射手。",<br/>
 ///         "DamageAndKillQuest.Rewards": [<br/>
 ///             { "Type": "Gem",    "Amount": 10 },<br/>
 ///             { "Type": "Spark",  "Amount": 100 },<br/>
@@ -78,11 +76,6 @@ public class QuestString
     /// 特别描述
     /// </summary>
     public string Flavor { get; private set; }
-
-    /// <summary>
-    /// 奖励描述(仅用于 UI 显示的文本)
-    /// </summary>
-    public string RewardDes { get; private set; }
 
     /// <summary>
     /// 结构化奖励列表(用于实际发放)
@@ -132,10 +125,6 @@ public class QuestString
         if (GetData(questTitle, "Flavor").VariantType != Variant.Type.Nil)
         {
             questString.Flavor = GetData(questTitle, "Flavor").AsString();
-        }
-        if (GetData(questTitle, "Reward").VariantType != Variant.Type.Nil)
-        {
-            questString.RewardDes = GetData(questTitle, "Reward").AsString();
         }
         if (GetData(questTitle, "Camp").VariantType != Variant.Type.Nil)
         {
