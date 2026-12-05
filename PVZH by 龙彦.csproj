@@ -20,7 +20,6 @@
 	  <None Remove="数据%28C#%29\quests.json" />
 	</ItemGroup>
 	<ItemGroup>
-	  <Content Include="数据%28C#%29\playerAsset.json" />
 	  <Content Include="数据(C#)\quests.json" />
 	</ItemGroup>
 	<ItemGroup>

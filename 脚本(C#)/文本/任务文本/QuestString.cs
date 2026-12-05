@@ -1,7 +1,7 @@
 using Card;
 using Godot;
 using Godot.Collections;
-using Play;
+using Rewards;
 using System;
 using System.Collections.Generic;
 
@@ -11,7 +11,6 @@ namespace Quest.String;
 /// 专门为任务文本制作的类<br/>
 /// 可以自动从 Json 文本中提取任务基础信息，统一使用 "任务名.对应的键" (这里的任务名称指的是"任务对应类的名称"):<br/>
 ///     名称    : 使用 "Title" 当作 Json 的键<br/>
-///     描述    : 使用 "Description" 或 "Des" 当作 Json 的键<br/>
 ///     特别描述 : 使用 "Flavor" 当作 Json 的键<br/>
 ///     奖励列表 : 使用 "Rewards" 当作 Json 的键(结构化奖励，用 <see cref="Reward"/> 表示)，值是列表，每个元素包含:<br/>
 ///         Type   : 奖励类型，字符串，取值 Gem / Spark / Ticket / Card / Hero<br/>
@@ -20,6 +19,7 @@ namespace Quest.String;
 ///     序列化代码 : 使用 "Id" 当作 Json 的键<br/>
 ///     阵营 : 使用 "Camp" 当作 Json 的键 如果值是非 "植物/plant/Plant" 或 "僵尸/zombie/Zombie" 默认是无阵营任务<br/>
 ///     类别 : 使用 "Type" 当作 Json 的键 可以是字符串或数组，取值 Normal / Daily / Event / Story / Tutorial(支持中英文)<br/>
+///     +++英雄 : 使用 "Hero" 当作 Json 的键 如果是继承自HeroQuest的Quest会寻找这个<br/>
 ///     <br/>
 ///     注意：本类只负责任务元数据；任务目标(Condition)完全由 Quest 子类自己构造，JSON 不参与。<br/>
 ///     <br/>
@@ -27,7 +27,7 @@ namespace Quest.String;
 ///         描述(Description/Des)、特别描述(Flavor)、奖励描述(Reward) 共用同一套关键字系统：<br/>
 ///         文本中使用 _XXX_ 可以实现原版下划线功能 例如召唤<br/>
 ///         文本中使用 =XXX= 可以实现图标显示 例如致命 必中<br/>
-///         文本中使用 =XXX={N} 可以实现带数字的图标显示 例如 =生命值={2} 显示 获得+2(生命图标)<br/>
+///         文本中使用 =XXX={N} 可以实现带数字的图标显示 例如 =生命值={2} 显示 2(生命图标)<br/>
 ///         文本中使用 $XXX$ 可以实现标签(绿色下划线)<br/>
 ///         文本中使用 _#ABC#XXX_ 或者 _&amp;ABC&amp;XXX_ 可以实现修改参数对应区域注册的 {#/&amp;:n} 例如 注册了 融合 => "在这个单位上打出{#/&amp;:n}来使用此能力。" 然后写 _&amp;僵尸&amp;融合_ 显示 (url)僵尸融合 点击后显示 在这个单位上打出僵尸来使用此能力。<br/>
 ///         文本中使用 _XXX#ABC#_ 或者 _XXX&amp;ABC&amp;_ 可以实现修改参数对应区域注册的 {#/&amp;:x} 例如 注册了 融合 => "在这个单位上打出{#/&amp;:x}来使用此能力。" 然后写 _融合&amp;2&amp;_ 显示 (url)融合2 点击后显示 在这个单位上打出2来使用此能力。<br/>
@@ -66,11 +66,6 @@ public class QuestString
     /// 名称
     /// </summary>
     public string Title { get; private set; }
-
-    /// <summary>
-    /// 描述
-    /// </summary>
-    public string Description { get; private set; }
 
     /// <summary>
     /// 特别描述
@@ -113,14 +108,6 @@ public class QuestString
         if (GetData(questTitle, "Title").VariantType != Variant.Type.Nil)
         {
             questString.Title = GetData(questTitle, "Title").AsString();
-        }
-        if (GetData(questTitle, "Des").VariantType != Variant.Type.Nil)
-        {
-            questString.Description = GetData(questTitle, "Des").AsString();
-        }
-        if (GetData(questTitle, "Description").VariantType != Variant.Type.Nil)
-        {
-            questString.Description = GetData(questTitle, "Description").AsString();
         }
         if (GetData(questTitle, "Flavor").VariantType != Variant.Type.Nil)
         {
@@ -217,6 +204,7 @@ public class QuestString
         "normal" or "常驻" => QuestType.Normal,
         "daily" or "日常" => QuestType.Daily,
         "event" or "活动" => QuestType.Event,
+        "special" or "特殊" => QuestType.Special,
         "hero" or "英雄" => QuestType.Hero,
         "tutorial" or "教程" => QuestType.Tutorial,
         _ => QuestType.None

@@ -48,7 +48,7 @@ public partial class OpeningCardList : Node2D
 
     private void FitToViewport()
     {
-        if (GetParent() is Control) return; 
+        if (GetParent() is Control) return;
 
         Vector2 vp = GetViewportRect().Size;
         if (Mathf.IsEqualApprox(vp.X, 1280f) && Mathf.IsEqualApprox(vp.Y, 720f)) return;

@@ -11,7 +11,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace Phrases;
 
@@ -138,7 +137,7 @@ public static class PhraseManager
             Phrase.Fight => $"{entr}{ext}MoveAttackTurn",
             Phrase.Zombie => $"{entr}StartZombieTurn",
             _ => ""
-        }),test ? TestBattleSubMenuScene.Hint(Phrase) : BattleSubMenuScene.Hint(Phrase));
+        }), test ? TestBattleSubMenuScene.Hint(Phrase) : BattleSubMenuScene.Hint(Phrase));
         if (Phrase == Phrase.Zombie && isAuto)
         {
             isTurnCostNotEnough = false;

@@ -10,7 +10,7 @@ public class Firefighter : FighterCardModel
     public override bool FriendTarget => true;
     private class FirefighterBuff : Buff
     {
-        public override Timing[] Timings => [Timing.WhenRevealed,Timing.BuffApply];
+        public override Timing[] Timings => [Timing.WhenRevealed, Timing.BuffApply];
         public override bool IsTransferable => false;
         public override async Task OnTiming(Timing timing, CardModel card, params object[] parameters)
         {
@@ -41,7 +41,7 @@ public class Firefighter : FighterCardModel
                     if ((CardModel)parameters[1] is FighterCardModel fighter && fighter.Camp.Zombie() && (CardCmd.GetBehindRoad(model.Road).Contains(fighter.Road) || fighter == model))
                     {
                         await model.PlayFighterAnimationTask("special1");
-                        await model.RemoveBuff((Buff)parameters[0],Variable.VariableReason.Zombie | Variable.VariableReason.Fighter,true);
+                        await model.RemoveBuff((Buff)parameters[0], Variable.VariableReason.Zombie | Variable.VariableReason.Fighter, true);
                     }
                 }
             }

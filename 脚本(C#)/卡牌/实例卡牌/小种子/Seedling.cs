@@ -2,7 +2,6 @@ using Card.Cmd;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace Card;
@@ -17,8 +16,8 @@ public class Seedling : FighterCardModel
         {
             if (card is FighterCardModel fighter)
             {
-                Func<CardModel,bool> filter = (CardModel c) => c is FighterCardModel fighterCard && fighterCard.Camp.Plant() && fighterCard.Cost.Current <= fighter.GetSignInt("Sun");
-                var tg = CardCmd.RandomCard((filter,1)).FirstOrDefault() as FighterCardModel;
+                Func<CardModel, bool> filter = (CardModel c) => c is FighterCardModel fighterCard && fighterCard.Camp.Plant() && fighterCard.Cost.Current <= fighter.GetSignInt("Sun");
+                var tg = CardCmd.RandomCard((filter, 1)).FirstOrDefault() as FighterCardModel;
                 await fighter.PlayFighterAnimationTask("special");
                 await fighter.TransformMe(tg);
             }

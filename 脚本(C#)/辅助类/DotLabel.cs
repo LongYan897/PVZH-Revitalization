@@ -9,8 +9,29 @@ namespace Pack;
 public partial class DotLabel : Label
 {
     private static readonly Regex IntSegmentRegex =
-        new Regex(@"(?<!\d)-?\d+", RegexOptions.Compiled);
+    new Regex(@"(?<![\d,])-?(?:\d{1,3}(?:,\d{3})+|\d+)(?![\d,])",
+              RegexOptions.Compiled);
 
+    private static string Normalize(string raw)
+    {
+        if (string.IsNullOrWhiteSpace(raw))
+            return new DotInt(0).ToString();
+
+        return IntSegmentRegex.Replace(raw, match =>
+        {
+            string numberText = match.Value.Replace(",", "");
+
+            if (long.TryParse(numberText,
+                              NumberStyles.Integer,
+                              CultureInfo.InvariantCulture,
+                              out long value))
+            {
+                return new DotInt(value).ToString();
+            }
+
+            return match.Value;
+        });
+    }
     public event Action<string> TextChanged;
 
     [Export]
@@ -63,23 +84,5 @@ public partial class DotLabel : Label
             TextChanged?.Invoke(formatted);
             NotifyPropertyListChanged();
         }
-    }
-
-    private static string Normalize(string raw)
-    {
-        if (string.IsNullOrWhiteSpace(raw))
-            return new DotInt(0).ToString();
-
-        return IntSegmentRegex.Replace(raw, match =>
-        {
-            if (int.TryParse(match.Value,
-                             NumberStyles.Integer,
-                             CultureInfo.InvariantCulture,
-                             out int value))
-            {
-                return new DotInt(value).ToString();
-            }
-            return match.Value;
-        });
     }
 }

@@ -4,9 +4,9 @@ using Card.Cmd;
 using Card.Pack;
 using Controller.WavPlay;
 using Godot;
-using Hero;
 using Pack;
 using Play;
+using Quest;
 using Scene;
 using Spine;
 using Target;
@@ -44,6 +44,7 @@ public partial class Main : Node
         PresetPack.Init();
         SceneAnimaActor.Init(this);
         SpineHandler.Init("res://数据资源");
+        QuestRefreshService.Instance.Init();
         //初始化容器
         Animator = GetNode<CanvasLayer>("Animators");
         CardContainer = GetNode<CanvasLayer>("Cards");

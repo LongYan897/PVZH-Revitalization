@@ -1,7 +1,13 @@
 using Card;
+using Godot;
 using Hero.Model;
+using Play;
+using Scene;
+using System;
+using System.Linq;
+using System.Text.Json.Nodes;
 
-namespace Play;
+namespace Rewards;
 
 /// <summary>
 /// 奖励类型
@@ -32,6 +38,16 @@ public enum RewardType
     /// 英雄
     /// </summary>
     Hero,
+
+    /// <summary>
+    /// 任务
+    /// </summary>
+    Quest,
+
+    /// <summary>
+    /// 卡包
+    /// </summary>
+    Pack,
 }
 
 /// <summary>
@@ -58,6 +74,16 @@ public class Reward
     /// 英雄标题
     /// </summary>
     public string HeroTitle { get; private init; }
+
+    /// <summary>
+    /// 任务标题
+    /// </summary>
+    public string QuestTitle { get; private init; }
+
+    /// <summary>
+    /// 卡包标题
+    /// </summary>
+    public string PackTitle { get; private init; }
 
     /// <summary>
     /// 创建宝石奖励
@@ -101,6 +127,22 @@ public class Reward
         => new() { Type = RewardType.Hero, HeroTitle = title };
 
     /// <summary>
+    /// 创建任务奖励
+    /// </summary>
+    /// <param name="title">任务类名</param>
+    /// <returns>奖励</returns>
+    public static Reward Quest(string title)
+        => new() { Type = RewardType.Quest, QuestTitle = title };
+
+    /// <summary>
+    /// 创建卡包奖励
+    /// </summary>
+    /// <param name="title">卡包名称</param>
+    /// <returns>奖励</returns>
+    public static Reward Pack(string title)
+        => new() { Type = RewardType.Pack, PackTitle = title };
+
+    /// <summary>
     /// 应用到玩家资产
     /// </summary>
     /// <param name="asset">目标资产</param>
@@ -125,6 +167,12 @@ public class Reward
             case RewardType.Hero:
                 ApplyHero(asset);
                 break;
+            case RewardType.Quest:
+                ApplyQuest(asset);
+                break;
+            case RewardType.Pack:
+                ApplyPack(asset);
+                break;
         }
     }
 
@@ -138,7 +186,7 @@ public class Reward
         var template = CardModel.GetTemplate(CardTitle);
         if (template == null) return;
         for (int i = 0; i < Amount; i++)
-            asset.AddCard(template);
+            asset.AddCard(template.Clone());
     }
 
     /// <summary>
@@ -151,5 +199,43 @@ public class Reward
         var hero = HeroModel.Identity(HeroTitle);
         if (hero == null) return;
         asset.UnlockHero(hero);
+    }
+
+    /// <summary>
+    /// 应用任务奖励
+    /// </summary>
+    /// <param name="asset">目标资产</param>
+    private void ApplyQuest(PlayerAsset asset)
+    {
+        if (string.IsNullOrEmpty(QuestTitle)) return;
+        var type = System.Reflection.Assembly.GetExecutingAssembly().GetTypes()
+            .FirstOrDefault(t => t.IsSubclassOf(typeof(Quest.Quest)) && !t.IsAbstract
+                && (t.FullName == QuestTitle || t.Name == QuestTitle));
+        if (type == null) return;
+        if (Activator.CreateInstance(type) is not Quest.Quest quest) return;
+        asset.GainQuest(quest);
+    }
+
+    /// <summary>
+    /// 应用卡包奖励：现开，弹出开包界面
+    /// </summary>
+    /// <param name="asset">目标资产</param>
+    private void ApplyPack(PlayerAsset asset)
+    {
+        if (string.IsNullOrEmpty(PackTitle)) return;
+
+        var root = JsonNode.Parse(FileAccess.GetFileAsString("res://数据(C#)/cardPack.json"));
+        if (root?[PackTitle] is not JsonObject packData) return;
+
+        string packTexture = packData["PackOpenTexture"]?.GetValue<string>();
+
+        int pullCount = 1;
+        if (packData["Options"] is JsonArray options && options.Count > 0
+            && options[0] is JsonObject firstOption)
+        {
+            pullCount = firstOption["PullCount"]?.GetValue<int>() ?? 1;
+        }
+
+        PlayerQuestSubScene.OpenPackReward(PackTitle, pullCount, packTexture);
     }
 }

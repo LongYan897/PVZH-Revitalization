@@ -1,3 +1,13 @@
 {
-
+	"HeroDamageQuest.Flavor": "“每次发布这个任务，英雄们都会闻风而来——然后发现挨打的就是自己。”",
+	"HeroDamageQuest.Id": 0,
+	"HeroDamageQuest.Rank": 45,
+	"HeroDamageQuest.Rewards": [
+		{
+			"Amount": 100,
+			"Type": "Gem"
+		}
+	],
+	"HeroDamageQuest.Title": "英雄克星",
+	"HeroDamageQuest.Type": "日常"
 }

@@ -27,6 +27,19 @@ public static class QuestManager
     }
 
     /// <summary>
+    /// 校验所有已接取任务，已完成则 <see cref="Quest.End"/>
+    /// </summary>
+    public static void CheckCompleted()
+    {
+        foreach (var quest in _accepted.ToList())
+        {
+            if (quest.State != QuestState.Accepted) continue;
+            if (!quest.IsCompleted) continue;
+            quest.End();
+        }
+    }
+
+    /// <summary>
     /// 拒绝任务收听
     /// </summary>
     public static void BanQuest()

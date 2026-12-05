@@ -2,29 +2,32 @@
 extends ScrollContainer
 
 const QUESTS_JSON_PATH := "res://数据(C#)/quests.json"
+const CS_SCRIPT_ROOT := "res://脚本(C#)/任务/实例任务/"
 
 var editor_plugin: EditorPlugin
 var root: VBoxContainer
 
 var key_name_edit: LineEdit
 var title_edit: LineEdit
-var des_edit: TextEdit
 var flavor_edit: TextEdit
-var reward_des_edit: TextEdit
 
 var camp_option: OptionButton
 var type_option: OptionButton
 var rank_spin: SpinBox
 var id_edit: LineEdit
 
+var hero_col: VBoxContainer
+var hero_edit: LineEdit
+
 var reward_rows: VBoxContainer
 
 var status_label: Label
 
 const CAMPS := ["无", "植物", "僵尸"]
-const TYPES := ["普通", "日常", "活动", "教程", "英雄"]
-const REWARD_TYPES := ["宝石", "火花", "票券", "卡牌", "英雄"]
-const REWARD_TYPE_KEYS := ["Gem", "Spark", "Ticket", "Card", "Hero"]
+const TYPES := ["普通", "日常", "活动", "教程", "英雄", "特殊"]
+const REWARD_TYPES := ["宝石", "火花", "票券", "卡牌", "英雄", "任务", "卡包"]
+const REWARD_TYPE_KEYS := ["Gem", "Spark", "Ticket", "Card", "Hero", "Quest", "Pack"]
+const MAX_REWARDS := 2
 
 func _ready() -> void:
 	horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -53,12 +56,6 @@ func _ready() -> void:
 	title_edit = LineEdit.new()
 	title_edit.placeholder_text = "例如 造成伤害并击杀单位"
 	root.add_child(title_edit)
-
-	_add_label("描述")
-	des_edit = TextEdit.new()
-	des_edit.custom_minimum_size = Vector2(0, 60)
-	des_edit.placeholder_text = "支持 _下划线_ =图标= =图标={N} $标签$ _#ABC#XXX_"
-	root.add_child(des_edit)
 
 	_add_label("特别描述")
 	flavor_edit = TextEdit.new()
@@ -90,6 +87,14 @@ func _ready() -> void:
 	type_option.item_selected.connect(_on_type_changed)
 	col_type.add_child(type_option)
 
+	hero_col = VBoxContainer.new()
+	hero_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row_cat.add_child(hero_col)
+	_add_label_to(hero_col, "英雄名称")
+	hero_edit = LineEdit.new()
+	hero_edit.placeholder_text = "HeroQuest 的 Hero 键"
+	hero_col.add_child(hero_edit)
+
 	var row_id := HBoxContainer.new()
 	row_id.add_theme_constant_override("separation", 6)
 	root.add_child(row_id)
@@ -112,12 +117,6 @@ func _ready() -> void:
 	col_qid.add_child(id_edit)
 
 	_add_section("奖励")
-
-	_add_label("奖励描述")
-	reward_des_edit = TextEdit.new()
-	reward_des_edit.custom_minimum_size = Vector2(0, 40)
-	reward_des_edit.placeholder_text = "用于 UI 显示的奖励文本"
-	root.add_child(reward_des_edit)
 
 	_add_label("结构化奖励")
 	reward_rows = VBoxContainer.new()
@@ -176,13 +175,20 @@ func _on_type_changed(_index: int) -> void:
 	if t == "英雄":
 		rank_spin.value = 50
 		rank_spin.editable = false
+		hero_col.visible = true
 	elif t == "活动":
 		rank_spin.value = 25
 		rank_spin.editable = false
+		hero_col.visible = false
 	else:
 		rank_spin.editable = true
+		hero_col.visible = false
 
 func _add_reward_row() -> void:
+	if reward_rows.get_child_count() >= MAX_REWARDS:
+		_show_error("最多只能添加 %d 个奖励" % MAX_REWARDS)
+		return
+
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 4)
 
@@ -203,7 +209,7 @@ func _add_reward_row() -> void:
 	var title_edit := LineEdit.new()
 	title_edit.name = "TitleEdit"
 	title_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	title_edit.placeholder_text = "卡牌/英雄名称"
+	title_edit.placeholder_text = "卡牌/英雄/任务/卡包名称"
 	row.add_child(title_edit)
 
 	var del_btn := Button.new()
@@ -227,8 +233,8 @@ func _update_reward_row_state(row: Node) -> void:
 	if type_opt == null:
 		return
 	var t: String = str(type_opt.get_item_text(type_opt.selected))
-	var needs_title: bool = (t == "卡牌" or t == "英雄")
-	var needs_amount: bool = (t != "英雄")
+	var needs_title: bool = (t == "卡牌" or t == "英雄" or t == "任务" or t == "卡包")
+	var needs_amount: bool = (t != "英雄" and t != "任务" and t != "卡包")
 	if amount_spin != null:
 		amount_spin.editable = needs_amount
 		if not needs_amount:
@@ -252,17 +258,21 @@ func _collect_rewards() -> Array:
 		var key: String = REWARD_TYPE_KEYS[idx]
 		var entry := {}
 		entry["Type"] = key
-		if key == "Hero":
+		if key == "Hero" or key == "Quest" or key == "Pack":
 			entry["Amount"] = 1
 		else:
 			entry["Amount"] = int(amount_spin.value) if amount_spin != null else 1
-		if key == "Card" or key == "Hero":
+		if key == "Card" or key == "Hero" or key == "Quest" or key == "Pack":
 			var title_text: String = str(title_edit.text).strip_edges() if title_edit != null else ""
 			entry["Title"] = title_text
 		arr.append(entry)
 	return arr
 
 func _create() -> void:
+	if reward_rows.get_child_count() > MAX_REWARDS:
+		_show_error("最多只能添加 %d 个奖励" % MAX_REWARDS)
+		return
+
 	var raw := key_name_edit.text.strip_edges()
 	if raw.is_empty():
 		_show_error("请输入类名")
@@ -276,17 +286,20 @@ func _create() -> void:
 	var final_id := _save_to_quests(clean, entry)
 	_print_entry(clean, entry)
 
+	var cs_path := _create_csharp_script(clean)
+
 	if editor_plugin:
 		editor_plugin.get_editor_interface().get_resource_filesystem().scan()
 
-	_show_success("已写入 quests.json：%s Id=%d" % [clean, final_id])
+	if cs_path.is_empty():
+		_show_success("已写入 quests.json：%s Id=%d" % [clean, final_id])
+	else:
+		_show_success("已写入 quests.json：%s Id=%d\n已创建 C# 脚本：%s" % [clean, final_id, cs_path])
 
 func _build_entry(clean: String) -> Dictionary:
 	var entry := {}
 	entry["%s.Title" % clean] = title_edit.text
-	entry["%s.Des" % clean] = des_edit.text
 	entry["%s.Flavor" % clean] = flavor_edit.text
-	entry["%s.Reward" % clean] = reward_des_edit.text
 
 	var camp_text: String = str(camp_option.get_item_text(camp_option.selected))
 	if camp_text != "无":
@@ -295,6 +308,11 @@ func _build_entry(clean: String) -> Dictionary:
 	var type_text: String = str(type_option.get_item_text(type_option.selected))
 	entry["%s.Type" % clean] = type_text
 	entry["%s.Rank" % clean] = int(rank_spin.value)
+
+	if type_text == "英雄":
+		var hn: String = str(hero_edit.text).strip_edges()
+		if not hn.is_empty():
+			entry["%s.Hero" % clean] = hn
 
 	var rewards := _collect_rewards()
 	if not rewards.is_empty():
@@ -376,18 +394,75 @@ func _print_entry(clean: String, entry: Dictionary) -> void:
 func _clear_all() -> void:
 	key_name_edit.text = ""
 	title_edit.text = ""
-	des_edit.text = ""
 	flavor_edit.text = ""
-	reward_des_edit.text = ""
 	camp_option.select(0)
 	type_option.select(0)
 	rank_spin.value = 1
 	rank_spin.editable = true
 	id_edit.text = ""
+	hero_edit.text = ""
 	for c in reward_rows.get_children():
 		reward_rows.remove_child(c)
 		c.queue_free()
 	status_label.text = ""
+
+func _create_csharp_script(clean: String) -> String:
+	var _class_name := _to_cs__class_name(clean)
+	var folder_name := _sanitize(title_edit.text.strip_edges())
+	if folder_name.is_empty():
+		folder_name = _class_name
+	var dir := CS_SCRIPT_ROOT + folder_name + "/"
+	var path := dir + _class_name + ".cs"
+	if FileAccess.file_exists(path):
+		return path
+	if not DirAccess.dir_exists_absolute(dir):
+		DirAccess.make_dir_recursive_absolute(dir)
+	var is_hero := _is_hero_quest()
+	var base_class := "HeroQuest" if is_hero else "Quest"
+	var content := _build_cs_template(_class_name, base_class)
+	var f := FileAccess.open(path, FileAccess.WRITE)
+	if f == null:
+		push_error("[PVZH-Quest] 无法创建 C# 脚本：" + path)
+		return ""
+	f.store_string(content)
+	f.close()
+	return path
+
+func _is_hero_quest() -> bool:
+	var t: String = str(type_option.get_item_text(type_option.selected))
+	return t == "英雄"
+
+func _build_cs_template(_class_name: String, base_class: String) -> String:
+	return """using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using Card;
+using Variable;
+
+namespace Quest;
+
+public class %s : %s
+{
+    public %s() : base()
+    {
+    }
+}
+""" % [_class_name, base_class, _class_name]
+
+func _to_cs__class_name(raw: String) -> String:
+	var result := ""
+	for ch in raw:
+		var code := ch.unicode_at(0)
+		if (code >= 65 and code <= 90) or (code >= 97 and code <= 122) or (code >= 48 and code <= 57) or ch == "_":
+			result += ch
+		else:
+			result += "_"
+	if result.replace("_", "").is_empty():
+		return "NewQuest"
+	if result[0] >= "0" and result[0] <= "9":
+		result = "_" + result
+	return result
+
 
 func _sanitize(value: String) -> String:
 	var result := ""

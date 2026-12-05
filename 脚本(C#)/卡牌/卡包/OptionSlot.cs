@@ -27,16 +27,21 @@ public partial class OptionSlot : Control
     private Label PriceLabel;
     private Button HitButton;
 
-    /// <summary>用来调 SceneManager 的隐藏菜单（复用，避免重复生成）</summary>
-    private SubMenu _openMenu;
+    private static SubMenu _open;
+    public static SubMenu OpenMenu
+    {
+        get
+        {
+            EnsureOpen();
+            return _open;
+        }
+    }
 
     public override void _Ready()
     {
         IntroduceLabel = GetNode<Label>("购买按钮/按钮文本");
         PriceLabel = GetNode<Label>("购买按钮/CenterContainer/HBoxContainer/钻石数量");
         HitButton = GetNode<Button>("碰撞箱");
-
-        //绑定信号
         HitButton.Pressed += HandlePressed;
     }
 
@@ -48,8 +53,7 @@ public partial class OptionSlot : Control
 
     public void HandlePressed()
     {
-        // 已经在开包界面里（菜单对应的场景还在）就不重复开
-        if (_openMenu != null && GodotObject.IsInstanceValid(_openMenu) && _openMenu.GetScene() != null)
+        if (OpenMenu != null && GodotObject.IsInstanceValid(OpenMenu) && OpenMenu.GetScene() != null)
             return;
 
         var gem = PlayerManager.HostPlayer.Asset.Diamond;
@@ -57,27 +61,38 @@ public partial class OptionSlot : Control
 
         EnsureOpenMenu();
 
-        // 把开包参数传给开包界面：SubMenu.Payload 会在 AddChild 前塞进场景的 Payload
-        _openMenu.Payload = new OpenPackPayload(PackName, PullCount, PackTexturePath);
-        SceneManager.JumpToSub(_openMenu);
+        OpenMenu.Payload = new OpenPackPayload(PackName, PullCount, PackTexturePath);
+        SceneManager.JumpToSub(OpenMenu);
     }
 
-    /// <summary>创建一个隐藏的 SubMenu（SubMenu._Ready 需要名为 Button 的子节点）</summary>
-    private void EnsureOpenMenu()
+    private static void EnsureOpen()
     {
-        if (_openMenu != null && GodotObject.IsInstanceValid(_openMenu) && _openMenu.IsInsideTree())
+        if (OpenMenu != null && GodotObject.IsInstanceValid(OpenMenu) && OpenMenu.IsInsideTree())
             return;
 
-        _openMenu = new SubMenu
+        _open = new SubMenu
         {
             Name = "开包菜单",
             SubScene = "res://场景(C#)/卡包/开包界面.tscn",
             ShowLoading = true,
-            // 开包界面不显示顶部那颗钻石：SceneManager 进场景时会按这个标记调
-            // ShowNess(!IsPersistNess) 把它藏起来，退回上一层时再按上一层的标记恢复。
             IsPersistNess = true,
         };
-        _openMenu.AddChild(new Button { Name = "Button" });
-        AddChild(_openMenu);   // 进树时 SubMenu._EnterTree 会向 SceneManager 注册
+        OpenMenu.AddChild(new Button { Name = "Button" });
+    }
+    /// <summary>创建一个隐藏的 SubMenu（SubMenu._Ready 需要名为 Button 的子节点）</summary>
+    private void EnsureOpenMenu()
+    {
+        if (OpenMenu != null && GodotObject.IsInstanceValid(OpenMenu) && OpenMenu.IsInsideTree())
+            return;
+
+        _open = new SubMenu
+        {
+            Name = "开包菜单",
+            SubScene = "res://场景(C#)/卡包/开包界面.tscn",
+            ShowLoading = true,
+            IsPersistNess = true,
+        };
+        OpenMenu.AddChild(new Button { Name = "Button" });
+        AddChild(OpenMenu);
     }
 }

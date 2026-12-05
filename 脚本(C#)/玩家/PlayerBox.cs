@@ -150,7 +150,7 @@ public class PlayerBox
 
         var test = TestBattleSubMenuScene.Opening;
 
-        float startX =(test ? TestBattleSubMenuScene.GetCardsPos(host).X : BattleSubMenuScene.GetCardsPos(host).X) - totalW / 2f;
+        float startX = (test ? TestBattleSubMenuScene.GetCardsPos(host).X : BattleSubMenuScene.GetCardsPos(host).X) - totalW / 2f;
 
         for (int i = 0; i < n; i++)
         {

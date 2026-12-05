@@ -1,11 +1,7 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Battle;
 using Godot;
 using Pack;
+using System.Threading.Tasks;
 
 namespace Card;
 
@@ -25,7 +21,7 @@ public class ArmorHpType(int amount) : HpType
         public override Task OnTiming(Timing timing, CardModel card, params object[] parameters)
         {
             var stk = parameters[0] as AtkStack;
-            stk.FinalDamage-=amount;
+            stk.FinalDamage -= amount;
             return Task.CompletedTask;
         }
     }

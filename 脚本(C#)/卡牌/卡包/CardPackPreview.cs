@@ -1,4 +1,3 @@
-using FileExtension;
 using Godot;
 using Pack;
 using System;
@@ -77,10 +76,12 @@ public static class CardPackPreview
         if (target == null) return;
         if (string.IsNullOrWhiteSpace(packName)) return;
 
-        FileJson json;
+        JsonArray groups;
         try
         {
-            json = new FileJson().Open(PackDataPath).OpenObject(packName);
+            var root = JsonNode.Parse(FileAccess.GetFileAsString(PackDataPath));
+            groups = root?[packName]?["group"]?.AsArray();
+            if (groups == null) throw new Exception($"找不到卡包 {packName} 或 group 字段");
         }
         catch (Exception e)
         {
@@ -109,8 +110,10 @@ public static class CardPackPreview
         float contentWidth = cardsPerRow * cardCellWidth + (cardsPerRow - 1) * separation;
         contentWidth = Mathf.Min(contentWidth, target.Size.X);
 
-        foreach (JsonObject group in json.GetArray<JsonObject>("group"))
+        foreach (var groupNode in groups)
         {
+            var group = groupNode.AsObject();
+
             // ---- 1) 这个分组的横幅 ----
             if (barScene != null)
             {

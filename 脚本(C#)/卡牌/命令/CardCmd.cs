@@ -751,7 +751,7 @@ public static class CardCmd
     public static IEnumerable<Road> GetRoads()
     {
         var roads = new List<Road>();
-        for (int i = 1;i < 6;i++)
+        for (int i = 1; i < 6; i++)
         {
             roads.Add(PhraseManager.GetRoad(i));
         }

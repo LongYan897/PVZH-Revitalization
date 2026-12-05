@@ -11,7 +11,6 @@ using Play;
 using Scene;
 using Spine;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -318,7 +317,7 @@ public class CardModel
     /// <param name="track">轨道</param>
     /// <param name="eventName">要等待到哪一个事件(null为等到动画完成)</param>
     /// <returns></returns>
-    protected async Task PlayInstantAnimation(string animName, ITarget target, int track = 0, string eventName = null , Vector2? posModulate = null,  Vector2? scaleModulate = null)
+    protected async Task PlayInstantAnimation(string animName, ITarget target, int track = 0, string eventName = null, Vector2? posModulate = null, Vector2? scaleModulate = null)
     {
         var node = Main.Animator;
         var sp = SpineHandler.Get();

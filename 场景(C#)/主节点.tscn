@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" uid="uid://cli3vkcien6u5" path="res://场景(C#)/主界面按钮/图鉴.tscn" id="21_sjdq6"]
 [ext_resource type="Script" uid="uid://ccc6dm65mtnlc" path="res://脚本(C#)/场景/子场景/SubMenu.cs" id="22_otykl"]
 [ext_resource type="PackedScene" uid="uid://gopjysvuqotu" path="res://场景(C#)/主界面按钮/卡包.tscn" id="22_sjdq6"]
+[ext_resource type="Script" uid="uid://c5yxrh4srwn8m" path="res://脚本(C#)/游戏控制/QuestRefreshService.cs" id="23_8ffxo"]
 [ext_resource type="PackedScene" uid="uid://dyxb552oiab4" path="res://场景(C#)/主界面按钮/好友.tscn" id="23_otykl"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_hddma"]
@@ -328,3 +329,7 @@ metadata/_custom_type_script = "uid://ccc6dm65mtnlc"
 layout_mode = 0
 offset_right = 8.0
 offset_bottom = 8.0
+
+[node name="QuestRefreshService" type="Node" parent="." unique_id=393180969]
+script = ExtResource("23_8ffxo")
+metadata/_custom_type_script = "uid://c5yxrh4srwn8m"

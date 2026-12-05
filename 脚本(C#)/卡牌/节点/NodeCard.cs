@@ -156,7 +156,7 @@ public partial class NodeCard : Control
         {
             var node = Scene.Instantiate<NodeCard>();
             node.Model = cardModel;
-            node.Position = position ;
+            node.Position = position;
             node._baseScale = new Vector2(scaleFactor, scaleFactor);
             node.Scale = initial;
             node.CardViewMode = cardView;

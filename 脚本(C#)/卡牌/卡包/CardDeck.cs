@@ -4,7 +4,6 @@ using Pack;
 using Play;
 using Scene;
 using System.Collections.Generic;
-using System.Threading.Tasks;
 
 namespace Card.Pack;
 

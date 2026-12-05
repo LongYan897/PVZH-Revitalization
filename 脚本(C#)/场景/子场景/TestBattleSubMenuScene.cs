@@ -4,7 +4,6 @@ using Card.Pack;
 using Controller;
 using Godot;
 using Hero;
-using Hero.Model;
 using Pack;
 using Phrases;
 using Play;

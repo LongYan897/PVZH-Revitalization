@@ -3,7 +3,6 @@ using Card.Pack;
 using Godot;
 using Hero.Model;
 using Hero.String;
-using Logger;
 using Pack;
 using Play;
 using Scene;
@@ -86,7 +85,8 @@ public partial class SelectDeck : SubMenuScene
                      .SetTrans(Tween.TransitionType.Quad)
                      .SetEase(Tween.EaseType.Out);
 
-                tween.TweenCallback(Callable.From(() => {
+                tween.TweenCallback(Callable.From(() =>
+                {
                     if (GodotObject.IsInstanceValid(_trashBox))
                     {
                         _trashBox.Texture = GD.Load<Texture2D>(_isTrashActive ? "res://素材(C#)/其他/trashbutton_on.png" : "res://素材(C#)/其他/trashbutton.png");
@@ -140,7 +140,8 @@ public partial class SelectDeck : SubMenuScene
                         var tween = child.CreateTween();
                         tween.TweenProperty(child, "scale", Vector2.Zero, 0.2f).SetTrans(Tween.TransitionType.Back).SetEase(Tween.EaseType.In);
                         tween.TweenProperty(child, "modulate:a", 0.0f, 0.2f);
-                        tween.TweenCallback(Callable.From(() => {
+                        tween.TweenCallback(Callable.From(() =>
+                        {
                             if (GodotObject.IsInstanceValid(child))
                             {
                                 flow.RemoveChild(child);

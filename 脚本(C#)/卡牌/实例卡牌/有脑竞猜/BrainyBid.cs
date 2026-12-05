@@ -1,9 +1,7 @@
 using Battle;
 using Card.Cmd;
 using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using Target;
 
@@ -21,7 +19,7 @@ public class BrainyBid : CardModel
         var plants = CardCmd.GetOrderedFighters().Where(p => p.Camp.Plant() && p.Atk.Current <= GetSignInt("Strength")).ToList();
         if (plants.Count == 0) return;
         var plant = plants[new Random().Next(plants.Count - 1)];
-        await plant.Die(Variable.VariableReason.Zombie | Variable.VariableReason.Trick,immediate:true);
+        await plant.Die(Variable.VariableReason.Zombie | Variable.VariableReason.Trick, immediate: true);
         if (plant.Road == (target.CanBeRoad(out Road road) ? road : null))
         {
             await CardCmd.ChangeCost(null, GetSignInt("Brain"), this);

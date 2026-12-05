@@ -1,4 +1,3 @@
-using FileExtension;
 using Godot;
 using Scene;
 using System.Text.Json.Nodes;
@@ -52,18 +51,32 @@ public partial class CardPackDetail : SubMenuScene
     /// <summary>按卡包名把数据填进详情界面（数据来自 数据(C#)/cardPack.json 里对应的对象）。</summary>
     private void FillPackInfo(string packName)
     {
-        FileJson json = new FileJson().Open(PackDataPath).OpenObject(packName);
-        string title = json.GetVariable("PackName", packName);
-        string intro = json.GetVariable("IntroduceText", "");
+        string title = packName;
+        string intro = "";
+
+        try
+        {
+            var root = JsonNode.Parse(FileAccess.GetFileAsString(PackDataPath));
+            if (root?[packName] is JsonObject json)
+            {
+                title = json["PackName"]?.GetValue<string>() ?? packName;
+                intro = json["IntroduceText"]?.GetValue<string>() ?? "";
+            }
+            else
+            {
+                GD.PushWarning($"[CardPackDetail] {PackDataPath} 中找不到卡包 {packName}");
+            }
+        }
+        catch (System.Exception e)
+        {
+            GD.PushError($"[CardPackDetail] 读取 {PackDataPath} 里的 {packName} 失败：{e.Message}");
+        }
 
         Label topLabel = GetNodeOrNull<Label>("遮罩/顶部/顶部文本");
         if (topLabel != null) topLabel.Text = $"{title} 可能包含:";
 
         Label introLabel = GetNodeOrNull<Label>("遮罩/滚动条/FlowContainer/横幅/介绍文本");
         if (introLabel != null) introLabel.Text = intro;
-
-        // 卡池分组也在这里读：json.GetArray<JsonObject>("group") 里每个 group 有
-        // Name / Cards / MaxCount / BaseRate / UltimateRate，可以据此在 ItemListNode 里生成下方卡牌列表。
     }
 
     public override void _ExitTree()

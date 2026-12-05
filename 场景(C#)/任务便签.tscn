@@ -3,13 +3,19 @@
 [ext_resource type="Script" uid="uid://bq4oqpa3i6d7n" path="res://脚本(C#)/任务/节点/NodeQuest.cs" id="1_wfbyv"]
 [ext_resource type="Shader" uid="uid://vujnln08wd8c" path="res://素材(C#)/其他/Test/高亮.gdshader" id="3_opjxv"]
 [ext_resource type="Texture2D" uid="uid://cbk25jehwcagf" path="res://素材/ui/段位/段位标志/rankicon_1.png" id="3_vimmu"]
-[ext_resource type="Texture2D" uid="uid://bh4lvssc2j1mm" path="res://素材/ui/任务/QuestWood1.png" id="3_wfbyv"]
-[ext_resource type="Texture2D" uid="uid://n8d7v68l4e5y" path="res://素材/ui/段位/frame_0.png" id="4_y8sah"]
+[ext_resource type="Shader" uid="uid://crwpia0j57f8v" path="res://场景(C#)/任务灰化.gdshader" id="4_jp73t"]
+[ext_resource type="Texture2D" uid="uid://cf5j0uhck2mym" path="res://素材(C#)/卡包/button_tint #186351.png" id="4_l0rdu"]
+[ext_resource type="Script" uid="uid://dugfxhm0h06t8" path="res://脚本(C#)/辅助类/InputNineRect.cs" id="4_opjxv"]
+[ext_resource type="Texture2D" uid="uid://bg7aphi2slo6e" path="res://素材/ui/任务/QuestEvent.png" id="4_wfbyv"]
+[ext_resource type="Texture2D" uid="uid://8vii1p8x7q01" path="res://素材/ui/任务/QuestFaceEvent.png" id="6_wfbyv"]
 [ext_resource type="FontFile" uid="uid://wmq6fa8dsbw" path="res://素材/字体/SF-Pro.ttf" id="8_l0rdu"]
+[ext_resource type="Texture2D" uid="uid://cvq5g23l3gtch" path="res://素材/ui/界面ui/confirm.png" id="9_e3bgc"]
+[ext_resource type="FontFile" uid="uid://b61u0diq1brcc" path="res://素材/字体/CAFBL___.ttf" id="11_1ubkj"]
+[ext_resource type="Script" uid="uid://cjskgkp8ethp7" path="res://脚本(C#)/辅助类/TimeLabel.cs" id="11_jp73t"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_e3bgc"]
 shader = ExtResource("3_opjxv")
-shader_parameter/color = Color(0, 1, 0.5333333, 1)
+shader_parameter/color = Color(0, 0.475, 0.95, 1)
 shader_parameter/strength = 1.0
 shader_parameter/brightness = 1.0
 shader_parameter/saturation = 2.0
@@ -20,6 +26,13 @@ bg_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_opjxv"]
 bg_color = Color(0.083333254, 1, 0, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vk48a"]
+shader = ExtResource("4_jp73t")
+shader_parameter/progress = 0.0
+shader_parameter/edge_softness = 0.0
+shader_parameter/gray_brightness = 0.50400002394
+shader_parameter/gray_tint = Color(1, 1, 1, 1)
 
 [node name="任务便签" type="Control" unique_id=441583057]
 custom_minimum_size = Vector2(644, 141)
@@ -36,72 +49,84 @@ grow_vertical = 2
 script = ExtResource("1_wfbyv")
 metadata/_custom_type_script = "uid://bq4oqpa3i6d7n"
 
-[node name="背景2" type="Sprite2D" parent="." unique_id=1878226755]
+[node name="Center" type="Control" parent="." unique_id=275475844]
+anchors_preset = 0
+offset_right = 644.0
+offset_bottom = 141.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="背景2" type="Sprite2D" parent="Center" unique_id=1878226755]
 unique_name_in_owner = true
 visible = false
 material = SubResource("ShaderMaterial_e3bgc")
-position = Vector2(324, 76)
+position = Vector2(319, 64)
+rotation = -0.022689281
 scale = Vector2(1.0334928, 1.135484)
-texture = ExtResource("3_wfbyv")
+texture = ExtResource("4_wfbyv")
 
-[node name="Button" type="Button" parent="." unique_id=361576177]
+[node name="Button" type="Button" parent="Center" unique_id=361576177]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 15.5
-offset_top = -6.3963165
-offset_right = 639.5
-offset_bottom = 128.60368
+offset_top = 4.0
+offset_right = 626.0
+offset_bottom = 137.0
 mouse_default_cursor_shape = 2
 flat = true
 
-[node name="Panel" type="Panel" parent="." unique_id=1617515993]
+[node name="Panel" type="Panel" parent="Center" unique_id=1617515993]
 layout_mode = 0
 offset_left = 130.34322
 offset_top = 11.04081
 offset_right = 616.9715
 offset_bottom = 115.45059
 rotation = 0.023352569
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_y8sah")
 
-[node name="Panel" type="Panel" parent="Panel" unique_id=1997415526]
+[node name="进度" type="Panel" parent="Center/Panel" unique_id=1997415526]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = 9.258301
 offset_top = 68.55904
-offset_right = 176.40683
-offset_bottom = 107.5598
+offset_right = 479.2583
+offset_bottom = 107.55904
 rotation = -0.020926034
 theme_override_styles/panel = SubResource("StyleBoxFlat_opjxv")
 
-[node name="背景" type="Sprite2D" parent="." unique_id=857754135]
+[node name="背景" type="Sprite2D" parent="Center" unique_id=857754135]
 unique_name_in_owner = true
+material = SubResource("ShaderMaterial_vk48a")
 position = Vector2(321.5, 63.603683)
 rotation = -0.02272508
-texture = ExtResource("3_wfbyv")
+texture = ExtResource("4_wfbyv")
 
-[node name="主图标" type="TextureRect" parent="." unique_id=1001956069]
+[node name="主图标" type="TextureRect" parent="Center" unique_id=1001956069]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 33.0
-offset_top = 19.903687
+offset_top = 20.0
 offset_right = 161.0
-offset_bottom = 147.90369
+offset_bottom = 148.0
 scale = Vector2(0.75, 0.75)
 mouse_filter = 2
 texture = ExtResource("3_vimmu")
 
-[node name="图标" type="Sprite2D" parent="." unique_id=1077739843]
+[node name="图标" type="Sprite2D" parent="Center" unique_id=1077739843]
 unique_name_in_owner = true
-position = Vector2(81, 69.90369)
-scale = Vector2(1.2, 1.2)
-texture = ExtResource("4_y8sah")
+position = Vector2(81, 74.00001)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("6_wfbyv")
 
-[node name="标题" type="Label" parent="." unique_id=88194377]
+[node name="标题" type="Label" parent="Center" unique_id=88194377]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 141.0
-offset_top = 19.0
-offset_right = 333.0
-offset_bottom = 77.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+offset_left = 144.0
+offset_top = 14.0
+offset_right = 336.0
+offset_bottom = 72.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 3
 theme_override_constants/shadow_offset_y = 3
 theme_override_fonts/font = ExtResource("8_l0rdu")
@@ -110,7 +135,53 @@ text = "英雄克星"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1763508720]
+[node name="Polygon2D" type="Polygon2D" parent="Center" unique_id=1763508720]
 clip_children = 2
 color = Color(1, 1, 1, 0)
 polygon = PackedVector2Array(29, 7, 23, 14, 21, 129, 26, 134, 620, 120, 617, 18)
+
+[node name="操作" type="NinePatchRect" parent="Center" unique_id=545839790]
+unique_name_in_owner = true
+self_modulate = Color(0.0333333, 1, 0, 1)
+layout_mode = 0
+offset_left = 559.0
+offset_top = 30.07277
+offset_right = 599.0
+offset_bottom = 70.07277
+scale = Vector2(1.2, 1.2)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+texture = ExtResource("4_l0rdu")
+script = ExtResource("4_opjxv")
+metadata/_custom_type_script = "uid://dugfxhm0h06t8"
+
+[node name="操作图标" type="Sprite2D" parent="Center/操作" unique_id=256423763]
+unique_name_in_owner = true
+position = Vector2(20, 19.939358)
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("9_e3bgc")
+
+[node name="等待中" type="Node2D" parent="." unique_id=1740313631]
+unique_name_in_owner = true
+visible = false
+
+[node name="背景3" type="Sprite2D" parent="等待中" unique_id=570599732]
+unique_name_in_owner = true
+modulate = Color(0, 0.0666666, 1, 0.7882353)
+position = Vector2(321.5, 63.603683)
+rotation = -0.02272508
+texture = ExtResource("4_wfbyv")
+
+[node name="时间" type="Label" parent="等待中" unique_id=31769812]
+offset_left = 17.0
+offset_top = 30.0
+offset_right = 616.0
+offset_bottom = 103.0
+theme_override_fonts/font = ExtResource("11_1ubkj")
+theme_override_font_sizes/font_size = 64
+text = "11s"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("11_jp73t")
+metadata/_custom_type_script = "uid://cjskgkp8ethp7"

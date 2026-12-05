@@ -1,7 +1,6 @@
 using Card;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace Quest;
 
@@ -46,11 +45,6 @@ public sealed class QuestCondition
     /// 该目标的显示文本
     /// </summary>
     public string Title { get; init; }
-
-    /// <summary>
-    /// 变量名(用于描述中的 =Sign={N})
-    /// </summary>
-    public string Sign { get; init; }
 
     /// <summary>
     /// 命中判定，返回 true 表示本次时点算命中并推进进度

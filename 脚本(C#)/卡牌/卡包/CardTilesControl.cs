@@ -34,7 +34,6 @@ public partial class CardTilesControl : SubMenuScene
         {
             var NewTile = Tile.Instantiate<CardTile>();
             CardTilesGroup.AddChild(NewTile);
-            // 右侧详情栏是本场景的节点，卡包.tscn 里没有，必须从外面注入给磁贴
             NewTile.DetailedCardList = DetailCardList;
             NewTile.LoadResource(i % 2 == 0 ? "Pack1" : "Pack2");
 

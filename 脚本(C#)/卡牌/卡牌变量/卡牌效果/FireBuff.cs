@@ -1,6 +1,5 @@
 using Battle;
 using Godot;
-using Logger;
 using Pack;
 using System.Threading.Tasks;
 
@@ -41,8 +40,8 @@ public class FireBuff(int amount) : StackableBuff(amount)
                 {
                     var scale = instance.Scale;
                     Tween tween = instance.CreateTween();
-                    tween.TweenProperty(instance,"scale", scale * 1.5f , 0.2f).SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Quad);
-                    tween.Parallel().TweenProperty(instance,"modulate", new Color(1,1,1,0) , 0.2f).SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Quad);
+                    tween.TweenProperty(instance, "scale", scale * 1.5f, 0.2f).SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Quad);
+                    tween.Parallel().TweenProperty(instance, "modulate", new Color(1, 1, 1, 0), 0.2f).SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Quad);
                     await tween.ToTask();
                     instance.QueueFree();
                 }

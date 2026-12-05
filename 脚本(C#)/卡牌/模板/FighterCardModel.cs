@@ -798,12 +798,12 @@ public class FighterCardModel : CardModel, IDamageCard, IHealthCard
     /// <summary>
     /// 切换插槽
     /// </summary>
-    public void SwitchAttachment(string id,string attachment)
+    public void SwitchAttachment(string id, string attachment)
     {
         if (!IsPlaced) return;
 
         var fighter = Fighter.GetNode(this);
-        fighter.AnimationNode.SetAttachment(id,attachment);
+        fighter.AnimationNode.SetAttachment(id, attachment);
     }
 
     /// <summary>

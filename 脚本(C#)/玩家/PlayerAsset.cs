@@ -2,6 +2,7 @@ using Card;
 using Card.Pack;
 using Controller;
 using Hero.Model;
+using Rewards;
 using System.Collections.Generic;
 using System.Linq;
 using Variable;
@@ -34,6 +35,13 @@ public class PlayerAsset
     public int Ticket { get; private set; }
 
     private readonly List<HeroModel> _heroes = new();
+
+    private readonly List<Quest.Quest> _quests = new();
+
+    /// <summary>
+    /// 玩家的库存任务
+    /// </summary>
+    public IReadOnlyList<Quest.Quest> Quests => _quests;
 
     /// <summary>
     /// 玩家拥有的英雄
@@ -124,6 +132,16 @@ public class PlayerAsset
         if (Ticket < amount) return false;
         Ticket -= amount;
         return true;
+    }
+
+    /// <summary>
+    /// 获得任务
+    /// </summary>
+    /// <param name="quest">任务</param>
+    public void GainQuest(Quest.Quest quest)
+    {
+        _quests.Add(quest);
+        _quests.RemoveAll(q => q.IsCompleted);
     }
 
     /// <summary>

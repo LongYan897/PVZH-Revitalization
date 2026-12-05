@@ -1,5 +1,4 @@
 using Battle;
-using Logger;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -23,7 +22,7 @@ public class FirePea : FighterCardModel
                         foreach (var tg in stack.Targets)
                         {
                             if (tg.InferAsCard() != null)
-                                tasks.Add(tg.InferAsCard().AddBuff(new FireBuff(1),Variable.VariableReason.Plant | Variable.VariableReason.Diff));
+                                tasks.Add(tg.InferAsCard().AddBuff(new FireBuff(1), Variable.VariableReason.Plant | Variable.VariableReason.Diff));
                         }
                         await Task.WhenAll(tasks);
                     }

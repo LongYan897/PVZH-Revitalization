@@ -48,7 +48,7 @@ z_index = -8
 texture = ExtResource("2_dhmj8")
 
 [node name="Saved" type="GPUParticles2D" parent="." unique_id=1430165493]
-position = Vector2(0, -245)
+position = Vector2(0, -240)
 scale = Vector2(2, 2)
 amount = 100
 amount_ratio = 0.4679
@@ -57,7 +57,7 @@ visibility_rect = Rect2(-4000, -4000, 8000, 8000)
 process_material = SubResource("ParticleProcessMaterial_q5rc0")
 
 [node name="Collection" type="Marker2D" parent="." unique_id=1996817975]
-position = Vector2(0, -301)
+position = Vector2(0, -296)
 
 [node name="Collection2" type="SpineSprite" parent="." unique_id=13806803]
 skeleton_data_res = ExtResource("3_o4sl1")

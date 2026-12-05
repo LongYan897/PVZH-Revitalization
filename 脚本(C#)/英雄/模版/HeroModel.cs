@@ -156,7 +156,7 @@ public abstract class HeroModel
         if (amount <= 0) return;
         if (amount > Shield.Current)
             amount = Shield.Current;
-        await (TestBattleSubMenuScene.Opening ? TestBattleSubMenuScene.PlayLoseShield(PlayerManager.GetFromHero(this),amount) : BattleSubMenuScene.PlayLoseShield(PlayerManager.GetFromHero(this), amount));
+        await (TestBattleSubMenuScene.Opening ? TestBattleSubMenuScene.PlayLoseShield(PlayerManager.GetFromHero(this), amount) : BattleSubMenuScene.PlayLoseShield(PlayerManager.GetFromHero(this), amount));
         await Shield.Lose(amount, reason, cardModel);
     }
     /// <summary>

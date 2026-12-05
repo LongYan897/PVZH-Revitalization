@@ -45,8 +45,8 @@ public static class CardRegistryParams
         };
     }
     [UrlParams(false)]
-    public static string FBNgx(CardModel cardModel,string back)
+    public static string FBNgx(CardModel cardModel, string back)
     {
-        return int.TryParse(back,out int var) ? $"{{-{var}}}" : "";
+        return int.TryParse(back, out int var) ? $"{{-{var}}}" : "";
     }
 }
