@@ -4,6 +4,7 @@ using Godot;
 using Pack;
 using Play;
 using Quest;
+using Rewards;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -263,6 +264,32 @@ public partial class PlayerQuestSubScene : SubMenuScene
             {
                 panel.Visible = false;
             }
+        }
+
+        var rewardSlots = new[] { "%奖励1", "%奖励2", "%奖励3" };
+        var rewards = quest.Rewards;
+        for (int i = 0; i < rewardSlots.Length; i++)
+        {
+            var slot = Instance.GetNode<Node2D>(rewardSlots[i]);
+
+            foreach (var child in slot.GetChildren())
+            {
+                slot.RemoveChild(child);
+                child.QueueFree();
+            }
+
+            if (i < rewards.Count)
+            {
+                var view = RewardView.Create(rewards[i]);
+                if (view != null)
+                {
+                    slot.Visible = true;
+                    slot.AddChild(view);
+                    continue;
+                }
+            }
+
+            slot.Visible = false;
         }
     }
     private const int FlavorBaseFontSize = 34;
