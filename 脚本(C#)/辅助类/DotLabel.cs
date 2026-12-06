@@ -75,6 +75,13 @@ public partial class DotLabel : Label
         return base._Set(property, value);
     }
 
+    public override void _Ready()
+    {
+        HorizontalAlignment = HorizontalAlignment.Center;
+        VerticalAlignment = VerticalAlignment.Center;
+        AddThemeFontOverride("font", "res://素材/字体/CAFBL___.ttf".Load<FontFile>());
+    }
+
     public override void _Process(double delta)
     {
         string formatted = Normalize(Text);

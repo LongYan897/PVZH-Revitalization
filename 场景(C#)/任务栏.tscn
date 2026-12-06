@@ -759,21 +759,22 @@ texture = ExtResource("4_xqkfi")
 
 [node name="星星" type="Sprite2D" parent="任务板" unique_id=606358723]
 unique_name_in_owner = true
-position = Vector2(1223.3334, 684.44446)
-scale = Vector2(0.88888896, 0.88888896)
+z_index = 45
+position = Vector2(1207.7777, 691.11115)
+scale = Vector2(1.2, 1.2)
 texture = ExtResource("11_plssu")
 
-[node name="奖励1" type="Node2D" parent="任务板" unique_id=1472876326]
+[node name="奖励1" type="Node2D" parent="任务板" unique_id=450561202]
 unique_name_in_owner = true
-position = Vector2(888.8889, 637.77783)
+position = Vector2(1025.5555, 637.7779)
 
-[node name="奖励2" type="Node2D" parent="任务板" unique_id=450561202]
+[node name="奖励2" type="Node2D" parent="任务板" unique_id=1472876326]
 unique_name_in_owner = true
-position = Vector2(993.3334, 637.77783)
+position = Vector2(921.11115, 637.77783)
 
 [node name="奖励3" type="Node2D" parent="任务板" unique_id=19802165]
 unique_name_in_owner = true
-position = Vector2(1095.5557, 637.77783)
+position = Vector2(1127.7778, 637.77783)
 
 [node name="Sprite2D3" type="Sprite2D" parent="." unique_id=137844873]
 position = Vector2(210, 75)
