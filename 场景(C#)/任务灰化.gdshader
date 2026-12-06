@@ -6,7 +6,7 @@ uniform float gray_brightness : hint_range(0.0, 1.0) = 0.35;
 uniform vec3 gray_tint : source_color = vec3(1.0, 1.0, 1.0);
 
 void fragment() {
-    vec4 tex = texture(TEXTURE, UV);
+    vec4 tex = COLOR;
 
     float lum = dot(tex.rgb, vec3(0.299, 0.587, 0.114));
     vec3 grayColor = vec3(lum * gray_brightness) * gray_tint;

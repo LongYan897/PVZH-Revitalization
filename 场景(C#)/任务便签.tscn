@@ -37,15 +37,13 @@ shader_parameter/gray_tint = Color(1, 1, 1, 1)
 [node name="任务便签" type="Control" unique_id=441583057]
 custom_minimum_size = Vector2(644, 141)
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
 offset_left = -293.0
 offset_top = -111.0
-offset_right = -929.0
-offset_bottom = -690.0
+offset_right = 351.0
+offset_bottom = 30.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
 script = ExtResource("1_wfbyv")
 metadata/_custom_type_script = "uid://bq4oqpa3i6d7n"
 
@@ -180,7 +178,7 @@ offset_right = 616.0
 offset_bottom = 103.0
 theme_override_fonts/font = ExtResource("11_1ubkj")
 theme_override_font_sizes/font_size = 64
-text = "11s"
+text = "0s"
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("11_jp73t")

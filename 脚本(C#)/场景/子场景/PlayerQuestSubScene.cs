@@ -1,5 +1,6 @@
 using Card;
 using Controller;
+using Controller.WavPlay;
 using Godot;
 using Pack;
 using Play;
@@ -308,6 +309,7 @@ public partial class PlayerQuestSubScene : SubMenuScene
             toContainer = Instance.GetNode<Container>("%未接取任务");
             targetScale = new Vector2(0.65f, 0.65f);
             startScale = new Vector2(0.6f, 0.6f);
+            var SFX = WavPlayer.Play<CustomWav>("res://素材(C#)/音效/界面·Agegatescreen·Changeageicon·Basedown.mp3");
         }
         else
         {
@@ -315,34 +317,55 @@ public partial class PlayerQuestSubScene : SubMenuScene
             toContainer = Instance.GetNode<Container>("%已接取任务");
             targetScale = new Vector2(0.6f, 0.6f);
             startScale = new Vector2(0.65f, 0.65f);
+            var SFX = WavPlayer.Play<CustomWav>("res://素材(C#)/音效/界面·Agegatescreen·按钮·点击.mp3");
         }
 
-        Vector2 startGlobal = node.GlobalPosition;
+        Vector2 startCenterGlobal = node.GetGlobalRect().GetCenter();
 
         var placeholder = new Control { CustomMinimumSize = node.Size };
         toContainer.AddChild(placeholder);
 
         await Instance.ToSignal(Instance.GetTree(), SceneTree.SignalName.ProcessFrame);
 
-        Vector2 targetGlobal = placeholder.GlobalPosition;
-
-        node.Reparent(Instance);
-        node.GlobalPosition = startGlobal;
-        node.Scale = startScale;
+        Vector2 targetCenter = Instance.ToLocal(placeholder.GetGlobalRect().GetCenter());
+        var pivot = new Control
+        {
+            MouseFilter = Control.MouseFilterEnum.Ignore,
+            Position = Instance.ToLocal(startCenterGlobal),
+            Scale = startScale,
+        };
+        Instance.AddChild(pivot);
+        node.Reparent(pivot);
+        node.PivotOffset = Vector2.Zero;
+        node.Scale = Vector2.One;
+        node.Position = -node.Size / 2f;
 
         Tween tween = Instance.CreateTween();
-        tween.Parallel().TweenProperty(node, "global_position", targetGlobal, 1f)
+        Tween tween1 = Instance.CreateTween();
+        Tween tween2 = Instance.CreateTween();
+        tween.Parallel().TweenProperty(pivot, "position", targetCenter, 1f)
             .SetEase(Tween.EaseType.Out)
             .SetTrans(Tween.TransitionType.Cubic);
-        tween.Parallel().TweenProperty(node, "scale", targetScale, 1f)
-            .SetEase(Tween.EaseType.Out)
-            .SetTrans(Tween.TransitionType.Cubic);
+        tween1.TweenProperty(pivot, "scale", new Vector2(targetScale.X * 1.0f, targetScale.Y * 0.7f), 0.3f)
+            .SetEase(Tween.EaseType.InOut)
+            .SetTrans(Tween.TransitionType.Quad);
+        tween1.TweenProperty(pivot, "scale", targetScale, 0.3f)
+            .SetEase(Tween.EaseType.InOut)
+            .SetTrans(Tween.TransitionType.Quad);
+        tween2.Parallel().TweenProperty(node, "modulate",new Color(1,1,1)* 3f, 0.3f)
+            .SetEase(Tween.EaseType.InOut)
+            .SetTrans(Tween.TransitionType.Quad);
+        tween2.TweenProperty(node, "modulate", new Color(1, 1, 1) * 1f, 0.3f)
+            .SetEase(Tween.EaseType.InOut)
+            .SetTrans(Tween.TransitionType.Quad);
         await tween.ToTask();
 
         placeholder.QueueFree();
         node.Reparent(toContainer);
+        node.PivotOffset = Vector2.Zero;
         node.Position = Vector2.Zero;
-        node.Scale = targetScale;
+        node.Scale = Vector2.One;
+        pivot.QueueFree();
 
         if (wasAccepted)
         {
