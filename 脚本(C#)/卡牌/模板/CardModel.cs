@@ -11,7 +11,6 @@ using Play;
 using Scene;
 using Spine;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
@@ -155,7 +154,7 @@ public class CardModel
     /// 获取战斗的中心
     /// </summary>
     /// <returns></returns>
-    public static Vector2 CenterForCard() => BattleSubMenuScene.Center;
+    public static Vector2 CenterForCard() => TestBattleSubMenuScene.Opening ? TestBattleSubMenuScene.Center : BattleSubMenuScene.Center;
 
     /// <summary>
     /// 初始化卡牌基类
@@ -267,9 +266,9 @@ public class CardModel
         {
             return Camp switch
             {
-                Camp.Plant => GD.Load<Texture2D>("res://素材/卡牌属性图片/inhnd_sun_gb.png"),
-                Camp.Zombie => GD.Load<Texture2D>("res://素材/卡牌属性图片/inhnd_brains.png"),
-                _ => GD.Load<Texture2D>("res://素材/卡牌属性图片/inhnd_sun_gb.png"),
+                Camp.Plant => "res://素材/卡牌属性图片/inhnd_sun_gb.png".Load<Texture2D>(),
+                Camp.Zombie => "res://素材/卡牌属性图片/inhnd_brains.png".Load<Texture2D>(),
+                _ => "res://素材/卡牌属性图片/inhnd_sun_gb.png".Load<Texture2D>(),
             };
         }
     }
@@ -318,7 +317,7 @@ public class CardModel
     /// <param name="track">轨道</param>
     /// <param name="eventName">要等待到哪一个事件(null为等到动画完成)</param>
     /// <returns></returns>
-    protected async Task PlayInstantAnimation(string animName, ITarget target, int track = 0, string eventName = null , Vector2? posModulate = null,  Vector2? scaleModulate = null)
+    protected async Task PlayInstantAnimation(string animName, ITarget target, int track = 0, string eventName = null, Vector2? posModulate = null, Vector2? scaleModulate = null)
     {
         var node = Main.Animator;
         var sp = SpineHandler.Get();

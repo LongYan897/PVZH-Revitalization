@@ -2,7 +2,6 @@ using Extension;
 using Godot;
 using System;
 using System.Threading.Tasks;
-using Scene;
 public partial class CardOpening : Node2D
 {
     //节点
@@ -26,7 +25,7 @@ public partial class CardOpening : Node2D
         ExplodeEffect = GetNode<TextureRect>("爆炸特效/爆炸特效");
         CardNode = GetNode<TextureRect>("卡包");
         Highlight = GetNode<TextureRect>("高亮");
-        UltimatePos = GetViewportRect().Size / 2 - new Vector2(0,0);
+        UltimatePos = GetViewportRect().Size / 2 - new Vector2(0, 0);
         Crack.Scale = new Vector2(0, 1.242f);
         await IntroAn();
         await IdleAn();
@@ -82,7 +81,7 @@ public partial class CardOpening : Node2D
         for (int i = 0; i < 6; i++)
         {
             tween.TweenProperty(CardNode, "self_modulate", new Color(2, 2, 2, 1), duration * 0.5f);
-            tween.Parallel().TweenProperty(CardNode, "scale",Vector2.One + offsetScale, duration * 0.5f);
+            tween.Parallel().TweenProperty(CardNode, "scale", Vector2.One + offsetScale, duration * 0.5f);
             tween.TweenProperty(CardNode, "self_modulate", new Color(1, 1, 1, 1), duration * 0.5f);
             tween.Parallel().TweenProperty(CardNode, "scale", Vector2.One - offsetScale, duration * 0.5f);
             duration *= 0.9f;

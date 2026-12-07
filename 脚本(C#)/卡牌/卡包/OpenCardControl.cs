@@ -2,15 +2,13 @@ using Card.Pack;
 using Controller;
 using Controller.WavPlay;
 using Extension;
-using FileExtension;
 using Godot;
+using Pack;
 using Play;
 using Scene;
 using Spine;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text.Json.Nodes;
 using System.Threading.Tasks;
 
 namespace Card;
@@ -147,7 +145,7 @@ public partial class OpenCardControl : SubMenuScene
         var drawResult = CalculateCards();
         PileCardCount = Math.Max(CardCount - 1, 0);
 
-        var packScene = GD.Load<PackedScene>(PackScenePath);
+        var packScene = PackScenePath.Load<PackedScene>();
         if (packScene == null)
         {
             GD.PushError($"[OpenCardControl] 找不到 {PackScenePath}");
@@ -387,7 +385,7 @@ public partial class OpenCardControl : SubMenuScene
         card.SetAmount(count);
         await CardIntroAn(card, groupName, fit);
     }
-    private async Task CardIntroAn(NodeCard card,string groupName,float fit)
+    private async Task CardIntroAn(NodeCard card, string groupName, float fit)
     {
         Tween tween = CreateTween();
         Tween tween1 = null;
@@ -410,7 +408,7 @@ public partial class OpenCardControl : SubMenuScene
                 .SetEase(Tween.EaseType.InOut);
 
             tween1 = CreateTween();
-            tween1.TweenProperty(card, "rotation",0, 0.7f)
+            tween1.TweenProperty(card, "rotation", 0, 0.7f)
                 .SetTrans(Tween.TransitionType.Back)
                 .SetEase(Tween.EaseType.Out);
         }
@@ -434,7 +432,7 @@ public partial class OpenCardControl : SubMenuScene
         }
         else if (groupName == "传说")
         {
-            card.Scale = new(0,0);
+            card.Scale = new(0, 0);
             tween.TweenProperty(card, "scale", Vector2.One * fit * 2f, 0.4f)
                 .SetTrans(Tween.TransitionType.Quad)
                 .SetEase(Tween.EaseType.Out);

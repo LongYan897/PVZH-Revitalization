@@ -1,6 +1,7 @@
 using Card;
 using Card.Pack;
 using Hero.Model;
+using Rewards;
 using System.Collections.Generic;
 
 namespace Play;

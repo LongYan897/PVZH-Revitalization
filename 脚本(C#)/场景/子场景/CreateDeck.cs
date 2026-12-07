@@ -3,11 +3,6 @@ using Godot;
 using Hero.Model;
 using Pack;
 using Scene;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Card;
 
@@ -33,6 +28,6 @@ public partial class CreateDeck : SubMenu
 
     protected override void EnterField()
     {
-        DeckEditSubMenuScene.CurrentPack = new DIYPack() { Hero = Hero , PackName = ""};
+        DeckEditSubMenuScene.CurrentPack = new DIYPack() { Hero = Hero, PackName = "" };
     }
 }

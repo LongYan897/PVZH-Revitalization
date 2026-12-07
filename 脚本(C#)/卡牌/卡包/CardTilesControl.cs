@@ -1,6 +1,7 @@
 using Card;
 using Controller;
 using Godot;
+using Pack;
 using Scene;
 using System.Threading.Tasks;
 
@@ -28,12 +29,11 @@ public partial class CardTilesControl : SubMenuScene
             GD.PushWarning("[CardTilesControl] 场景里没找到 返回按钮(TextureButton)");
 
         IntroAn(0.6f);
-        var Tile = GD.Load<PackedScene>("res://场景(C#)/卡包/卡包.tscn");
+        var Tile = "res://场景(C#)/卡包/卡包.tscn".Load<PackedScene>();
         for (int i = 1; i <= 5; i++)
         {
             var NewTile = Tile.Instantiate<CardTile>();
             CardTilesGroup.AddChild(NewTile);
-            // 右侧详情栏是本场景的节点，卡包.tscn 里没有，必须从外面注入给磁贴
             NewTile.DetailedCardList = DetailCardList;
             NewTile.LoadResource(i % 2 == 0 ? "Pack1" : "Pack2");
 

@@ -28,6 +28,8 @@ public static class CardRegistryField
     [URL]
     public static string 召唤 => "把随机卡牌加入手牌。";
     [URL]
+    public static string 变化 => "使_单位_变成其他_单位_。";
+    [URL]
     public static string 额外战斗 => "使一条线上的所有_单位_额外进行攻击。";
     [URL]
     public static string 融合 => "在这{#/&:Campifier}{#/&:Camp}上打出{#/&:n}来使用此能力。";
@@ -40,7 +42,11 @@ public static class CardRegistryField
     [URL]
     public static string 墓碑 => "躲在墓碑下，直到锦囊牌阶段。";
     [URL]
+    public static string 回合开始 => "僵尸出牌阶段开始。";
+    [URL]
     public static string 本回合 => "直到战斗阶段结束。";
     [URL]
     public static string 下回合 => "直到僵尸出牌阶段开始。";
+    [URL]
+    public static string 收到伤害 => "卡牌对_单位_造成=Health=。";
 }

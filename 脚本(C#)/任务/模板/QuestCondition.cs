@@ -1,7 +1,6 @@
 using Card;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace Quest;
 
@@ -18,7 +17,7 @@ public sealed class QuestCondition
     /// <summary>
     /// 重置进度(放弃任务时使用)
     /// </summary>
-    internal void Reset()
+    public void Reset()
     {
         Current = 0;
     }
@@ -46,11 +45,6 @@ public sealed class QuestCondition
     /// 该目标的显示文本
     /// </summary>
     public string Title { get; init; }
-
-    /// <summary>
-    /// 变量名(用于描述中的 =Sign={N})
-    /// </summary>
-    public string Sign { get; init; }
 
     /// <summary>
     /// 命中判定，返回 true 表示本次时点算命中并推进进度
@@ -89,7 +83,7 @@ public sealed class QuestCondition
     /// <param name="card">触发时点的卡牌</param>
     /// <param name="parameters">触发时点的参数</param>
     /// <returns>是否命中目标</returns>
-    internal bool TryAdvance(Timing timing, CardModel card, object[] parameters)
+    public bool TryAdvance(Timing timing, CardModel card, object[] parameters)
     {
         if (IsCompleted) return false;
         if (!Advance(timing, card, parameters)) return false;

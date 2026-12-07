@@ -1,6 +1,5 @@
 using Battle;
 using Godot;
-using Logger;
 using Pack;
 using System.Threading.Tasks;
 
@@ -41,8 +40,8 @@ public class FireBuff(int amount) : StackableBuff(amount)
                 {
                     var scale = instance.Scale;
                     Tween tween = instance.CreateTween();
-                    tween.TweenProperty(instance,"scale", scale * 1.5f , 0.2f).SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Quad);
-                    tween.Parallel().TweenProperty(instance,"modulate", new Color(1,1,1,0) , 0.2f).SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Quad);
+                    tween.TweenProperty(instance, "scale", scale * 1.5f, 0.2f).SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Quad);
+                    tween.Parallel().TweenProperty(instance, "modulate", new Color(1, 1, 1, 0), 0.2f).SetEase(Tween.EaseType.Out).SetTrans(Tween.TransitionType.Quad);
                     await tween.ToTask();
                     instance.QueueFree();
                 }
@@ -51,7 +50,7 @@ public class FireBuff(int amount) : StackableBuff(amount)
     }
 
     [URL]
-    public static string 灼烧 => "在下次自己线上战斗开始之前：对这只僵尸造成=Health={-{#/&:x}}。";
+    public static string 灼烧 => "在_下一次_自己线上战斗开始之前：对这只僵尸造成=Health={#/&:n+FBNgx}。";
     [IconText("ffffff")]
     public const string Fire = "res://素材(C#)/文本图片/Fire.png";
 }

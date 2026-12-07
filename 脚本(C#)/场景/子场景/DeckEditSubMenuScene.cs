@@ -2,7 +2,6 @@ using Card;
 using Card.Pack;
 using Controller;
 using Godot;
-using Hero;
 using Hero.Model;
 using Pack;
 using Play;
@@ -10,7 +9,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using Widgets;
 
 namespace Scene;
 

@@ -21,6 +21,11 @@ public enum QuestType
     Daily,
 
     /// <summary>
+    /// 特殊
+    /// </summary>
+    Special,
+
+    /// <summary>
     /// 活动
     /// </summary>
     Event,

@@ -511,7 +511,7 @@ public class FighterCardModel : CardModel, IDamageCard, IHealthCard
             await Die(VariableReason.Damaged | reason, stack, immediateDeath);
     }
     /// <summary>
-    /// 是否有初始血量
+    /// 是否有初始攻击力
     /// </summary>
     public bool BornWithAtk { get; private set; }
 
@@ -794,6 +794,17 @@ public class FighterCardModel : CardModel, IDamageCard, IHealthCard
 
     /// <summary>动画容器类型</summary>
     public enum AnimSlot { Main, Atk, Hp }
+
+    /// <summary>
+    /// 切换插槽
+    /// </summary>
+    public void SwitchAttachment(string id, string attachment)
+    {
+        if (!IsPlaced) return;
+
+        var fighter = Fighter.GetNode(this);
+        fighter.AnimationNode.SetAttachment(id, attachment);
+    }
 
     /// <summary>
     /// 往指定动画容器下挂一个子节点。

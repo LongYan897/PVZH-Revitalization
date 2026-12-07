@@ -1,7 +1,6 @@
 using Card;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 
 namespace Battle;
@@ -51,7 +50,7 @@ public abstract class Hooker : Buff
     }
 }
 
-internal static class HookManager
+public static class HookManager
 {
     private static readonly object SyncRoot = new();
     private static readonly List<IBattleHook> Hooks = new();

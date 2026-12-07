@@ -1,4 +1,3 @@
-using FileExtension;
 using Godot;
 using Play;
 using System;
@@ -41,22 +40,19 @@ public partial class CardPackExtensions
     /// <summary>抽卡，同时返回"按组"的明细（开包结果界面用这个）</summary>
     public PackDrawResult DrawPack(string packName, int Count, PlayerAsset player = null, bool save = false)
     {
-        player ??= new();
+        player ??= PlayerManager.HostPlayer?.Asset ?? new();
         List<(string Card, int Count)> res = new();
         // 按组记录：组名 + 卡名 + 这个组抽到几张
         List<(string Group, string Card, int Count)> resByGroup = new();
-        FileJson file = new();
-        FileJson playerAssetFile = new();
 
-        var playerAsset = playerAssetFile.Open("res://数据(C#)/playerAsset.json")
-            .OpenObject("CardCounts");
+        var root = JsonNode.Parse(FileAccess.GetFileAsString("res://数据(C#)/cardPack.json"));
+        var packs = root[packName]["group"].AsArray();
 
-        file.Open("res://数据(C#)/cardPack.json");
-        var packs = file.OpenObject(packName).GetArray<JsonObject>("group");
         List<(string Name, int Count)> packRemains = new();
         //计算每个组可抽取的数量
-        foreach (var i in packs)
+        foreach (var node in packs)
         {
+            var i = node.AsObject();
             if (!i.ContainsKey("Name")) throw new FormatException("文件没有Name");
             if (!i.ContainsKey("Cards")) throw new FormatException("文件没有Cards");
             if (!i.ContainsKey("MaxCount")) throw new FormatException("文件没有MaxCount");
@@ -71,7 +67,7 @@ public partial class CardPackExtensions
                 foreach (JsonNode card in cards)
                 {
                     string cardName = card?.GetValue<string>();
-                    remainCount += Math.Max(maxCount - playerAsset.GetVariable(cardName, 0), 0);
+                    remainCount += Math.Max(maxCount - player.GetAmount(cardName), 0);
                 }
             }
             packRemains.Add((i["Name"].GetValue<string>(), hasMax ? remainCount : -1));
@@ -82,8 +78,9 @@ public partial class CardPackExtensions
         for (int index = 0; index < packs.Count; index++)
         {
             var cardName = packRemains[index].Name;
-            double baseRate = JsonDouble(packs[index]["BaseRate"]);
-            double utRate = JsonDouble(packs[index]["UltimateRate"]);
+            var obj = packs[index].AsObject();
+            double baseRate = JsonDouble(obj["BaseRate"]);
+            double utRate = JsonDouble(obj["UltimateRate"]);
             BasePackRates.Add((cardName,
                 packRemains[index].Count == 0
                 ? 0
@@ -135,8 +132,9 @@ public partial class CardPackExtensions
         }
         //开始处理每个组抽到的具体卡牌
         var groupIndex = -1;
-        foreach (var group in packs)
+        foreach (var node in packs)
         {
+            var group = node.AsObject();
             groupIndex++;
             string groupName = group["Name"]?.GetValue<string>() ?? "";
             List<(string Name, int Count)> drawcards = new();
@@ -151,7 +149,7 @@ public partial class CardPackExtensions
                 drawcards.Add((cardName, 0));
                 int remainCount = maxCount == 0
                     ? -1
-                    : Math.Max(maxCount - playerAsset.GetVariable<int>(cardName, 0), 0);
+                    : Math.Max(maxCount - player.GetAmount(cardName), 0);
                 if (remainCount != 0)
                 {
                     cardsCount.Add((index, remainCount));
@@ -168,20 +166,18 @@ public partial class CardPackExtensions
                 cardsCount[ri] = (cardsCount[ri].Index, cardsCount[ri].Count - 1);
                 if (cardsCount[ri].Count == 0) cardsCount.RemoveAt(ri);
             }
-            //调试信息
-            foreach (var i in drawcards)
-            {
-                //GD.Print($"CardName:{i.Name.PadRight(15)}\t Count:{i.Count}");
-            }
-            //修改实际卡牌数量
-            System.Collections.Generic.Dictionary<string, int> fileCardsCount = playerAsset.GetEntries<int>();
+
+            //把抽到的卡牌加入玩家资产并记录结果
             foreach (var i in drawcards)
             {
                 if (i.Count == 0) continue;
                 string cardName = i.Name;
-                int count = 0;
-                fileCardsCount.TryGetValue(cardName, out count);
-                fileCardsCount[cardName] = count + i.Count;
+                var template = CardModel.GetTemplate(cardName);
+                if (template != null)
+                {
+                    for (int k = 0; k < i.Count; k++)
+                        player.AddCard(template.Clone());
+                }
                 //返回结果（按组明细 + 按卡名合并，两份都记）
                 resByGroup.Add((groupName, cardName, i.Count));
                 int resultIndex = res.FindIndex(item => item.Card == cardName);
@@ -195,8 +191,6 @@ public partial class CardPackExtensions
                     res.Add((cardName, i.Count));
                 }
             }
-            playerAsset.SetEntries(fileCardsCount);
-            if (save) playerAsset.Save();
         }
 
         //打印调试信息
@@ -212,8 +206,6 @@ public partial class CardPackExtensions
         {
             GD.Print($"{i.Name}抽取数量: {i.Count}");
         }
-        //file.SetVariable("group", packs);
-        //file.Save();
         return new PackDrawResult(res, resByGroup);
     }
     /// <summary>

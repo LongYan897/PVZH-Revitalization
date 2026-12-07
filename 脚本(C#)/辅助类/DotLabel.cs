@@ -1,12 +1,37 @@
 using Godot;
 using System;
 using System.Globalization;
+using System.Text.RegularExpressions;
 
 namespace Pack;
 
 [GlobalClass, Tool]
 public partial class DotLabel : Label
 {
+    private static readonly Regex IntSegmentRegex =
+    new Regex(@"(?<![\d,])-?(?:\d{1,3}(?:,\d{3})+|\d+)(?![\d,])",
+              RegexOptions.Compiled);
+
+    private static string Normalize(string raw)
+    {
+        if (string.IsNullOrWhiteSpace(raw))
+            return new DotInt(0).ToString();
+
+        return IntSegmentRegex.Replace(raw, match =>
+        {
+            string numberText = match.Value.Replace(",", "");
+
+            if (long.TryParse(numberText,
+                              NumberStyles.Integer,
+                              CultureInfo.InvariantCulture,
+                              out long value))
+            {
+                return new DotInt(value).ToString();
+            }
+
+            return match.Value;
+        });
+    }
     public event Action<string> TextChanged;
 
     [Export]
@@ -50,6 +75,13 @@ public partial class DotLabel : Label
         return base._Set(property, value);
     }
 
+    public override void _Ready()
+    {
+        HorizontalAlignment = HorizontalAlignment.Center;
+        VerticalAlignment = VerticalAlignment.Center;
+        AddThemeFontOverride("font", "res://素材/字体/CAFBL___.ttf".Load<FontFile>());
+    }
+
     public override void _Process(double delta)
     {
         string formatted = Normalize(Text);
@@ -58,21 +90,6 @@ public partial class DotLabel : Label
             Text = formatted;
             TextChanged?.Invoke(formatted);
             NotifyPropertyListChanged();
-        }
-    }
-
-    private static string Normalize(string raw)
-    {
-        if (string.IsNullOrWhiteSpace(raw))
-            return new DotInt(0).ToString();
-
-        try
-        {
-            return ((DotInt)raw).ToString();
-        }
-        catch (FormatException)
-        {
-            return new DotInt(0).ToString();
         }
     }
 }

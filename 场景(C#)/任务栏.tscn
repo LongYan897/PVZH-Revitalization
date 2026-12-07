@@ -2,29 +2,26 @@
 
 [ext_resource type="Shader" uid="uid://bv5be4khi3m7r" path="res://着色器/背景.gdshader" id="1_gf1jq"]
 [ext_resource type="Texture2D" uid="uid://dc6ikwv36qptw" path="res://素材/ui/任务/QuestBoardWood.png" id="1_qehtt"]
-[ext_resource type="PackedScene" uid="uid://tk2k0cvd2p43" path="res://场景(C#)/任务便签.tscn" id="2_8iu1j"]
+[ext_resource type="Script" uid="uid://bwtkopmtxj4dy" path="res://脚本(C#)/场景/子场景/PlayerQuestSubScene.cs" id="1_uxopb"]
 [ext_resource type="Texture2D" uid="uid://ca5340u4hjfsi" path="res://素材/ui/背景图/背景图.png" id="2_rtb1n"]
 [ext_resource type="Script" uid="uid://c4d6enygyoawb" path="res://脚本(C#)/场景/BgFrame.cs" id="3_a2tjb"]
 [ext_resource type="Script" uid="uid://bgqglerkcylxx" path="res://addons/SmoothScroll/smooth_scroll_container.gd" id="3_c0f2v"]
-[ext_resource type="Texture2D" uid="uid://cbk25jehwcagf" path="res://素材/ui/段位/段位标志/rankicon_1.png" id="3_cbxt8"]
 [ext_resource type="Script" uid="uid://b7h0k2h2qwlqv" path="res://addons/SmoothScroll/scroll_damper/expo_scroll_damper.gd" id="4_g8d3h"]
 [ext_resource type="Texture2D" uid="uid://n8d7v68l4e5y" path="res://素材/ui/段位/frame_0.png" id="4_xqkfi"]
 [ext_resource type="Script" uid="uid://djw2uav0wcgkd" path="res://脚本(C#)/辅助类/MinimumHFlowContainer.cs" id="5_g8d3h"]
 [ext_resource type="Script" uid="uid://bcd08d064sm24" path="res://脚本(C#)/辅助类/MinimumVFlowContainer.cs" id="6_a3nih"]
-[ext_resource type="Texture2D" uid="uid://ddh53raukwl2s" path="res://素材/ui/任务/底边.png" id="6_c84qc"]
-[ext_resource type="PackedScene" uid="uid://c818mqun8ep53" path="res://场景(C#)/任务描述.tscn" id="6_eiv5o"]
-[ext_resource type="PackedScene" uid="uid://bhwbw81o6gl03" path="res://场景(C#)/任务页.tscn" id="7_mh3l0"]
+[ext_resource type="Texture2D" uid="uid://bh4lvssc2j1mm" path="res://素材/ui/任务/QuestWood1.png" id="10_gf1jq"]
 [ext_resource type="FontFile" uid="uid://badjjkcoivak" path="res://素材/字体/CAFLT___.ttf" id="10_qehtt"]
 [ext_resource type="Texture2D" uid="uid://bxjqu4jh232xp" path="res://素材/ui/段位/star_0.png" id="11_plssu"]
-[ext_resource type="Texture2D" uid="uid://m4877pe2lgwp" path="res://素材/ui/任务/QuestIron.png" id="12_410ol"]
-[ext_resource type="Texture2D" uid="uid://cxiuknmdetafv" path="res://素材/ui/任务/QuestClue.png" id="13_uxopb"]
+[ext_resource type="Texture2D" uid="uid://dds5vtrpu6s4w" path="res://素材/ui/任务/QuestBarWood.png" id="12_qyi1x"]
 [ext_resource type="Texture2D" uid="uid://dqtbnidxguueu" path="res://素材/ui/任务/QuestBarUp.png" id="14_410ol"]
-[ext_resource type="Texture2D" uid="uid://kj3ei6bbae6x" path="res://素材/ui/任务/QuestStar.png" id="14_qyi1x"]
+[ext_resource type="FontFile" uid="uid://b61u0diq1brcc" path="res://素材/字体/CAFBL___.ttf" id="14_nn0rd"]
 [ext_resource type="Script" uid="uid://h2i6yqcy4wfu" path="res://脚本(C#)/辅助类/SpecLabel.cs" id="14_xqkfi"]
-[ext_resource type="Texture2D" uid="uid://bo1ucxfgbw6ol" path="res://素材/ui/段位/段位标志/rankicon_12.png" id="16_jhyom"]
-[ext_resource type="Texture2D" uid="uid://cmwscsjipnpgi" path="res://素材/ui/段位/段位标志/rankicon_10.png" id="17_2yl0b"]
-[ext_resource type="Texture2D" uid="uid://dlmhp02h2gwff" path="res://素材/ui/段位/段位标志/rankicon_2.png" id="18_7qwa5"]
-[ext_resource type="Texture2D" uid="uid://cmbl7sxiiyuyw" path="res://素材/ui/任务/QuestLegend.png" id="21_jhyom"]
+[ext_resource type="Script" uid="uid://b1u3rt0arf1cc" path="res://脚本(C#)/辅助类/DotLabel.cs" id="15_dyjq2"]
+[ext_resource type="FontFile" uid="uid://dn6al23n2nvrj" path="res://素材/字体/CAFBD___.ttf" id="16_nn0rd"]
+[ext_resource type="Texture2D" uid="uid://cbk25jehwcagf" path="res://素材/ui/段位/段位标志/rankicon_1.png" id="16_qyi1x"]
+[ext_resource type="Texture2D" uid="uid://ba8g6hxncxwel" path="res://素材/ui/任务/QuestBarUpEvent.png" id="21_dyjq2"]
+[ext_resource type="Texture2D" uid="uid://cbc0yuqwcm233" path="res://素材/ui/任务/QuestBarUpHero.png" id="22_gf1jq"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7qwa5"]
 shader = ExtResource("1_gf1jq")
@@ -103,13 +100,39 @@ script = ExtResource("4_g8d3h")
 [sub_resource type="Resource" id="Resource_eiv5o"]
 script = ExtResource("4_g8d3h")
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ryf4d"]
+bg_color = Color(0, 0, 0, 0.6156863)
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_demgc"]
+bg_color = Color(0.015833318, 0.95, 0, 1)
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_b8otg"]
+bg_color = Color(0.011666656, 0.7, 0, 1)
+corner_radius_bottom_right = 4
+
+[sub_resource type="FontVariation" id="FontVariation_nwk31"]
+base_font = ExtResource("10_qehtt")
+
+[sub_resource type="FontVariation" id="FontVariation_qyi1x"]
+base_font = ExtResource("16_nn0rd")
+variation_transform = Transform2D(1, 0.3, 0, 1, 0, 0)
+
 [sub_resource type="Resource" id="Resource_g8d3h"]
 script = ExtResource("4_g8d3h")
 
 [sub_resource type="Resource" id="Resource_mh3l0"]
 script = ExtResource("4_g8d3h")
 
-[node name="任务栏" type="Node2D" unique_id=261983100]
+[sub_resource type="FontVariation" id="FontVariation_dtmmf"]
+base_font = ExtResource("10_qehtt")
+
+[node name="任务栏" type="Node2D" unique_id=1232846258]
+script = ExtResource("1_uxopb")
+metadata/_custom_type_script = "uid://bwtkopmtxj4dy"
 
 [node name="Bg" type="Sprite2D" parent="." unique_id=255586613]
 unique_name_in_owner = true
@@ -122,6 +145,12 @@ texture = ExtResource("2_rtb1n")
 script = ExtResource("3_a2tjb")
 Color = Color(0.14799999, 0.5426666, 0.74, 1)
 metadata/_custom_type_script = "uid://c4d6enygyoawb"
+
+[node name="背景板" type="Sprite2D" parent="." unique_id=454315488]
+self_modulate = Color(0.16, 0.16, 0.16, 0.50980395)
+position = Vector2(1040, 421)
+scale = Vector2(0.825, 0.758)
+texture = ExtResource("1_qehtt")
 
 [node name="Sprite2D9" type="Sprite2D" parent="." unique_id=1696177713]
 visible = false
@@ -137,6 +166,191 @@ offset_right = 1303.0
 offset_bottom = 740.0
 color = Color(0, 0, 0, 0.49411765)
 
+[node name="SmoothScrollContainer4" type="ScrollContainer" parent="." unique_id=353547909]
+offset_left = 9.000001
+offset_top = 123.0
+offset_right = 653.0
+offset_bottom = 875.8571
+scale = Vector2(0.6, 0.6)
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+script = ExtResource("3_c0f2v")
+wheel_scroll_damper = SubResource("Resource_c84qc")
+dragging_scroll_damper = SubResource("Resource_a3nih")
+metadata/_custom_type_script = "uid://bgqglerkcylxx"
+
+[node name="MinimumHFlowContainer" type="HFlowContainer" parent="SmoothScrollContainer4" unique_id=1359528786]
+custom_minimum_size = Vector2(397, 0)
+layout_mode = 2
+script = ExtResource("5_g8d3h")
+metadata/_custom_type_script = "uid://djw2uav0wcgkd"
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="任务便签" type="Control" parent="SmoothScrollContainer4/MinimumHFlowContainer" unique_id=1843013153]
+custom_minimum_size = Vector2(644, 141)
+layout_mode = 2
+mouse_filter = 1
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="背景" type="Sprite2D" parent="SmoothScrollContainer4/MinimumHFlowContainer/任务便签" unique_id=857754135]
+unique_name_in_owner = true
+modulate = Color(0.21, 0.21, 0.21, 0.43529412)
+position = Vector2(321.5, 71.66666)
+rotation = -0.02272508
+texture = ExtResource("10_gf1jq")
+
+[node name="任务便签2" type="Control" parent="SmoothScrollContainer4/MinimumHFlowContainer" unique_id=698526924]
+custom_minimum_size = Vector2(644, 141)
+layout_mode = 2
+mouse_filter = 1
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="背景" type="Sprite2D" parent="SmoothScrollContainer4/MinimumHFlowContainer/任务便签2" unique_id=1162597683]
+modulate = Color(0.21, 0.21, 0.21, 0.43529412)
+position = Vector2(321.5, 71.66666)
+rotation = -0.02272508
+texture = ExtResource("10_gf1jq")
+
+[node name="任务便签3" type="Control" parent="SmoothScrollContainer4/MinimumHFlowContainer" unique_id=1539767943]
+custom_minimum_size = Vector2(644, 141)
+layout_mode = 2
+mouse_filter = 1
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="背景" type="Sprite2D" parent="SmoothScrollContainer4/MinimumHFlowContainer/任务便签3" unique_id=1153752027]
+modulate = Color(0.21, 0.21, 0.21, 0.43529412)
+position = Vector2(321.5, 71.66666)
+rotation = -0.02272508
+texture = ExtResource("10_gf1jq")
+
+[node name="任务便签4" type="Control" parent="SmoothScrollContainer4/MinimumHFlowContainer" unique_id=748158975]
+custom_minimum_size = Vector2(644, 141)
+layout_mode = 2
+mouse_filter = 1
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="背景" type="Sprite2D" parent="SmoothScrollContainer4/MinimumHFlowContainer/任务便签4" unique_id=1552299937]
+modulate = Color(0.21, 0.21, 0.21, 0.43529412)
+position = Vector2(321.5, 71.66666)
+rotation = -0.02272508
+texture = ExtResource("10_gf1jq")
+
+[node name="任务便签5" type="Control" parent="SmoothScrollContainer4/MinimumHFlowContainer" unique_id=830685274]
+custom_minimum_size = Vector2(644, 141)
+layout_mode = 2
+mouse_filter = 1
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="背景" type="Sprite2D" parent="SmoothScrollContainer4/MinimumHFlowContainer/任务便签5" unique_id=946897448]
+modulate = Color(0.21, 0.21, 0.21, 0.43529412)
+position = Vector2(321.5, 71.66666)
+rotation = -0.02272508
+texture = ExtResource("10_gf1jq")
+
+[node name="SmoothScrollContainer5" type="ScrollContainer" parent="." unique_id=117011324]
+offset_left = 392.0
+offset_top = 123.0
+offset_right = 1042.0
+offset_bottom = 1054.758
+scale = Vector2(0.65, 0.65)
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
+script = ExtResource("3_c0f2v")
+wheel_scroll_damper = SubResource("Resource_c84qc")
+dragging_scroll_damper = SubResource("Resource_a3nih")
+metadata/_custom_type_script = "uid://bgqglerkcylxx"
+
+[node name="MinimumHFlowContainer" type="HFlowContainer" parent="SmoothScrollContainer5" unique_id=1097754404]
+custom_minimum_size = Vector2(397, 0)
+layout_mode = 2
+script = ExtResource("5_g8d3h")
+metadata/_custom_type_script = "uid://djw2uav0wcgkd"
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="任务便签" type="Control" parent="SmoothScrollContainer5/MinimumHFlowContainer" unique_id=658989000]
+custom_minimum_size = Vector2(644, 141)
+layout_mode = 2
+mouse_filter = 1
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="背景" type="Sprite2D" parent="SmoothScrollContainer5/MinimumHFlowContainer/任务便签" unique_id=1558313849]
+modulate = Color(0.21, 0.21, 0.21, 0.43529412)
+position = Vector2(321.5, 71.66666)
+rotation = -0.02272508
+texture = ExtResource("10_gf1jq")
+
+[node name="任务便签2" type="Control" parent="SmoothScrollContainer5/MinimumHFlowContainer" unique_id=1443768722]
+custom_minimum_size = Vector2(644, 141)
+layout_mode = 2
+mouse_filter = 1
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="背景" type="Sprite2D" parent="SmoothScrollContainer5/MinimumHFlowContainer/任务便签2" unique_id=23540930]
+modulate = Color(0.21, 0.21, 0.21, 0.43529412)
+position = Vector2(321.5, 71.66666)
+rotation = -0.02272508
+texture = ExtResource("10_gf1jq")
+
+[node name="任务便签3" type="Control" parent="SmoothScrollContainer5/MinimumHFlowContainer" unique_id=1668389202]
+custom_minimum_size = Vector2(644, 141)
+layout_mode = 2
+mouse_filter = 1
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="背景" type="Sprite2D" parent="SmoothScrollContainer5/MinimumHFlowContainer/任务便签3" unique_id=1040970222]
+modulate = Color(0.21, 0.21, 0.21, 0.43529412)
+position = Vector2(321.5, 71.66666)
+rotation = -0.02272508
+texture = ExtResource("10_gf1jq")
+
+[node name="任务便签4" type="Control" parent="SmoothScrollContainer5/MinimumHFlowContainer" unique_id=606386488]
+custom_minimum_size = Vector2(644, 141)
+layout_mode = 2
+mouse_filter = 1
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="背景" type="Sprite2D" parent="SmoothScrollContainer5/MinimumHFlowContainer/任务便签4" unique_id=931239841]
+modulate = Color(0.21, 0.21, 0.21, 0.43529412)
+position = Vector2(321.5, 71.66666)
+rotation = -0.02272508
+texture = ExtResource("10_gf1jq")
+
+[node name="任务便签5" type="Control" parent="SmoothScrollContainer5/MinimumHFlowContainer" unique_id=1558639302]
+custom_minimum_size = Vector2(644, 141)
+layout_mode = 2
+mouse_filter = 1
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="背景" type="Sprite2D" parent="SmoothScrollContainer5/MinimumHFlowContainer/任务便签5" unique_id=439994556]
+modulate = Color(0.21, 0.21, 0.21, 0.43529412)
+position = Vector2(321.5, 71.66666)
+rotation = -0.02272508
+texture = ExtResource("10_gf1jq")
+
+[node name="任务便签6" type="Control" parent="SmoothScrollContainer5/MinimumHFlowContainer" unique_id=1407782333]
+custom_minimum_size = Vector2(644, 141)
+layout_mode = 2
+mouse_filter = 1
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="背景" type="Sprite2D" parent="SmoothScrollContainer5/MinimumHFlowContainer/任务便签6" unique_id=476452349]
+modulate = Color(0.21, 0.21, 0.21, 0.43529412)
+position = Vector2(321.5, 71.66666)
+rotation = -0.02272508
+texture = ExtResource("10_gf1jq")
+
+[node name="任务便签7" type="Control" parent="SmoothScrollContainer5/MinimumHFlowContainer" unique_id=986845740]
+custom_minimum_size = Vector2(644, 141)
+layout_mode = 2
+mouse_filter = 1
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="背景" type="Sprite2D" parent="SmoothScrollContainer5/MinimumHFlowContainer/任务便签7" unique_id=1010526202]
+modulate = Color(0.21, 0.21, 0.21, 0.43529412)
+position = Vector2(321.5, 71.66666)
+rotation = -0.02272508
+texture = ExtResource("10_gf1jq")
+
 [node name="SmoothScrollContainer2" type="ScrollContainer" parent="." unique_id=18135413]
 offset_left = 9.000001
 offset_top = 123.0
@@ -150,126 +364,12 @@ wheel_scroll_damper = SubResource("Resource_c84qc")
 dragging_scroll_damper = SubResource("Resource_a3nih")
 metadata/_custom_type_script = "uid://bgqglerkcylxx"
 
-[node name="MinimumHFlowContainer" type="HFlowContainer" parent="SmoothScrollContainer2" unique_id=1735134651]
+[node name="已接取任务" type="HFlowContainer" parent="SmoothScrollContainer2" unique_id=1735134651]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(397, 0)
 layout_mode = 2
 script = ExtResource("5_g8d3h")
 metadata/_custom_type_script = "uid://djw2uav0wcgkd"
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="任务便签" parent="SmoothScrollContainer2/MinimumHFlowContainer" unique_id=441583057 instance=ExtResource("2_8iu1j")]
-layout_mode = 2
-mouse_filter = 1
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="任务便签2" parent="SmoothScrollContainer2/MinimumHFlowContainer" unique_id=136873229 instance=ExtResource("2_8iu1j")]
-layout_mode = 2
-mouse_filter = 1
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="Button" parent="SmoothScrollContainer2/MinimumHFlowContainer/任务便签2" index="1" unique_id=361576177]
-mouse_filter = 1
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="Panel" parent="SmoothScrollContainer2/MinimumHFlowContainer/任务便签2" index="2" unique_id=1617515993]
-mouse_filter = 1
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="Panel" parent="SmoothScrollContainer2/MinimumHFlowContainer/任务便签2/Panel" index="0" unique_id=1997415526]
-mouse_filter = 1
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="背景" parent="SmoothScrollContainer2/MinimumHFlowContainer/任务便签2" index="3" unique_id=857754135]
-texture = ExtResource("12_410ol")
-
-[node name="主图标" parent="SmoothScrollContainer2/MinimumHFlowContainer/任务便签2" index="4" unique_id=1001956069]
-texture = ExtResource("16_jhyom")
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="标题" parent="SmoothScrollContainer2/MinimumHFlowContainer/任务便签2" index="6" unique_id=88194377]
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="任务便签3" parent="SmoothScrollContainer2/MinimumHFlowContainer" unique_id=990040009 instance=ExtResource("2_8iu1j")]
-layout_mode = 2
-mouse_filter = 1
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="Button" parent="SmoothScrollContainer2/MinimumHFlowContainer/任务便签3" index="1" unique_id=361576177]
-mouse_filter = 1
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="Panel" parent="SmoothScrollContainer2/MinimumHFlowContainer/任务便签3" index="2" unique_id=1617515993]
-mouse_filter = 1
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="Panel" parent="SmoothScrollContainer2/MinimumHFlowContainer/任务便签3/Panel" index="0" unique_id=1997415526]
-mouse_filter = 1
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="背景" parent="SmoothScrollContainer2/MinimumHFlowContainer/任务便签3" index="3" unique_id=857754135]
-texture = ExtResource("13_uxopb")
-
-[node name="主图标" parent="SmoothScrollContainer2/MinimumHFlowContainer/任务便签3" index="4" unique_id=1001956069]
-texture = ExtResource("17_2yl0b")
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="标题" parent="SmoothScrollContainer2/MinimumHFlowContainer/任务便签3" index="6" unique_id=88194377]
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="任务便签4" parent="SmoothScrollContainer2/MinimumHFlowContainer" unique_id=1419775552 instance=ExtResource("2_8iu1j")]
-layout_mode = 2
-mouse_filter = 1
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="背景2" parent="SmoothScrollContainer2/MinimumHFlowContainer/任务便签4" index="0" unique_id=1878226755]
-texture = ExtResource("14_qyi1x")
-
-[node name="Button" parent="SmoothScrollContainer2/MinimumHFlowContainer/任务便签4" index="1" unique_id=361576177]
-mouse_filter = 1
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="Panel" parent="SmoothScrollContainer2/MinimumHFlowContainer/任务便签4" index="2" unique_id=1617515993]
-mouse_filter = 1
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="Panel" parent="SmoothScrollContainer2/MinimumHFlowContainer/任务便签4/Panel" index="0" unique_id=1997415526]
-mouse_filter = 1
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="背景" parent="SmoothScrollContainer2/MinimumHFlowContainer/任务便签4" index="3" unique_id=857754135]
-texture = ExtResource("14_qyi1x")
-
-[node name="主图标" parent="SmoothScrollContainer2/MinimumHFlowContainer/任务便签4" index="4" unique_id=1001956069]
-texture = ExtResource("18_7qwa5")
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="标题" parent="SmoothScrollContainer2/MinimumHFlowContainer/任务便签4" index="6" unique_id=88194377]
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="任务便签5" parent="SmoothScrollContainer2/MinimumHFlowContainer" unique_id=62999005 instance=ExtResource("2_8iu1j")]
-layout_mode = 2
-mouse_filter = 1
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="Button" parent="SmoothScrollContainer2/MinimumHFlowContainer/任务便签5" index="1" unique_id=361576177]
-mouse_filter = 1
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="Panel" parent="SmoothScrollContainer2/MinimumHFlowContainer/任务便签5" index="2" unique_id=1617515993]
-mouse_filter = 1
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="Panel" parent="SmoothScrollContainer2/MinimumHFlowContainer/任务便签5/Panel" index="0" unique_id=1997415526]
-mouse_filter = 1
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="背景" parent="SmoothScrollContainer2/MinimumHFlowContainer/任务便签5" index="3" unique_id=857754135]
-texture = ExtResource("21_jhyom")
-
-[node name="主图标" parent="SmoothScrollContainer2/MinimumHFlowContainer/任务便签5" index="4" unique_id=1001956069]
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="标题" parent="SmoothScrollContainer2/MinimumHFlowContainer/任务便签5" index="6" unique_id=88194377]
 metadata/_smooth_scroll_default_mouse_filter_set = true
 
 [node name="SmoothScrollContainer" type="ScrollContainer" parent="." unique_id=1364036502]
@@ -285,76 +385,43 @@ wheel_scroll_damper = SubResource("Resource_c84qc")
 dragging_scroll_damper = SubResource("Resource_a3nih")
 metadata/_custom_type_script = "uid://bgqglerkcylxx"
 
-[node name="MinimumHFlowContainer" type="HFlowContainer" parent="SmoothScrollContainer" unique_id=835266837]
+[node name="未接取任务" type="HFlowContainer" parent="SmoothScrollContainer" unique_id=835266837]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(397, 0)
 layout_mode = 2
 script = ExtResource("5_g8d3h")
 metadata/_custom_type_script = "uid://djw2uav0wcgkd"
 metadata/_smooth_scroll_default_mouse_filter_set = true
 
-[node name="任务便签" parent="SmoothScrollContainer/MinimumHFlowContainer" unique_id=1110904886 instance=ExtResource("2_8iu1j")]
-layout_mode = 2
-mouse_filter = 1
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="任务便签2" parent="SmoothScrollContainer/MinimumHFlowContainer" unique_id=1886042463 instance=ExtResource("2_8iu1j")]
-layout_mode = 2
-mouse_filter = 1
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="任务便签3" parent="SmoothScrollContainer/MinimumHFlowContainer" unique_id=827908572 instance=ExtResource("2_8iu1j")]
-layout_mode = 2
-mouse_filter = 1
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="任务便签4" parent="SmoothScrollContainer/MinimumHFlowContainer" unique_id=1585077162 instance=ExtResource("2_8iu1j")]
-layout_mode = 2
-mouse_filter = 1
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="任务便签5" parent="SmoothScrollContainer/MinimumHFlowContainer" unique_id=813468638 instance=ExtResource("2_8iu1j")]
-layout_mode = 2
-mouse_filter = 1
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="任务便签6" parent="SmoothScrollContainer/MinimumHFlowContainer" unique_id=644944581 instance=ExtResource("2_8iu1j")]
-layout_mode = 2
-mouse_filter = 1
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="任务便签7" parent="SmoothScrollContainer/MinimumHFlowContainer" unique_id=1719300714 instance=ExtResource("2_8iu1j")]
-layout_mode = 2
-mouse_filter = 1
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="任务便签8" parent="SmoothScrollContainer/MinimumHFlowContainer" unique_id=31044940 instance=ExtResource("2_8iu1j")]
-layout_mode = 2
-mouse_filter = 1
-metadata/_smooth_scroll_default_mouse_filter_set = true
-
-[node name="Node2D" type="Node2D" parent="." unique_id=522907422]
-position = Vector2(121.00001, 34)
+[node name="任务板" type="Node2D" parent="." unique_id=522907422]
+unique_name_in_owner = true
+position = Vector2(121, 34)
 scale = Vector2(0.9, 0.9)
 
-[node name="Sprite2D" type="Sprite2D" parent="Node2D" unique_id=2109982273]
+[node name="背景板" type="Sprite2D" parent="任务板" unique_id=2109982273]
+unique_name_in_owner = true
 position = Vector2(1023, 413.00003)
 scale = Vector2(0.91651785, 0.8416667)
 texture = ExtResource("1_qehtt")
 
-[node name="标题" type="Label" parent="Node2D/Sprite2D" unique_id=756018143]
+[node name="标题" type="Label" parent="任务板/背景板" unique_id=756018143]
+unique_name_in_owner = true
 offset_left = -116.74625
 offset_top = -329.10892
 offset_right = 253.13199
 offset_bottom = -205.54457
 scale = Vector2(1, 1.1)
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
 theme_override_fonts/font = ExtResource("10_qehtt")
 theme_override_font_sizes/font_size = 58
 text = "英雄克星"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="任务" type="ScrollContainer" parent="Node2D" unique_id=1493162793]
+[node name="任务" type="ScrollContainer" parent="任务板" unique_id=1493162793]
 offset_left = 797.77783
 offset_top = 369.0
 offset_right = 1247.7778
@@ -366,103 +433,314 @@ wheel_scroll_damper = SubResource("Resource_xqkfi")
 dragging_scroll_damper = SubResource("Resource_eiv5o")
 metadata/_custom_type_script = "uid://bgqglerkcylxx"
 
-[node name="MinimumHFlowContainer" type="HFlowContainer" parent="Node2D/任务" unique_id=741014772]
+[node name="MinimumHFlowContainer" type="HFlowContainer" parent="任务板/任务" unique_id=741014772]
 layout_mode = 2
 script = ExtResource("5_g8d3h")
 metadata/_custom_type_script = "uid://djw2uav0wcgkd"
 metadata/_smooth_scroll_default_mouse_filter_set = true
 
-[node name="Control" type="Control" parent="Node2D/任务/MinimumHFlowContainer" unique_id=1452910826]
+[node name="Control" type="Control" parent="任务板/任务/MinimumHFlowContainer" unique_id=1452910826]
 custom_minimum_size = Vector2(345, 10)
 layout_mode = 2
 mouse_filter = 1
 metadata/_smooth_scroll_default_mouse_filter_set = true
 
-[node name="任务" parent="Node2D/任务/MinimumHFlowContainer" unique_id=1529898007 instance=ExtResource("6_eiv5o")]
+[node name="任务1" type="Control" parent="任务板/任务/MinimumHFlowContainer" unique_id=1529898007]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(294, 52)
 layout_mode = 2
 mouse_filter = 1
 metadata/_smooth_scroll_default_mouse_filter_set = true
 
-[node name="任务2" parent="Node2D/任务/MinimumHFlowContainer" unique_id=1652457183 instance=ExtResource("6_eiv5o")]
+[node name="进度" type="Panel" parent="任务板/任务/MinimumHFlowContainer/任务1" unique_id=690554057]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 25.0
+offset_right = 442.0
+offset_bottom = 50.0
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_ryf4d")
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="进度条" type="Panel" parent="任务板/任务/MinimumHFlowContainer/任务1/进度" unique_id=1581332470]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 4.0
+offset_right = 427.88892
+offset_bottom = 21.0
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_demgc")
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="进度条阴影" type="Panel" parent="任务板/任务/MinimumHFlowContainer/任务1/进度" unique_id=676773106]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 14.0
+offset_right = 427.88892
+offset_bottom = 21.0
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_b8otg")
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="标签" type="Sprite2D" parent="任务板/任务/MinimumHFlowContainer/任务1" unique_id=1679015358]
+position = Vector2(30.5, 24.5)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("12_qyi1x")
+
+[node name="单行" type="RichTextLabel" parent="任务板/任务/MinimumHFlowContainer/任务1" unique_id=346655568]
+layout_mode = 0
+offset_left = 49.0
+offset_top = -15.0
+offset_right = 424.5
+offset_bottom = 29.5
+mouse_filter = 1
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/normal_font = SubResource("FontVariation_nwk31")
+theme_override_font_sizes/normal_font_size = 30
+theme_override_font_sizes/bold_font_size = 30
+theme_override_font_sizes/bold_italics_font_size = 30
+theme_override_font_sizes/italics_font_size = 30
+theme_override_font_sizes/mono_font_size = 30
+text = "任务是这个啊"
+scroll_active = false
+autowrap_mode = 0
+autowrap_trim_flags = 0
+vertical_alignment = 1
+script = ExtResource("14_xqkfi")
+metadata/_custom_type_script = "uid://h2i6yqcy4wfu"
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="Label" type="Label" parent="任务板/任务/MinimumHFlowContainer/任务1" unique_id=287604067]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 15.0
+offset_right = 442.0
+offset_bottom = 52.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("14_nn0rd")
+theme_override_font_sizes/font_size = 32
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("15_dyjq2")
+metadata/_custom_type_script = "uid://b1u3rt0arf1cc"
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="任务2" type="Control" parent="任务板/任务/MinimumHFlowContainer" unique_id=1652457183]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(294, 52)
 layout_mode = 2
 mouse_filter = 1
 metadata/_smooth_scroll_default_mouse_filter_set = true
 
-[node name="任务3" parent="Node2D/任务/MinimumHFlowContainer" unique_id=955354487 instance=ExtResource("6_eiv5o")]
+[node name="进度" type="Panel" parent="任务板/任务/MinimumHFlowContainer/任务2" unique_id=2088327741]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 25.0
+offset_right = 442.0
+offset_bottom = 50.0
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_ryf4d")
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="Panel" type="Panel" parent="任务板/任务/MinimumHFlowContainer/任务2/进度" unique_id=2132195112]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 4.0
+offset_right = 40.0
+offset_bottom = 21.0
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_demgc")
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="Panel2" type="Panel" parent="任务板/任务/MinimumHFlowContainer/任务2/进度" unique_id=1790385763]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 14.0
+offset_right = 40.0
+offset_bottom = 21.0
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_b8otg")
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="标签" type="Sprite2D" parent="任务板/任务/MinimumHFlowContainer/任务2" unique_id=686146929]
+position = Vector2(30.5, 24.5)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("12_qyi1x")
+
+[node name="单行" type="RichTextLabel" parent="任务板/任务/MinimumHFlowContainer/任务2" unique_id=949887676]
+layout_mode = 0
+offset_left = 49.0
+offset_top = -15.0
+offset_right = 424.5
+offset_bottom = 29.5
+mouse_filter = 1
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/normal_font = SubResource("FontVariation_nwk31")
+theme_override_font_sizes/normal_font_size = 30
+theme_override_font_sizes/bold_font_size = 30
+theme_override_font_sizes/bold_italics_font_size = 30
+theme_override_font_sizes/italics_font_size = 30
+theme_override_font_sizes/mono_font_size = 30
+text = "任务是这个啊"
+scroll_active = false
+autowrap_mode = 0
+autowrap_trim_flags = 0
+vertical_alignment = 1
+script = ExtResource("14_xqkfi")
+metadata/_custom_type_script = "uid://h2i6yqcy4wfu"
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="Label" type="Label" parent="任务板/任务/MinimumHFlowContainer/任务2" unique_id=1674624231]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 15.0
+offset_right = 442.0
+offset_bottom = 52.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("14_nn0rd")
+theme_override_font_sizes/font_size = 32
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("15_dyjq2")
+metadata/_custom_type_script = "uid://b1u3rt0arf1cc"
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="任务3" type="Control" parent="任务板/任务/MinimumHFlowContainer" unique_id=955354487]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(294, 52)
 layout_mode = 2
 mouse_filter = 1
 metadata/_smooth_scroll_default_mouse_filter_set = true
 
-[node name="Label" type="Label" parent="Node2D" unique_id=1330610601]
+[node name="进度" type="Panel" parent="任务板/任务/MinimumHFlowContainer/任务3" unique_id=691300115]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 25.0
+offset_right = 442.0
+offset_bottom = 50.0
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_ryf4d")
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="Panel" type="Panel" parent="任务板/任务/MinimumHFlowContainer/任务3/进度" unique_id=555496177]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 4.0
+offset_right = 40.0
+offset_bottom = 21.0
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_demgc")
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="Panel2" type="Panel" parent="任务板/任务/MinimumHFlowContainer/任务3/进度" unique_id=866026647]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 14.0
+offset_right = 40.0
+offset_bottom = 21.0
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_b8otg")
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="标签" type="Sprite2D" parent="任务板/任务/MinimumHFlowContainer/任务3" unique_id=973060415]
+position = Vector2(30.5, 24.5)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("12_qyi1x")
+
+[node name="单行" type="RichTextLabel" parent="任务板/任务/MinimumHFlowContainer/任务3" unique_id=1859886435]
+layout_mode = 0
+offset_left = 49.0
+offset_top = -15.0
+offset_right = 424.5
+offset_bottom = 29.5
+mouse_filter = 1
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/normal_font = SubResource("FontVariation_nwk31")
+theme_override_font_sizes/normal_font_size = 30
+theme_override_font_sizes/bold_font_size = 30
+theme_override_font_sizes/bold_italics_font_size = 30
+theme_override_font_sizes/italics_font_size = 30
+theme_override_font_sizes/mono_font_size = 30
+text = "任务是这个啊"
+scroll_active = false
+autowrap_mode = 0
+autowrap_trim_flags = 0
+vertical_alignment = 1
+script = ExtResource("14_xqkfi")
+metadata/_custom_type_script = "uid://h2i6yqcy4wfu"
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="Label" type="Label" parent="任务板/任务/MinimumHFlowContainer/任务3" unique_id=1690371030]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 15.0
+offset_right = 442.0
+offset_bottom = 52.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = ExtResource("14_nn0rd")
+theme_override_font_sizes/font_size = 32
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("15_dyjq2")
+metadata/_custom_type_script = "uid://b1u3rt0arf1cc"
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="Label" type="Label" parent="任务板" unique_id=1330610601]
 offset_left = 795.0
 offset_top = 546.0
 offset_right = 1253.0
 offset_bottom = 595.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
 theme_override_fonts/font = ExtResource("10_qehtt")
 theme_override_font_sizes/font_size = 36
 text = "奖励"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="副描述" type="RichTextLabel" parent="Node2D" unique_id=1801496386]
+[node name="副描述" type="RichTextLabel" parent="任务板" unique_id=1801496386]
+unique_name_in_owner = true
 offset_left = 802.0
 offset_top = 255.0
 offset_right = 1247.0
-offset_bottom = 308.0
-theme_override_colors/default_color = Color(0.23099999, 0.29715, 0.42, 1)
-theme_override_font_sizes/normal_font_size = 38
-theme_override_font_sizes/bold_font_size = 38
-theme_override_font_sizes/bold_italics_font_size = 38
-theme_override_font_sizes/italics_font_size = 38
-theme_override_font_sizes/mono_font_size = 38
-text = "让英雄看看"
+offset_bottom = 371.1111
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/normal_font = SubResource("FontVariation_qyi1x")
+theme_override_font_sizes/normal_font_size = 34
+theme_override_font_sizes/bold_font_size = 34
+theme_override_font_sizes/bold_italics_font_size = 34
+theme_override_font_sizes/italics_font_size = 34
+theme_override_font_sizes/mono_font_size = 34
 scroll_active = false
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("14_xqkfi")
 metadata/_custom_type_script = "uid://h2i6yqcy4wfu"
 
-[node name="副描述2" type="RichTextLabel" parent="Node2D" unique_id=1855694039]
-offset_left = 802.0
-offset_top = 292.0
-offset_right = 1247.0
-offset_bottom = 345.0
-theme_override_colors/default_color = Color(0.23099999, 0.29715, 0.42, 1)
-theme_override_font_sizes/normal_font_size = 38
-theme_override_font_sizes/bold_font_size = 38
-theme_override_font_sizes/bold_italics_font_size = 38
-theme_override_font_sizes/italics_font_size = 38
-theme_override_font_sizes/mono_font_size = 38
-text = "让英雄看看"
-scroll_active = false
-horizontal_alignment = 1
-vertical_alignment = 1
-script = ExtResource("14_xqkfi")
-metadata/_custom_type_script = "uid://h2i6yqcy4wfu"
-
-[node name="副描述3" type="RichTextLabel" parent="Node2D" unique_id=882799947]
-offset_left = 802.0
-offset_top = 329.0
-offset_right = 1247.0
-offset_bottom = 382.0
-theme_override_colors/default_color = Color(0.23099999, 0.29715, 0.42, 1)
-theme_override_font_sizes/normal_font_size = 38
-theme_override_font_sizes/bold_font_size = 38
-theme_override_font_sizes/bold_italics_font_size = 38
-theme_override_font_sizes/italics_font_size = 38
-theme_override_font_sizes/mono_font_size = 38
-text = "让英雄看看"
-scroll_active = false
-horizontal_alignment = 1
-vertical_alignment = 1
-script = ExtResource("14_xqkfi")
-metadata/_custom_type_script = "uid://h2i6yqcy4wfu"
-
-[node name="主图标" type="TextureRect" parent="Node2D" unique_id=1872861492]
+[node name="主图标" type="TextureRect" parent="任务板" unique_id=1872861492]
 unique_name_in_owner = true
 offset_left = 809.60004
 offset_top = 146.75256
@@ -470,18 +748,33 @@ offset_right = 937.60004
 offset_bottom = 274.75256
 scale = Vector2(0.75, 0.75)
 mouse_filter = 2
-texture = ExtResource("3_cbxt8")
+texture = ExtResource("16_qyi1x")
+expand_mode = 1
 
-[node name="图标" type="Sprite2D" parent="Node2D" unique_id=849182823]
+[node name="图标" type="Sprite2D" parent="任务板" unique_id=849182823]
 unique_name_in_owner = true
 position = Vector2(857.6, 196.75255)
 scale = Vector2(1.2, 1.2)
 texture = ExtResource("4_xqkfi")
 
-[node name="Sprite2D4" type="Sprite2D" parent="Node2D" unique_id=606358723]
-position = Vector2(1223.3334, 684.44446)
-scale = Vector2(0.88888896, 0.88888896)
+[node name="星星" type="Sprite2D" parent="任务板" unique_id=606358723]
+unique_name_in_owner = true
+z_index = 45
+position = Vector2(1207.7777, 691.11115)
+scale = Vector2(1.2, 1.2)
 texture = ExtResource("11_plssu")
+
+[node name="奖励1" type="Node2D" parent="任务板" unique_id=450561202]
+unique_name_in_owner = true
+position = Vector2(1025.5555, 637.7779)
+
+[node name="奖励2" type="Node2D" parent="任务板" unique_id=1472876326]
+unique_name_in_owner = true
+position = Vector2(921.11115, 637.77783)
+
+[node name="奖励3" type="Node2D" parent="任务板" unique_id=19802165]
+unique_name_in_owner = true
+position = Vector2(1127.7778, 637.77783)
 
 [node name="Sprite2D3" type="Sprite2D" parent="." unique_id=137844873]
 position = Vector2(210, 75)
@@ -510,12 +803,12 @@ vertical_alignment = 1
 metadata/_smooth_scroll_default_mouse_filter_set = true
 
 [node name="SmoothScrollContainer3" type="ScrollContainer" parent="." unique_id=1460176909]
-offset_left = 428.0
-offset_top = 43.0
-offset_right = 2595.1426
-offset_bottom = 218.0
+offset_left = 399.0
+offset_top = 38.0
+offset_right = 2288.0
+offset_bottom = 213.0
 scale = Vector2(0.5, 0.5)
-horizontal_scroll_mode = 0
+horizontal_scroll_mode = 3
 vertical_scroll_mode = 0
 script = ExtResource("3_c0f2v")
 wheel_scroll_damper = SubResource("Resource_g8d3h")
@@ -529,40 +822,154 @@ script = ExtResource("6_a3nih")
 metadata/_custom_type_script = "uid://bcd08d064sm24"
 metadata/_smooth_scroll_default_mouse_filter_set = true
 
-[node name="任务页" parent="SmoothScrollContainer3/MinimumVFlowContainer" unique_id=1390346446 instance=ExtResource("7_mh3l0")]
+[node name="Control2" type="Control" parent="SmoothScrollContainer3/MinimumVFlowContainer" unique_id=1638984253]
+custom_minimum_size = Vector2(677, 164)
 layout_mode = 2
 mouse_filter = 1
 metadata/_smooth_scroll_default_mouse_filter_set = true
 
-[node name="任务页2" parent="SmoothScrollContainer3/MinimumVFlowContainer" unique_id=1918338712 instance=ExtResource("7_mh3l0")]
+[node name="任务页" type="Control" parent="SmoothScrollContainer3/MinimumVFlowContainer" unique_id=1918338712]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(627, 164)
 layout_mode = 2
 mouse_filter = 1
 metadata/_smooth_scroll_default_mouse_filter_set = true
 
-[node name="任务页3" parent="SmoothScrollContainer3/MinimumVFlowContainer" unique_id=1740603595 instance=ExtResource("7_mh3l0")]
+[node name="阴影" type="Sprite2D" parent="SmoothScrollContainer3/MinimumVFlowContainer/任务页" unique_id=1521812499]
+self_modulate = Color(1, 1, 1, 0.18431373)
+position = Vector2(314, 91)
+texture = ExtResource("22_gf1jq")
+
+[node name="背景" type="Sprite2D" parent="SmoothScrollContainer3/MinimumVFlowContainer/任务页" unique_id=736415462]
+position = Vector2(302, 76)
+texture = ExtResource("22_gf1jq")
+
+[node name="Label" type="Label" parent="SmoothScrollContainer3/MinimumVFlowContainer/任务页" unique_id=898610839]
+layout_mode = 0
+offset_left = 1.0
+offset_right = 623.0
+offset_bottom = 154.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_fonts/font = SubResource("FontVariation_dtmmf")
+theme_override_font_sizes/font_size = 68
+text = "英雄任务"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="Button" type="Button" parent="SmoothScrollContainer3/MinimumVFlowContainer/任务页" unique_id=276082538]
+custom_minimum_size = Vector2(627, 164)
+layout_mode = 0
+offset_right = 627.0
+offset_bottom = 164.0
+mouse_filter = 1
+flat = true
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="任务页2" type="Control" parent="SmoothScrollContainer3/MinimumVFlowContainer" unique_id=1390346446]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(627, 164)
 layout_mode = 2
 mouse_filter = 1
 metadata/_smooth_scroll_default_mouse_filter_set = true
 
-[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=463833805]
-visible = false
-self_modulate = Color(0.8509804, 0.96862745, 1, 1)
-position = Vector2(390, 671)
-scale = Vector2(1.0756942, 0.4099999)
-texture = ExtResource("6_c84qc")
+[node name="阴影" type="Sprite2D" parent="SmoothScrollContainer3/MinimumVFlowContainer/任务页2" unique_id=1680325622]
+self_modulate = Color(1, 1, 1, 0.18431373)
+position = Vector2(314, 91)
+texture = ExtResource("21_dyjq2")
 
-[node name="Sprite2D6" type="Sprite2D" parent="." unique_id=428343094]
+[node name="背景" type="Sprite2D" parent="SmoothScrollContainer3/MinimumVFlowContainer/任务页2" unique_id=1895128380]
+position = Vector2(302, 76)
+texture = ExtResource("21_dyjq2")
+
+[node name="Label" type="Label" parent="SmoothScrollContainer3/MinimumVFlowContainer/任务页2" unique_id=2113361468]
+layout_mode = 0
+offset_left = 1.0
+offset_right = 623.0
+offset_bottom = 154.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_fonts/font = SubResource("FontVariation_dtmmf")
+theme_override_font_sizes/font_size = 68
+text = "活动任务"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="Button" type="Button" parent="SmoothScrollContainer3/MinimumVFlowContainer/任务页2" unique_id=596229328]
+custom_minimum_size = Vector2(627, 164)
+layout_mode = 0
+offset_right = 627.0
+offset_bottom = 164.0
+mouse_filter = 1
+flat = true
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="任务页3" type="Control" parent="SmoothScrollContainer3/MinimumVFlowContainer" unique_id=1740603595]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(627, 164)
+layout_mode = 2
+mouse_filter = 1
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="阴影" type="Sprite2D" parent="SmoothScrollContainer3/MinimumVFlowContainer/任务页3" unique_id=1136431077]
+self_modulate = Color(1, 1, 1, 0.18431373)
+position = Vector2(314, 91)
+texture = ExtResource("14_410ol")
+
+[node name="背景" type="Sprite2D" parent="SmoothScrollContainer3/MinimumVFlowContainer/任务页3" unique_id=1971650302]
+position = Vector2(302, 76)
+texture = ExtResource("14_410ol")
+
+[node name="Label" type="Label" parent="SmoothScrollContainer3/MinimumVFlowContainer/任务页3" unique_id=765172854]
+layout_mode = 0
+offset_left = 1.0
+offset_right = 623.0
+offset_bottom = 154.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 3
+theme_override_constants/shadow_offset_y = 3
+theme_override_fonts/font = SubResource("FontVariation_dtmmf")
+theme_override_font_sizes/font_size = 68
+text = "日常任务"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="Button" type="Button" parent="SmoothScrollContainer3/MinimumVFlowContainer/任务页3" unique_id=80244574]
+custom_minimum_size = Vector2(627, 164)
+layout_mode = 0
+offset_right = 627.0
+offset_bottom = 164.0
+mouse_filter = 1
+flat = true
+metadata/_smooth_scroll_default_mouse_filter_set = true
+
+[node name="当前任务" type="Sprite2D" parent="." unique_id=428343094]
+unique_name_in_owner = true
 position = Vector2(576, 75)
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("14_410ol")
 
-[node name="Sprite2D3" type="Sprite2D" parent="Sprite2D6" unique_id=875086117]
+[node name="Control" type="Control" parent="当前任务" unique_id=1127588012]
+custom_minimum_size = Vector2(587, 139)
+layout_mode = 3
+anchors_preset = 0
+offset_left = -293.0
+offset_top = -69.0
+offset_right = 294.0
+offset_bottom = 70.0
+
+[node name="图标" type="Sprite2D" parent="当前任务" unique_id=875086117]
 self_modulate = Color(1, 1, 1, 0.22745098)
 z_index = -2
 position = Vector2(5.714279, 9.999998)
 texture = ExtResource("14_410ol")
 
-[node name="Label" type="Label" parent="Sprite2D6" unique_id=1348901632]
+[node name="Label" type="Label" parent="当前任务" unique_id=1348901632]
 offset_left = -284.2857
 offset_top = -67.14286
 offset_right = 284.2857
@@ -572,11 +979,6 @@ theme_override_constants/shadow_offset_x = 6
 theme_override_constants/shadow_offset_y = 6
 theme_override_fonts/font = ExtResource("10_qehtt")
 theme_override_font_sizes/font_size = 86
-text = "任务"
+text = "植物任务"
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[editable path="SmoothScrollContainer2/MinimumHFlowContainer/任务便签2"]
-[editable path="SmoothScrollContainer2/MinimumHFlowContainer/任务便签3"]
-[editable path="SmoothScrollContainer2/MinimumHFlowContainer/任务便签4"]
-[editable path="SmoothScrollContainer2/MinimumHFlowContainer/任务便签5"]

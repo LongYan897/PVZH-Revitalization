@@ -1,6 +1,7 @@
-using FileExtension;
 using Godot;
+using Pack;
 using Scene;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.Json.Nodes;
@@ -38,21 +39,35 @@ public partial class CardTile : Control
     {
         PackName = packName;
 
-        // ---- 1. 把 Pack1 / Pack2 这一层里的数值全部读出来 ----
-        FileJson json = new FileJson().Open(PackDataPath).OpenObject(PackName);
-        PackTitle = json.GetVariable("PackName", PackTitle);
-        IntroduceText = json.GetVariable("IntroduceText", IntroduceText);
-        PackTexture = json.GetVariable("PackTexture", PackTexture);
-        PackOpenTexture = json.GetVariable("PackOpenTexture", PackTexture);
-        MainColor = json.GetVariable("MainColor", MainColor);
-        TopColor = json.GetVariable("TopColor", TopColor);
-        Options = json.GetArray<JsonObject>("Options")
+        JsonObject json;
+        try
+        {
+            json = JsonNode.Parse(FileAccess.GetFileAsString(PackDataPath))?[PackName]?.AsObject();
+        }
+        catch (Exception e)
+        {
+            GD.PushError($"[CardTile] 读取 {PackDataPath} 里的 {PackName} 失败：{e.Message}");
+            return;
+        }
+        if (json == null)
+        {
+            GD.PushError($"[CardTile] {PackDataPath} 中找不到 {PackName}");
+            return;
+        }
+
+        PackTitle = json["PackName"]?.GetValue<string>() ?? PackTitle;
+        IntroduceText = json["IntroduceText"]?.GetValue<string>() ?? IntroduceText;
+        PackTexture = json["PackTexture"]?.GetValue<string>() ?? PackTexture;
+        PackOpenTexture = json["PackOpenTexture"]?.GetValue<string>() ?? PackTexture;
+        MainColor = json["MainColor"]?.GetValue<string>() ?? MainColor;
+        TopColor = json["TopColor"]?.GetValue<string>() ?? TopColor;
+        Options = (json["Options"]?.AsArray() ?? new JsonArray())
             .Select(option => new CardTileOption
             {
-                ButtonText = option["ButtonText"]?.GetValue<string>() ?? "1包",
-                PriceType = option["PriceType"]?.GetValue<string>() ?? "Gem",
-                Price = option["Price"]?.GetValue<int>() ?? 0,
-                PullCount = option["PullCount"]?.GetValue<int>() ?? 1
+                ButtonText = option?["ButtonText"]?.GetValue<string>() ?? "1包",
+                PriceType = option?["PriceType"]?.GetValue<string>() ?? "Gem",
+                Price = option?["Price"]?.GetValue<int>() ?? 0,
+                PullCount = option?["PullCount"]?.GetValue<int>() ?? 1
             }).ToList();
 
         // ---- 2. 取节点（底版/购买按钮组 是 Control，挂 AutoFitHBoxContainer.gd，不是 BoxContainer）----
@@ -82,7 +97,7 @@ public partial class CardTile : Control
         if (PackImage != null && !string.IsNullOrWhiteSpace(PackTexture))
         {
             if (ResourceLoader.Exists(PackTexture))
-                PackImage.Texture = GD.Load<Texture2D>(PackTexture);
+                PackImage.Texture = PackTexture.Load<Texture2D>();
             else
                 GD.PushWarning($"[CardTile] {PackName} 的 PackTexture 路径不存在：{PackTexture}");
         }
@@ -96,7 +111,7 @@ public partial class CardTile : Control
             ButtonGroup.RemoveChild(Child);
             Child.QueueFree();
         }
-        var OptionSlot = GD.Load<PackedScene>("res://场景(C#)/卡包/购买按钮槽.tscn");
+        var OptionSlot = "res://场景(C#)/卡包/购买按钮槽.tscn".Load<PackedScene>();
         if (OptionSlot == null)
         {
             GD.PushError("[CardTile] 无法加载 res://场景(C#)/卡包/购买按钮槽.tscn");
@@ -116,7 +131,7 @@ public partial class CardTile : Control
             button.PackTexturePath = PackOpenTexture;
             ButtonGroup.AddChild(button);
             if (button.IsNodeReady())
-                button.Setup();  
+                button.Setup();
             else
                 button.Ready += button.Setup;
         }

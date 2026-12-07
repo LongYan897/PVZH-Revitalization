@@ -21,7 +21,7 @@ public partial class FireRate : Node2D
             var spine = SpineHandler.Get();
             rate.AddChild(spine);
             spine.Name = $"生命{i}";
-            spine.SetMeta("rate",i);
+            spine.SetMeta("rate", i);
             spine.LoadSkeletonData(SpinePath);
         }
         return rate;

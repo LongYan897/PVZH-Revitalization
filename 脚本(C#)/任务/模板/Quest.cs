@@ -1,7 +1,10 @@
 using Battle;
 using Card;
+using Godot;
+using Pack;
 using Play;
 using Quest.String;
+using Rewards;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -30,6 +33,11 @@ public abstract class Quest : IBattleHook
     public bool IsAccepted => State == QuestState.Accepted;
 
     /// <summary>
+    /// 子类构造时的逻辑
+    /// </summary>
+    protected virtual void OnMake(QuestString questString)
+    { }
+    /// <summary>
     /// 构造任务(构造时只加载元数据，接取后才开始收听)
     /// </summary>
     /// <param name="conditions">要并行监听的所有目标</param>
@@ -40,18 +48,17 @@ public abstract class Quest : IBattleHook
         {
             _hookers.Add(new QuestHooker(this, condition));
             condition.ProgressChanged += OnProgressChanged;
-            condition.Completed += OnConditionCompleted;
         }
 
         var str = QuestString.Loading(GetType().Name);
         Id = str.Id;
         Title = str.Title;
-        Description = str.Description;
         Flavor = str.Flavor;
-        RewardText = str.RewardDes;
         Rewards = str.Rewards;
         Camp = str.Camp;
         Type = str.Type;
+        Rank = str.Rank;
+        OnMake(str);
     }
 
     /// <summary>
@@ -71,13 +78,14 @@ public abstract class Quest : IBattleHook
     /// <summary>
     /// 放弃任务：从 Accepted 回到 Pending，停止收听并清零所有目标进度
     /// </summary>
-    public void Cancel()
+    public void Cancel(bool resetQuest = false)
     {
         if (State != QuestState.Accepted) return;
         HookManager.Unregister(this);
         QuestManager.Remove(this);
-        foreach (var condition in Conditions)
-            condition.Reset();
+        if (resetQuest)
+            foreach (var condition in Conditions)
+                condition.Reset();
         State = QuestState.Pending;
     }
 
@@ -90,12 +98,19 @@ public abstract class Quest : IBattleHook
         HookManager.Unregister(this);
         QuestManager.Remove(this);
         State = QuestState.Completed;
+        CompletedAt = DateTime.Now;
+        Completed?.Invoke(this);
     }
 
     /// <summary>
     /// 序列化代码
     /// </summary>
     public uint Id { get; }
+
+    /// <summary>
+    /// Gets the rank.
+    /// </summary>
+    public int Rank { get; }
 
     /// <summary>
     /// 名称
@@ -111,11 +126,6 @@ public abstract class Quest : IBattleHook
     /// 特别描述(支持与 <see cref="Description"/> 相同的关键字语法)
     /// </summary>
     public string Flavor { get; }
-
-    /// <summary>
-    /// 奖励描述(仅用于 UI 显示的文本，支持与 <see cref="Description"/> 相同的关键字语法)
-    /// </summary>
-    public string RewardText { get; }
 
     /// <summary>
     /// 阵营(null 表示无阵营任务)
@@ -159,14 +169,14 @@ public abstract class Quest : IBattleHook
     public event Action<Quest> Completed;
 
     /// <summary>
-    /// 任务的监听者
-    /// </summary>
-    protected virtual List<QuestHooker> Hookers => _hookers;
-
-    /// <summary>
     /// 实现 IBattleHook 的监听者列表
     /// </summary>
-    public List<Hooker> Hooks => [.. Hookers];
+    public List<Hooker> Hooks => [.. _hookers];
+
+    /// <summary>
+    /// 完成时间(null 表示未完成)
+    /// </summary>
+    public DateTime? CompletedAt { get; private set; }
 
     /// <summary>
     /// 领取任务奖励，把 <see cref="Rewards"/> 逐条应用到玩家资产<br/>
@@ -194,17 +204,6 @@ public abstract class Quest : IBattleHook
     /// <param name="progress">子目标当前的进度</param>
     private void OnProgressChanged(QuestCondition condition, float progress)
         => ProgressChanged?.Invoke(this, Progress);
-
-    /// <summary>
-    /// 子目标完成时，全部完成则停止监听并触发完成事件
-    /// </summary>
-    /// <param name="condition">完成的子目标</param>
-    private void OnConditionCompleted(QuestCondition condition)
-    {
-        if (!IsCompleted) return;
-        End();
-        Completed?.Invoke(this);
-    }
 
     /// <summary>
     /// 任务监听(不可继承)
@@ -258,4 +257,203 @@ public abstract class Quest : IBattleHook
             _condition.TryAdvance(hookedTiming, card, parameters);
         }
     }
+
+    /// <summary>
+    /// 刷新任务
+    /// </summary>
+    public void Refresh()
+    {
+        if (State != QuestState.Completed) return;
+        foreach (var condition in Conditions)
+            condition.Reset();
+        CompletedAt = null;
+        _claimed = false;
+        State = QuestState.Pending;
+    }
+}
+
+public static class QuestExtension
+{
+    public static Texture2D Board(this Quest quest)
+    {
+        if (quest.Type == QuestType.Normal || quest.Type == QuestType.Daily)
+        {
+            if (quest.Rank.In(1, 10))
+            {
+                return "res://素材/ui/任务/QuestBoardWood.png".Load<Texture2D>();
+
+            }
+            else if (quest.Rank.In(11, 20))
+            {
+                return "res://素材/ui/任务/QuestBoardClue.png".Load<Texture2D>();
+            }
+            else if (quest.Rank.In(21, 30))
+            {
+                return "res://素材/ui/任务/QuestBoardIron.png".Load<Texture2D>();
+            }
+            else if (quest.Rank.In(31, 40))
+            {
+                return "res://素材/ui/任务/QuestBoardDiamond.png".Load<Texture2D>();
+            }
+            else
+            {
+                return "res://素材/ui/任务/QuestBoardLegend.png".Load<Texture2D>();
+            }
+        }
+        return quest.Type switch
+        {
+            QuestType.Hero => "res://素材/ui/任务/QuestBoardLegend.png".Load<Texture2D>(),
+            QuestType.Special => "res://素材/ui/任务/QuestBoardStar.png".Load<Texture2D>(),
+            QuestType.Event => "res://素材/ui/任务/QuestBoardEvent.png".Load<Texture2D>(),
+            _ => "res://素材/ui/任务/QuestBoardWood.png".Load<Texture2D>()
+        };
+    }
+
+    public static Texture2D Anchor(this Quest quest, int anchorLabel)
+    {
+        if (quest.Type == QuestType.Normal || quest.Type == QuestType.Daily)
+        {
+            if (quest.Rank.In(1, 10))
+            {
+                return "res://素材/ui/任务/QuestBarWood.png".Load<Texture2D>();
+
+            }
+            else if (quest.Rank.In(11, 20))
+            {
+                return "res://素材/ui/任务/QuestBarClue.png".Load<Texture2D>();
+            }
+            else if (quest.Rank.In(21, 30))
+            {
+                return "res://素材/ui/任务/QuestBarIron.png".Load<Texture2D>();
+            }
+            else if (quest.Rank.In(31, 40))
+            {
+                return "res://素材/ui/任务/QuestBarDiamond.png".Load<Texture2D>();
+            }
+            else
+            {
+                return "res://素材/ui/任务/QuestBarLegend.png".Load<Texture2D>();
+            }
+        }
+        return quest.Type switch
+        {
+            QuestType.Hero => "res://素材/ui/任务/QuestBarLegend.png".Load<Texture2D>(),
+            QuestType.Special => "res://素材/ui/任务/QuestBarStar.png".Load<Texture2D>(),
+            QuestType.Event => anchorLabel switch
+            {
+                2 => "res://素材/ui/任务/QuestBarEventStar.png".Load<Texture2D>(),
+                _ => "res://素材/ui/任务/QuestBarEventCommon.png".Load<Texture2D>()
+            },
+            _ => "res://素材/ui/任务/QuestBarWood.png".Load<Texture2D>()
+        };
+    }
+
+    public static Texture2D Star(this Quest quest)
+    {
+        if (quest.Type == QuestType.Normal || quest.Type == QuestType.Daily)
+        {
+            if (quest.Rank.In(1, 10))
+            {
+                return "res://素材/ui/段位/star_0.png".Load<Texture2D>();
+
+            }
+            else if (quest.Rank.In(11, 20))
+            {
+                return "res://素材/ui/段位/star_1.png".Load<Texture2D>();
+            }
+            else if (quest.Rank.In(21, 30))
+            {
+                return "res://素材/ui/段位/star_2.png".Load<Texture2D>();
+            }
+            else if (quest.Rank.In(31, 40))
+            {
+                return "res://素材/ui/段位/star_4.png".Load<Texture2D>();
+            }
+            else
+            {
+                return "res://素材/ui/段位/star_6.png".Load<Texture2D>();
+            }
+        }
+        return quest.Type switch
+        {
+            QuestType.Hero => "res://素材/ui/任务/star_6.png".Load<Texture2D>(),
+            QuestType.Special => "res://素材/ui/任务/star_3.png".Load<Texture2D>(),
+            QuestType.Event => "res://素材/ui/任务/star_7.png".Load<Texture2D>(),
+            _ => "res://素材/ui/任务/star_0.png".Load<Texture2D>()
+        };
+    }
+
+    public static Texture2D Face(this Quest quest)
+    {
+        if (quest.Type == QuestType.Normal || quest.Type == QuestType.Daily)
+        {
+            if (quest.Rank.In(1, 10))
+            {
+                return "res://素材/ui/任务/QuestFaceWood.png".Load<Texture2D>();
+
+            }
+            else if (quest.Rank.In(11, 20))
+            {
+                return "res://素材/ui/任务/QuestFaceClue.png".Load<Texture2D>();
+            }
+            else if (quest.Rank.In(21, 30))
+            {
+                return "res://素材/ui/任务/QuestFaceIron.png".Load<Texture2D>();
+            }
+            else if (quest.Rank.In(31, 40))
+            {
+                return "res://素材/ui/任务/QuestFaceDiamond.png".Load<Texture2D>();
+            }
+            else
+            {
+                return "res://素材/ui/任务/QuestFaceLegend.png".Load<Texture2D>();
+            }
+        }
+        return quest.Type switch
+        {
+            QuestType.Hero => "res://素材/ui/任务/QuestFaceHero.png".Load<Texture2D>(),
+            QuestType.Special => "res://素材/ui/任务/QuestFaceStar.png".Load<Texture2D>(),
+            QuestType.Event => "res://素材/ui/任务/QuestFaceEvent.png".Load<Texture2D>(),
+            _ => "res://素材/ui/任务/QuestFaceWood.png".Load<Texture2D>()
+        };
+    }
+
+    public static Texture2D Rank(this Quest quest) => $"res://素材/ui/段位/段位标志/rankicon_{quest.Rank}.png".Load<Texture2D>();
+
+    public static Texture2D Frame(this Quest quest)
+    {
+        if (quest.Type == QuestType.Normal || quest.Type == QuestType.Daily)
+        {
+            if (quest.Rank.In(1, 10))
+            {
+                var randint = Random.Shared.Next(1, 17);
+                return $"res://素材/ui/任务/QuestWood{randint}.png".Load<Texture2D>();
+
+            }
+            else if (quest.Rank.In(11, 20))
+            {
+                return "res://素材/ui/任务/QuestClue.png".Load<Texture2D>();
+            }
+            else if (quest.Rank.In(21, 30))
+            {
+                return "res://素材/ui/任务/QuestIron.png".Load<Texture2D>();
+            }
+            else if (quest.Rank.In(31, 40))
+            {
+                return "res://素材/ui/任务/QuestDiamond.png".Load<Texture2D>();
+            }
+            else
+            {
+                return "res://素材/ui/任务/QuestLegend.png".Load<Texture2D>();
+            }
+        }
+        return quest.Type switch
+        {
+            QuestType.Hero => "res://素材/ui/任务/QuestHero.png".Load<Texture2D>(),
+            QuestType.Special => $"res://素材/ui/任务/QuestStar.png".Load<Texture2D>(),
+            QuestType.Event => "res://素材/ui/任务/QuestEvent.png".Load<Texture2D>(),
+            _ => "res://素材/ui/任务/QuestWood.png".Load<Texture2D>()
+        };
+    }
+
 }

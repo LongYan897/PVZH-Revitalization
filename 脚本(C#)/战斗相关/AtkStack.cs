@@ -1,5 +1,7 @@
 using Card;
 using Godot;
+using Hero.Model;
+using Play;
 using System.Collections.Generic;
 
 namespace Battle;
@@ -153,6 +155,49 @@ public class AtkStack
     public List<IAttackable> Targets { get; private set; }
 
     /// <summary>
+    /// 这一发伤害的目标里是否包含指定卡牌。<br/>
+    /// <see cref="Timing.ModifyCardDamage"/> 等时点会把同一个 AtkStack 广播给场上所有卡，
+    /// </summary>
+    public bool TargetsCard(CardModel card)
+    {
+        if (card is not FighterCardModel fighter) return false;
+
+        foreach (var target in Targets)
+        {
+            if (ReferenceEquals(target.InferAsCard(), fighter))
+                return true;
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// 这一发伤害的目标里是否包含指定英雄。<br/>
+    /// </summary>
+    public bool TargetsHero(HeroModel hero)
+    {
+        foreach (var target in Targets)
+        {
+            if (ReferenceEquals(target.InferAsHero(), hero))
+                return true;
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// 这一发伤害的目标里是否包含指定英雄。<br/>
+    /// </summary>
+    public bool TargetsHero(Player player = null)
+    {
+        player ??= PlayerManager.HostPlayer;
+        foreach (var target in Targets)
+        {
+            if (ReferenceEquals(target.InferAsHero(), player.Status.Hero))
+                return true;
+        }
+        return false;
+    }
+
+    /// <summary>
     /// 所处的道路
     /// </summary>
     public Road Road { get; init; }
@@ -160,7 +205,7 @@ public class AtkStack
     /// <summary>
     /// 基础伤害（攻击力）
     /// </summary>
-    public int BaseDamage { get; set; }
+    public int BaseDamage { get; private set; }
 
     /// <summary>
     /// 结算后的最终伤害
