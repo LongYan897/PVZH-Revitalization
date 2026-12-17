@@ -1,8 +1,9 @@
-[gd_scene load_steps=2 format=3 uid="uid://bqy3vn8g7j4wo"]
+[gd_scene format=3 uid="uid://bqy3vn8g7j4wo"]
 
-[ext_resource type="Script" path="res://addons/shader_library/ui/shader_browser.gd" id="1_shader_browser"]
+[ext_resource type="Script" uid="uid://du04qevmpgcr7" path="res://addons/shader_library/ui/shader_browser.gd" id="1_shader_browser"]
 
-[node name="ShaderBrowser" type="Control"]
+[node name="ShaderBrowser" type="Control" unique_id=1655106215]
+custom_minimum_size = Vector2(800, 600)
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

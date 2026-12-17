@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://brgbbuhw1sseu"]
 
 [ext_resource type="Script" uid="uid://b3icshx0jq2l0" path="res://脚本(C#)/卡牌/卡包/EndButton.cs" id="1_lbiu6"]
-[ext_resource type="Script" uid="uid://ccc6dm65mtnlc" path="res://脚本(C#)/场景/子场景/SubMenu.cs" id="1_rjxgr"]
 [ext_resource type="Texture2D" uid="uid://cf5j0uhck2mym" path="res://素材(C#)/卡包/button_tint #186351.png" id="2_lbiu6"]
 [ext_resource type="FontFile" uid="uid://rm3h54fev3jd" path="res://素材/字体/拙黑拼贴体.ttf" id="3_kse8q"]
 
