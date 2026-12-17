@@ -1,0 +1,27 @@
+{
+  "design_size": [
+    1920,
+    1080
+  ],
+  "book_center": [
+    960,
+    490.5
+  ],
+  "display_page_size": [
+    840.0,
+    945.0
+  ],
+  "source_spread_size": [
+    1920,
+    1080
+  ],
+  "page_surface": "runtime SubViewport half sampling; see scripts/page_surface.gdshader",
+  "book_base_position": [
+    12.0,
+    -48.0
+  ],
+  "book_base_scale": 0.5,
+  "split_at_x_of_spread": 960,
+  "left_page_uv": "x in [0, 0.5), high x is the outer edge",
+  "right_page_uv": "x in [0.5, 1], low x is the spine"
+}

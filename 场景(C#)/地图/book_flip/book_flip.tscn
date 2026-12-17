@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://bh46cx6uipcwq"]
+
+[ext_resource type="Script" uid="uid://b6t26g4pkcpfy" path="res://场景(C#)/地图/book_flip/scripts/book_stage.gd" id="1_stage"]
+[ext_resource type="Texture2D" uid="uid://g8pa464yf3ts" path="res://场景(C#)/地图/book_flip/assets/book/desk_background.png" id="2_desk"]
+[ext_resource type="Texture2D" uid="uid://be64jeppua0ho" path="res://场景(C#)/地图/book_flip/assets/book/book_base.png" id="3_base"]
+[ext_resource type="Shader" uid="uid://cnmckrgempqo2" path="res://场景(C#)/地图/book_flip/scripts/soft_shadow.gdshader" id="4_shadow_shader"]
+[ext_resource type="Script" uid="uid://dt1nc4ngijjsi" path="res://场景(C#)/地图/book_flip/scripts/page_container.gd" id="5_page_container"]
+[ext_resource type="PackedScene" uid="uid://dpsbh8303h6km" path="res://场景(C#)/地图/book_flip/pages/spread_01.tscn" id="6_page1"]
+[ext_resource type="PackedScene" path="res://场景(C#)/地图/book_flip/pages/spread_02.tscn" id="7_page2"]
+[ext_resource type="PackedScene" path="res://场景(C#)/地图/book_flip/pages/spread_03.tscn" id="8_page3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_shadow"]
+shader = ExtResource("4_shadow_shader")
+
+[node name="BookFlip" type="Node2D" unique_id=1689339198]
+script = ExtResource("1_stage")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=925267712]
+z_index = -10
+texture = ExtResource("2_desk")
+centered = false
+
+[node name="BookBase" type="Sprite2D" parent="." unique_id=1808489586]
+position = Vector2(12, -48)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_base")
+centered = false
+
+[node name="BasePages" type="Node2D" parent="." unique_id=1162719156]
+
+[node name="BaseLeft" type="MeshInstance2D" parent="BasePages" unique_id=1702454364]
+z_index = 1
+texture_filter = 2
+
+[node name="BaseRight" type="MeshInstance2D" parent="BasePages" unique_id=966306810]
+z_index = 1
+texture_filter = 2
+
+[node name="LeafShadow" type="MeshInstance2D" parent="." unique_id=1638229436]
+z_index = 1000
+material = SubResource("ShaderMaterial_shadow")
+
+[node name="Leaves" type="Node2D" parent="." unique_id=1199639906]
+
+[node name="PageContainer" type="Control" parent="." unique_id=2051199595]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 2200.0
+offset_top = 60.0
+offset_right = 4120.0
+offset_bottom = 1140.0
+mouse_filter = 2
+script = ExtResource("5_page_container")
+
+[node name="Spread01_Camp" parent="PageContainer" unique_id=736276234 instance=ExtResource("6_page1")]
+layout_mode = 0
+
+[node name="Spread02_Islands" parent="PageContainer" unique_id=1285179374 instance=ExtResource("7_page2")]
+anchors_preset = 0
+
+[node name="Spread03_Fortress" parent="PageContainer" unique_id=402798675 instance=ExtResource("8_page3")]
+anchors_preset = 0
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1603328464]
+layer = 5
+
+[node name="Buttons" type="HBoxContainer" parent="UI" unique_id=682110012]
+offset_left = 693.0
+offset_top = 990.0
+offset_right = 1227.0
+offset_bottom = 1068.0
+mouse_filter = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="PreviousButton" type="Button" parent="UI/Buttons" unique_id=1444645112]
+custom_minimum_size = Vector2(252, 78)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "上一页"
+
+[node name="NextButton" type="Button" parent="UI/Buttons" unique_id=249555365]
+custom_minimum_size = Vector2(252, 78)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "下一页"

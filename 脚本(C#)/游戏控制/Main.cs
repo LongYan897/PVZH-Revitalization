@@ -76,6 +76,70 @@ public partial class Main : Node
         PlayerManager.Hosting(p1);
         PlayerManager.FillPlayer(PlayerManager.HostPlayer, p2);
         p1.Asset.GainAllCards();
+
+        // F6 运行任意当前场景时，autoload 的 MainController 仍会存在。
+        // 等当前场景挂上树后再判断，避免主界面的相机和图层把独立预览带偏或盖住。
+        Callable.From(ApplyStandalonePreviewIfNeeded).CallDeferred();
+    }
+
+    /// <summary>F6 独立预览其他场景时，主界面的图层里仍然需要保留的容器。</summary>
+    private static readonly string[] StandaloneKeepLayers = { "Cards", "Des" };
+
+    private int _standalonePreviewChecks;
+
+    /// <summary>
+    /// 正常 F5 运行时，当前场景是空的入口场景，由本 autoload 显示主界面；
+    /// F6 运行时，当前场景则是用户正在编辑的场景，本 autoload 只是额外挂载。
+    /// 此时关闭主界面的 Camera2D（它的 offset 是按主界面布置的），并隐藏主界面图层，
+    /// 让预览使用和编辑器一致的默认视口，而不是被主界面相机推偏。
+    /// </summary>
+    private void ApplyStandalonePreviewIfNeeded()
+    {
+        SceneTree tree = GetTree();
+        Node currentScene = tree.CurrentScene;
+        if (currentScene == null)
+        {
+            // 极少数情况下延迟调用仍早于 CurrentScene 赋值，再重试几次，避免死循环。
+            if (_standalonePreviewChecks++ < 2)
+                Callable.From(ApplyStandalonePreviewIfNeeded).CallDeferred();
+            return;
+        }
+        if (currentScene == this || IsProjectEntryScene(currentScene)) return;
+
+        if (GetNodeOrNull<Camera2D>("Camera2D") is { } camera)
+            camera.Enabled = false;
+
+        foreach (Node child in GetChildren())
+            HideStandaloneLayer(child);
+    }
+
+    private static bool IsProjectEntryScene(Node scene)
+    {
+        string mainSceneSetting = ProjectSettings.GetSetting("application/run/main_scene", "").AsString();
+        if (string.IsNullOrEmpty(mainSceneSetting)) return false;
+
+        // project.godot 里保存的是 uid://...，ResourcePath 才是 res://... 的真实场景路径。
+        PackedScene entryScene = ResourceLoader.Load<PackedScene>(mainSceneSetting);
+        string entryScenePath = entryScene?.ResourcePath ?? mainSceneSetting;
+        return scene.SceneFilePath == entryScenePath;
+    }
+
+    private static void HideStandaloneLayer(Node node)
+    {
+        if (node == null) return;
+
+        if (node is CanvasLayer layer)
+        {
+            if (System.Array.IndexOf(StandaloneKeepLayers, layer.Name.ToString()) >= 0) return;
+            layer.Visible = false;
+        }
+        else if (node is CanvasItem item)
+        {
+            item.Visible = false;
+        }
+
+        foreach (Node child in node.GetChildren())
+            HideStandaloneLayer(child);
     }
 
     public void Clear()

@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://dpsbh8303h6km"]
+
+[ext_resource type="Script" uid="uid://c2b64u0748xim" path="res://场景(C#)/地图/book_flip/scripts/spread_page.gd" id="1_page"]
+[ext_resource type="Texture2D" uid="uid://drbyb00ijm0cs" path="res://场景(C#)/地图/book_flip/assets/pages/spread_01_camp.png" id="2_art"]
+[ext_resource type="Texture2D" uid="uid://bdjclxgvjdr4u" path="res://场景(C#)/地图/book_flip/assets/pages/frame_gold.png" id="3_frame"]
+[ext_resource type="PackedScene" uid="uid://dwxhxfjolf140" path="res://场景(C#)/地图/关卡点/关卡点.tscn" id="4_hqfsg"]
+
+[node name="Spread01_Camp" type="Control" unique_id=802069038]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+script = ExtResource("1_page")
+display_name = "湖上营地"
+
+[node name="PageArt" type="TextureRect" parent="." unique_id=2025603712]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+texture = ExtResource("2_art")
+expand_mode = 1
+
+[node name="PageFrame" type="TextureRect" parent="." unique_id=496338895]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+texture = ExtResource("3_frame")
+expand_mode = 1
+
+[node name="EffectLayer" type="Control" parent="." unique_id=954664850]
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+
+[node name="关卡点1" parent="." unique_id=1622178823 instance=ExtResource("4_hqfsg")]
+position = Vector2(261, 620)
+
+[node name="关卡点2" parent="." unique_id=1760738974 instance=ExtResource("4_hqfsg")]
+position = Vector2(444, 721)
+
+[node name="关卡点3" parent="." unique_id=323567503 instance=ExtResource("4_hqfsg")]
+position = Vector2(623, 810)
+
+[node name="关卡点4" parent="." unique_id=917613489 instance=ExtResource("4_hqfsg")]
+position = Vector2(868, 677)
+
+[node name="关卡点5" parent="." unique_id=1106835230 instance=ExtResource("4_hqfsg")]
+position = Vector2(1080, 560)
+
+[node name="关卡点6" parent="." unique_id=1291386388 instance=ExtResource("4_hqfsg")]
+position = Vector2(868, 434)
+
+[node name="关卡点7" parent="." unique_id=1149905258 instance=ExtResource("4_hqfsg")]
+position = Vector2(1054, 328)
+
+[node name="关卡点8" parent="." unique_id=416158265 instance=ExtResource("4_hqfsg")]
+position = Vector2(1219, 251)
+
+[node name="关卡点9" parent="." unique_id=280568077 instance=ExtResource("4_hqfsg")]
+position = Vector2(1437, 354)
+
+[node name="关卡点10" parent="." unique_id=238102370 instance=ExtResource("4_hqfsg")]
+position = Vector2(1636, 469)
+
+[node name="关卡点11" parent="." unique_id=277795273 instance=ExtResource("4_hqfsg")]
+position = Vector2(1369, 620)
+
+[node name="关卡点12" parent="." unique_id=1501270489 instance=ExtResource("4_hqfsg")]
+position = Vector2(1626, 769)
+
+[node name="关卡点13" parent="." unique_id=324893131 instance=ExtResource("4_hqfsg")]
+position = Vector2(1825, 677)
