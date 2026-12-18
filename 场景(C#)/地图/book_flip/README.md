@@ -1,6 +1,6 @@
 # book_flip · 可移植书本翻页模块
 
-这是整个翻书功能唯一需要复制的文件夹。它包含场景、脚本、着色器、原始页面、字体、效果和示例页面，**不依赖外部的 tests、tools、preview 或 Project Settings 脚本**。
+这是翻书功能唯一需要复制的文件夹。它包含场景、C# 脚本、着色器、原始页面、字体、效果和示例页面。三个脚本已经全部统一为 C#：`scripts/BookFlipStage.cs`、`scripts/PageContainer.cs`、`scripts/SpreadPage.cs`，没有 `.gd` 运行脚本。
 
 ## 移植到另一个 Godot 项目
 
@@ -35,10 +35,16 @@
 
 可选示例特效：`effects/soft_page_glint.tscn`，拖进某页的 `EffectLayer` 即可（默认未启用）。
 
+## 画面适配与页面点击
+
+- `BookFlipStage` 根节点默认 `FitToViewport=true`，把整个 1920×1080 设计等比缩放并居中到宿主逻辑视口（本项目是 1280×720，实际缩放 0.666667）；`ViewportFill`（默认 1.0）控制整体大小，调小可四周留边。
+- `ForwardPageInput=true` 时，停稳状态下书页上的鼠标事件会按页面局部坐标转发到对应 SubViewport。页面里的 `LevelPoint`（Area2D `HitBox`）和 Control 按钮都能收到点击；C# `HitBox.InputEvent += ...` 不需要改。翻页动画进行中不转发；全屏装饰 Control 请设 `MouseFilter = Ignore`，避免盖住 Area2D。
+- 不要只改 `Background` / `BookBase` / 按钮的 scale 来缩书：书页网格由 `BookFlipStage.cs` 生成，应统一用 `FitToViewport`、`ViewportFill`。
+
 ## 布局速查
 
-- `scripts/book_stage.gd` 的 `DISPLAY_W=840`、`DISPLAY_H=945`、`BOOK_CENTER=(960,490.5)`、`CAMERA_DISTANCE=10000` 决定书在游戏画面里的大小、位置和立体透视。
-- `book_flip.tscn` 的 `BookBase.position`、按钮位置，以及 `book_flip/assets/book/book_base.png` 需要与这些数值保持一致。
+- `scripts/BookFlipStage.cs` 的 `DisplayW=840`、`DisplayH=945`、`BookCenter=(960,490.5)`、`CameraDistance=10000` 决定书在游戏画面里的大小、位置和立体透视。
+- `book_flip.tscn` 的 `BookBase` 位置/缩放、按钮的 1920×1080 设计坐标，以及 `assets/book/book_base.png` 需要与这些数值保持一致。
 - `book_base.png`、桌面背景和 `assets/book/layout.json` 由 demo 根目录的 `tools/build_assets.py` 生成；只修改页面内容时不需要重新生成它们。
 - 纸张弯曲、颜色、队列等可调导出参数都仍然在 `BookFlip` 根节点的检查器里。
 

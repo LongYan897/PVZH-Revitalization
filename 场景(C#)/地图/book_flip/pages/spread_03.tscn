@@ -1,34 +1,36 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://dgvwimuu5jdm2"]
 
-[ext_resource type="Script" uid="uid://c2b64u0748xim" path="res://场景(C#)/地图/book_flip/scripts/spread_page.gd" id="1_page"]
-[ext_resource type="Texture2D" uid="uid://bop235rnwon06" path="res://场景(C#)/地图/book_flip/assets/pages/spread_03_fortress.png" id="2_art"]
+[ext_resource type="Script" uid="uid://da7y8vo0ap8yd" path="res://场景(C#)/地图/book_flip/scripts/SpreadPage.cs" id="1_page"]
+[ext_resource type="Texture2D" uid="uid://c61g0ke7nah4n" path="res://素材(C#)/地图/Page3.png" id="2_354hr"]
 [ext_resource type="Texture2D" uid="uid://bdjclxgvjdr4u" path="res://场景(C#)/地图/book_flip/assets/pages/frame_gold.png" id="3_frame"]
 
-
-[node name="Spread03_Fortress" type="Control"]
+[node name="Spread03_Fortress" type="Control" unique_id=854071979]
+layout_mode = 3
+anchors_preset = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
 script = ExtResource("1_page")
-display_name = "熔炉要塞"
+DisplayName = "熔炉要塞"
 
-[node name="PageArt" type="TextureRect" parent="."]
+[node name="PageArt" type="TextureRect" parent="." unique_id=1422858690]
+layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
-texture = ExtResource("2_art")
+texture = ExtResource("2_354hr")
 expand_mode = 1
-stretch_mode = 0
 
-[node name="PageFrame" type="TextureRect" parent="."]
+[node name="PageFrame" type="TextureRect" parent="." unique_id=1702942652]
+layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
 texture = ExtResource("3_frame")
 expand_mode = 1
-stretch_mode = 0
 
-[node name="EffectLayer" type="Control" parent="."]
+[node name="EffectLayer" type="Control" parent="." unique_id=904812156]
+anchors_preset = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2

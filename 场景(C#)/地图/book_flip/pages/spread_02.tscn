@@ -1,34 +1,36 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cttmd6dojjj8w"]
 
-[ext_resource type="Script" uid="uid://c2b64u0748xim" path="res://场景(C#)/地图/book_flip/scripts/spread_page.gd" id="1_page"]
-[ext_resource type="Texture2D" uid="uid://dnf3onnqbow" path="res://场景(C#)/地图/book_flip/assets/pages/spread_02_islands.png" id="2_art"]
+[ext_resource type="Script" uid="uid://da7y8vo0ap8yd" path="res://场景(C#)/地图/book_flip/scripts/SpreadPage.cs" id="1_page"]
+[ext_resource type="Texture2D" uid="uid://byqnbeea5sda5" path="res://素材(C#)/地图/Page2.png" id="2_vfw5e"]
 [ext_resource type="Texture2D" uid="uid://bdjclxgvjdr4u" path="res://场景(C#)/地图/book_flip/assets/pages/frame_gold.png" id="3_frame"]
 
-
-[node name="Spread02_Islands" type="Control"]
+[node name="Spread02_Islands" type="Control" unique_id=1091869593]
+layout_mode = 3
+anchors_preset = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
 script = ExtResource("1_page")
-display_name = "进阶群岛"
+DisplayName = "进阶群岛"
 
-[node name="PageArt" type="TextureRect" parent="."]
+[node name="PageArt" type="TextureRect" parent="." unique_id=1150080804]
+layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
-texture = ExtResource("2_art")
+texture = ExtResource("2_vfw5e")
 expand_mode = 1
-stretch_mode = 0
 
-[node name="PageFrame" type="TextureRect" parent="."]
+[node name="PageFrame" type="TextureRect" parent="." unique_id=277829719]
+layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
 texture = ExtResource("3_frame")
 expand_mode = 1
-stretch_mode = 0
 
-[node name="EffectLayer" type="Control" parent="."]
+[node name="EffectLayer" type="Control" parent="." unique_id=971393512]
+anchors_preset = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2

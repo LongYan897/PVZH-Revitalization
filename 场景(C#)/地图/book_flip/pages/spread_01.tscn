@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dpsbh8303h6km"]
 
-[ext_resource type="Script" uid="uid://c2b64u0748xim" path="res://场景(C#)/地图/book_flip/scripts/spread_page.gd" id="1_page"]
-[ext_resource type="Texture2D" uid="uid://drbyb00ijm0cs" path="res://场景(C#)/地图/book_flip/assets/pages/spread_01_camp.png" id="2_art"]
+[ext_resource type="Script" uid="uid://da7y8vo0ap8yd" path="res://场景(C#)/地图/book_flip/scripts/SpreadPage.cs" id="1_page"]
+[ext_resource type="Texture2D" uid="uid://c5nmsqbqfxhdt" path="res://素材(C#)/地图/Page1.png" id="2_hqfsg"]
 [ext_resource type="Texture2D" uid="uid://bdjclxgvjdr4u" path="res://场景(C#)/地图/book_flip/assets/pages/frame_gold.png" id="3_frame"]
 [ext_resource type="PackedScene" uid="uid://dwxhxfjolf140" path="res://场景(C#)/地图/关卡点/关卡点.tscn" id="4_hqfsg"]
 
@@ -12,14 +12,14 @@ offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
 script = ExtResource("1_page")
-display_name = "湖上营地"
+DisplayName = "湖上营地"
 
 [node name="PageArt" type="TextureRect" parent="." unique_id=2025603712]
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
 mouse_filter = 2
-texture = ExtResource("2_art")
+texture = ExtResource("2_hqfsg")
 expand_mode = 1
 
 [node name="PageFrame" type="TextureRect" parent="." unique_id=496338895]

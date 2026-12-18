@@ -1,18 +1,21 @@
 [gd_scene format=3 uid="uid://bh46cx6uipcwq"]
 
-[ext_resource type="Script" uid="uid://b6t26g4pkcpfy" path="res://场景(C#)/地图/book_flip/scripts/book_stage.gd" id="1_stage"]
+[ext_resource type="Script" uid="uid://bto64n55d454v" path="res://场景(C#)/地图/book_flip/scripts/BookFlipStage.cs" id="1_stage"]
 [ext_resource type="Texture2D" uid="uid://g8pa464yf3ts" path="res://场景(C#)/地图/book_flip/assets/book/desk_background.png" id="2_desk"]
 [ext_resource type="Texture2D" uid="uid://be64jeppua0ho" path="res://场景(C#)/地图/book_flip/assets/book/book_base.png" id="3_base"]
 [ext_resource type="Shader" uid="uid://cnmckrgempqo2" path="res://场景(C#)/地图/book_flip/scripts/soft_shadow.gdshader" id="4_shadow_shader"]
-[ext_resource type="Script" uid="uid://dt1nc4ngijjsi" path="res://场景(C#)/地图/book_flip/scripts/page_container.gd" id="5_page_container"]
+[ext_resource type="Script" uid="uid://d0k62d3lbwjys" path="res://场景(C#)/地图/book_flip/scripts/PageContainer.cs" id="5_page_container"]
 [ext_resource type="PackedScene" uid="uid://dpsbh8303h6km" path="res://场景(C#)/地图/book_flip/pages/spread_01.tscn" id="6_page1"]
-[ext_resource type="PackedScene" path="res://场景(C#)/地图/book_flip/pages/spread_02.tscn" id="7_page2"]
-[ext_resource type="PackedScene" path="res://场景(C#)/地图/book_flip/pages/spread_03.tscn" id="8_page3"]
+[ext_resource type="Script" path="res://场景(C#)/地图/book_flip/scripts/spread_page.gd" id="7_8ava3"]
+[ext_resource type="PackedScene" uid="uid://cttmd6dojjj8w" path="res://场景(C#)/地图/book_flip/pages/spread_02.tscn" id="7_page2"]
+[ext_resource type="PackedScene" uid="uid://dgvwimuu5jdm2" path="res://场景(C#)/地图/book_flip/pages/spread_03.tscn" id="8_page3"]
+[ext_resource type="PackedScene" uid="uid://c466o5d5hb65n" path="res://场景(C#)/地图/PrepareOrder/战斗准备菜单.tscn" id="10_bsane"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_shadow"]
 shader = ExtResource("4_shadow_shader")
 
 [node name="BookFlip" type="Node2D" unique_id=1689339198]
+scale = Vector2(0.667, 0.667)
 script = ExtResource("1_stage")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=925267712]
@@ -54,12 +57,13 @@ script = ExtResource("5_page_container")
 
 [node name="Spread01_Camp" parent="PageContainer" unique_id=736276234 instance=ExtResource("6_page1")]
 layout_mode = 0
+script = ExtResource("7_8ava3")
 
 [node name="Spread02_Islands" parent="PageContainer" unique_id=1285179374 instance=ExtResource("7_page2")]
-anchors_preset = 0
+layout_mode = 0
 
 [node name="Spread03_Fortress" parent="PageContainer" unique_id=402798675 instance=ExtResource("8_page3")]
-anchors_preset = 0
+layout_mode = 0
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1603328464]
 layer = 5
@@ -84,3 +88,22 @@ custom_minimum_size = Vector2(252, 78)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 text = "下一页"
+
+[node name="ReadyOrder" type="Control" parent="." unique_id=1515014649]
+z_index = 10
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="战斗准备菜单" parent="ReadyOrder" unique_id=1528983003 instance=ExtResource("10_bsane")]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.0
+offset_left = 673.0
+offset_top = 360.0
+offset_right = 673.0
+offset_bottom = 360.0
+grow_vertical = 1
