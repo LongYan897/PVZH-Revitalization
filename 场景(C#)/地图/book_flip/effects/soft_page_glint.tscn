@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" uid="uid://x681jajtykc1" path="res://场景(C#)/地图/book_flip/effects/soft_page_glint.gdshader" id="1_shader"]
+
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_glint"]
+shader = ExtResource("1_shader")
+shader_parameter/strength = 0.16
+shader_parameter/speed = 0.065
+shader_parameter/band_center = 0.54
+shader_parameter/band_width = 0.105
+
+[node name="SoftPageGlint" type="ColorRect"]
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+material = SubResource("ShaderMaterial_glint")
+color = Color(1, 1, 1, 1)

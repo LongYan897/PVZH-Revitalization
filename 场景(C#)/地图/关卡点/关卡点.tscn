@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dwxhxfjolf140"]
+
+[ext_resource type="Texture2D" uid="uid://dytrjyrjwxibw" path="res://场景(C#)/地图/关卡点/关卡点.png" id="1_8n8b7"]
+[ext_resource type="Script" uid="uid://dpwoj8gjaswt8" path="res://脚本(C#)/地图/LevelPoint.cs" id="1_mcu2b"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fgm4k"]
+radius = 23.0
+height = 66.0
+
+[node name="关卡点" type="Node2D" unique_id=1622178823]
+script = ExtResource("1_mcu2b")
+
+[node name="SpineSprite" type="SpineSprite" parent="." unique_id=509665769]
+
+[node name="texture" type="Sprite2D" parent="." unique_id=935918467]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_8n8b7")
+
+[node name="HitBox" type="Area2D" parent="." unique_id=1592269307]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=2089756640]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_fgm4k")

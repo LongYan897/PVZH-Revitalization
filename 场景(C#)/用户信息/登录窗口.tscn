@@ -1,14 +1,14 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://cy78tffupblrh"]
 
-[ext_resource type="Script" path="res://脚本(C#)/网络/LoginWindow.cs" id="1_login"]
+[ext_resource type="Script" uid="uid://cs72j7r2j5hva" path="res://脚本(C#)/网络/LoginWindow.cs" id="1_login"]
 
-[node name="登录窗口" type="Window"]
+[node name="登录窗口" type="Window" unique_id=1228930685]
+oversampling_override = 1.0
 title = "登录"
 size = Vector2i(420, 340)
-unresizable = false
 script = ExtResource("1_login")
 
-[node name="UI" type="MarginContainer" parent="."]
+[node name="UI" type="MarginContainer" parent="." unique_id=26041419]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -19,32 +19,32 @@ theme_override_constants/margin_top = 18
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 18
 
-[node name="VBox" type="VBoxContainer" parent="UI"]
+[node name="VBox" type="VBoxContainer" parent="UI" unique_id=1719028400]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="标题" type="Label" parent="UI/VBox"]
+[node name="标题" type="Label" parent="UI/VBox" unique_id=2075526054]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "账号登录"
 
-[node name="账号" type="LineEdit" parent="UI/VBox"]
+[node name="账号" type="LineEdit" parent="UI/VBox" unique_id=240070250]
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
 placeholder_text = "账号"
 
-[node name="密码" type="LineEdit" parent="UI/VBox"]
+[node name="密码" type="LineEdit" parent="UI/VBox" unique_id=303275789]
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
 placeholder_text = "密码"
 secret = true
 
-[node name="登录按钮" type="Button" parent="UI/VBox"]
+[node name="登录按钮" type="Button" parent="UI/VBox" unique_id=1512165835]
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 text = "登录"
 
-[node name="提示" type="Label" parent="UI/VBox"]
+[node name="提示" type="Label" parent="UI/VBox" unique_id=1513157993]
 custom_minimum_size = Vector2(0, 90)
 layout_mode = 2
 theme_override_font_sizes/font_size = 18

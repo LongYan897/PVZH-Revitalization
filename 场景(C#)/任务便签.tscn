@@ -37,6 +37,7 @@ shader_parameter/gray_tint = Color(1, 1, 1, 1)
 [node name="任务便签" type="Control" unique_id=441583057]
 custom_minimum_size = Vector2(644, 141)
 layout_mode = 3
+anchors_preset = 0
 offset_left = -293.0
 offset_top = -111.0
 offset_right = 351.0

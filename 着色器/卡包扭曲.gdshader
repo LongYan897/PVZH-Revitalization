@@ -31,38 +31,38 @@ uniform float wave_speed : hint_range(0.0, 10.0) = 1.5;
 
 // 0 = 顶部, 1 = 最底部：底部锁定区的权重（平滑过渡）
 float bottom_weight(vec2 uv) {
-    return smoothstep(1.0 - bottom_lock, 1.0, uv.y);
+	return smoothstep(1.0 - bottom_lock, 1.0, uv.y);
 }
 
 void vertex() {
-    // t: 底部锁定区的权重（1 = 底部不动，0 = 上方正常扭曲）
-    float t = bottom_weight(UV);
-    float k = 1.0 - t;
+	// t: 底部锁定区的权重（1 = 底部不动，0 = 上方正常扭曲）
+	float t = bottom_weight(UV);
+	float k = 1.0 - t;
 
-    // 1) 透视：越靠顶部横向越窄；底部锁定区保持原宽
-    float sx = mix(1.0 - perspective, 1.0, UV.y);
-    sx = mix(sx, 1.0, t);
-    VERTEX.x *= sx;
+	// 1) 透视：越靠顶部横向越窄；底部锁定区保持原宽
+	float sx = mix(1.0 - perspective, 1.0, UV.y);
+	sx = mix(sx, 1.0, t);
+	VERTEX.x *= sx;
 
-    // 2) 垂直压缩：整张图压扁（不裁剪）
-    VERTEX.y *= y_squash;
+	// 2) 垂直压缩：整张图压扁（不裁剪）
+	VERTEX.y *= y_squash;
 
-    // 3) 弧形 + 倾斜 + 波浪：底部锁定区权重为 0，所以底边保持水平直线
-    float dx = UV.x - 0.5;
-    VERTEX.y += bend * (0.25 - dx * dx) * 4.0 * k;
-    VERTEX.y += tilt * dx * 2.0 * k;
-    VERTEX.y += wave_amp * sin(UV.x * wave_freq * 6.2831853 + TIME * wave_speed) * k;
+	// 3) 弧形 + 倾斜 + 波浪：底部锁定区权重为 0，所以底边保持水平直线
+	float dx = UV.x - 0.5;
+	VERTEX.y += bend * (0.25 - dx * dx) * 4.0 * k;
+	VERTEX.y += tilt * dx * 2.0 * k;
+	VERTEX.y += wave_amp * sin(UV.x * wave_freq * 6.2831853 + TIME * wave_speed) * k;
 
-    // 4) 厚度：把底部那一条往下拉，形成侧面
-    VERTEX.y += thickness * t;
+	// 4) 厚度：把底部那一条往下拉，形成侧面
+	VERTEX.y += thickness * t;
 }
 
 void fragment() {
-    vec4 col = texture(TEXTURE, UV);
+	vec4 col = texture(TEXTURE, UV);
 
-    // 底部锁定区压暗，制造"侧面背光"的厚度感
-    float t = bottom_weight(UV);
-    col.rgb *= mix(1.0, 1.0 - bottom_shade, t);
+	// 底部锁定区压暗，制造"侧面背光"的厚度感
+	float t = bottom_weight(UV);
+	col.rgb *= mix(1.0, 1.0 - bottom_shade, t);
 
-    COLOR = col;
+	COLOR = col;
 }

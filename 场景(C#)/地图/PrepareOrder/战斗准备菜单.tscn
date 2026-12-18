@@ -1,0 +1,181 @@
+[gd_scene format=3 uid="uid://c466o5d5hb65n"]
+
+[ext_resource type="Script" uid="uid://cjmmhbp1b5312" path="res://addons/StyleboxFancy/StyleBorder.gd" id="1_2ci3r"]
+[ext_resource type="Script" uid="uid://bkl6g25jwb47h" path="res://addons/StyleboxFancy/StyleBoxFancy.gd" id="2_6fvs6"]
+[ext_resource type="Texture2D" uid="uid://d0gouwst0iet" path="res://场景(C#)/地图/关卡点/icon_x #188244.png" id="3_1ys4p"]
+[ext_resource type="Texture2D" uid="uid://dopuc0tyuav36" path="res://素材/粒子特效/圆形渐变粒子.png" id="3_5njm5"]
+[ext_resource type="FontFile" uid="uid://rm3h54fev3jd" path="res://素材/字体/拙黑拼贴体.ttf" id="3_6fvs6"]
+[ext_resource type="Texture2D" uid="uid://d1s2r18f4xmi5" path="res://素材(C#)/英雄/cornerimage_solarflare.png" id="4_duvn2"]
+[ext_resource type="Texture2D" uid="uid://bp5vn1thny1lr" path="res://素材(C#)/卡包/卡套/deckCustomBackground.png" id="7_ic3nt"]
+[ext_resource type="Texture2D" uid="uid://bgx8svrhwphx5" path="res://素材/ui/界面ui/button_tint #186351.png" id="8_353ko"]
+
+[sub_resource type="Resource" id="Resource_rlucy"]
+script = ExtResource("1_2ci3r")
+color = Color(0.4487121, 0.4487121, 0.4487121, 1)
+width_left = 1
+width_right = 1
+width_bottom = 6
+metadata/_custom_type_script = "uid://cjmmhbp1b5312"
+
+[sub_resource type="StyleBox" id="StyleBox_hnifw"]
+resource_local_to_scene = false
+resource_name = ""
+content_margin_left = -1.0
+content_margin_top = -1.0
+content_margin_right = -1.0
+content_margin_bottom = -1.0
+script = ExtResource("2_6fvs6")
+color = Color(2.1658838e-07, 0.2343024, 0.3692781, 0.39215687)
+borders = Array[ExtResource("1_2ci3r")]([SubResource("Resource_rlucy")])
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+metadata/_custom_type_script = "uid://bkl6g25jwb47h"
+
+[sub_resource type="Gradient" id="Gradient_gaaud"]
+offsets = PackedFloat32Array(0, 0.5018797, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_b0cnw"]
+gradient = SubResource("Gradient_gaaud")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_vgobc"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 70.0
+initial_velocity_max = 70.0
+gravity = Vector3(50, -100, 0)
+scale_min = 0.19999999
+scale_max = 0.5
+color_ramp = SubResource("GradientTexture1D_b0cnw")
+
+[sub_resource type="StyleBox" id="StyleBox_vk48a"]
+resource_local_to_scene = false
+resource_name = ""
+content_margin_left = -1.0
+content_margin_top = -1.0
+content_margin_right = -1.0
+content_margin_bottom = -1.0
+script = ExtResource("2_6fvs6")
+color = Color(0, 0, 0, 0.39607844)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+metadata/_custom_type_script = "uid://bkl6g25jwb47h"
+
+[node name="战斗准备菜单" type="Control" unique_id=1528983003]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="背景底版" type="Panel" parent="." unique_id=161059264]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -361.5
+offset_top = -360.0
+offset_right = 361.5
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBox_hnifw")
+
+[node name="Hero" type="Control" parent="背景底版" unique_id=55107591]
+anchors_preset = 0
+offset_left = 264.5
+offset_top = 128.0
+offset_right = 491.5
+offset_bottom = 355.0
+scale = Vector2(0.85, 0.85)
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="背景底版/Hero" unique_id=1052802599]
+position = Vector2(116, 114)
+amount = 100
+amount_ratio = 0.5
+texture = ExtResource("3_5njm5")
+lifetime = 1.5
+process_material = SubResource("ParticleProcessMaterial_vgobc")
+
+[node name="HeroButton" type="TextureButton" parent="背景底版/Hero" unique_id=634775602]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -113.500015
+offset_top = -24.705883
+offset_right = 113.499985
+offset_bottom = 202.29411
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture_normal = ExtResource("4_duvn2")
+
+[node name="ReadyPanel" type="Panel" parent="背景底版" unique_id=1208258865]
+layout_mode = 0
+offset_left = 0.5
+offset_right = 723.5
+offset_bottom = 93.0
+theme_override_styles/panel = SubResource("StyleBox_vk48a")
+
+[node name="ReadyLabel" type="Label" parent="背景底版/ReadyPanel" unique_id=402823827]
+layout_mode = 0
+offset_right = 723.0
+offset_bottom = 93.0
+theme_override_fonts/font = ExtResource("3_6fvs6")
+theme_override_font_sizes/font_size = 48
+text = "准备界面"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="返回按钮X" type="TextureButton" parent="背景底版" unique_id=164623106]
+layout_mode = 0
+offset_left = 636.5
+offset_top = 10.0
+offset_right = 710.5
+offset_bottom = 85.0
+texture_normal = ExtResource("3_1ys4p")
+
+[node name="CardsButton" type="TextureButton" parent="背景底版" unique_id=17281720]
+layout_mode = 0
+offset_left = 264.5
+offset_top = 321.0
+offset_right = 476.5
+offset_bottom = 575.0
+texture_normal = ExtResource("7_ic3nt")
+
+[node name="StartButton" type="NinePatchRect" parent="背景底版" unique_id=1450089197]
+self_modulate = Color(0.039215688, 0.8784314, 0.28235295, 1)
+layout_mode = 0
+offset_left = 264.5
+offset_top = 615.0
+offset_right = 852.0
+offset_bottom = 797.5
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("8_353ko")
+region_rect = Rect2(0, 0, 255, 250)
+patch_margin_left = 32
+patch_margin_top = 34
+patch_margin_right = 32
+patch_margin_bottom = 42
+
+[node name="StartLabel" type="Label" parent="背景底版/StartButton" unique_id=1073513552]
+layout_mode = 0
+offset_right = 587.5
+offset_bottom = 175.0
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("3_6fvs6")
+theme_override_font_sizes/font_size = 121
+text = "开始"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="背景底版/StartButton" unique_id=669831311]
+layout_mode = 0
+offset_right = 587.5
+offset_bottom = 175.0
+flat = true
