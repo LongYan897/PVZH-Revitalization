@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using Godot;
-
+using Map;
 /// <summary>
 /// A top-down, hand-painted 2D book with genuinely bending sheets of paper.
 /// Page content comes from PageContainer: one SubViewport per 1920×1080 spread.
@@ -23,7 +23,6 @@ public partial class BookFlipStage : Node2D
     [Signal]
     public delegate void PageStateChangedEventHandler(int spreadIndex);
 
-    private static readonly Vector2 DesignSize = new(1920f, 1080f);
     private static readonly Vector2 BookCenter = new(960f, 490.5f);
     private const float DisplayW = 840f;
     private const float DisplayH = 945f;
@@ -63,18 +62,6 @@ public partial class BookFlipStage : Node2D
     [Export(PropertyHint.Range, "0.0,1.0,0.01")]
     public float CastShadowStrength { get; set; } = 0.42f;
 
-    [ExportGroup("画面适配")]
-    /// <summary>
-    /// 把 1920×1080 设计画面等比缩放并居中到当前游戏逻辑视口。
-    /// 1280×720、1600×900、1920×1200、超宽屏都能完整显示；不改变操作系统窗口。
-    /// </summary>
-    [Export]
-    public bool FitToViewport { get; set; } = true;
-
-    /// <summary>1.0 = 铺满限制边；例如 0.85 让整本书和按钮一起四周留出更多边距。</summary>
-    [Export(PropertyHint.Range, "0.5,1.0,0.01")]
-    public float ViewportFill { get; set; } = 1.0f;
-
     [ExportGroup("页面交互")]
     /// <summary>
     /// 把落在当前对开页范围内的鼠标事件转发到对应页面的 SubViewport。
@@ -97,10 +84,10 @@ public partial class BookFlipStage : Node2D
     private MeshInstance2D _baseLeft;
     private MeshInstance2D _baseRight;
     private MeshInstance2D _shadowDisplay;
-    private CanvasLayer _uiLayer;
     private Button _previousButton;
     private Button _nextButton;
     private Shader _pageSurfaceShader;
+    private ReadyPageHologram _readyPage;
 
     private float _speed;
     private readonly List<int> _pending = new();
@@ -125,46 +112,36 @@ public partial class BookFlipStage : Node2D
         _baseLeft = GetNode<MeshInstance2D>("BasePages/BaseLeft");
         _baseRight = GetNode<MeshInstance2D>("BasePages/BaseRight");
         _shadowDisplay = GetNode<MeshInstance2D>("LeafShadow");
-        _uiLayer = GetNode<CanvasLayer>("UI");
         _previousButton = GetNode<Button>("UI/Buttons/PreviousButton");
         _nextButton = GetNode<Button>("UI/Buttons/NextButton");
         _pageSurfaceShader = GD.Load<Shader>("res://场景(C#)/地图/book_flip/scripts/page_surface.gdshader");
-
-        if (FitToViewport)
-        {
-            GetViewport().SizeChanged += FitToCurrentViewport;
-            FitToCurrentViewport();
-        }
-
         _light = LightDirection.Normalized();
         _flatDenominator = Ambient + Diffuse * _light.Z;
         _shadowDisplay.Mesh = new ArrayMesh();
+        _readyPage = GetNode<ReadyPageHologram>("UI/战斗准备菜单");
         SetupRuntimePages();
         SetupButtons();
         _previousButton.Pressed += OnPreviousPressed;
         _nextButton.Pressed += OnNextPressed;
         RefreshVisuals();
         UpdateButtons();
+        _readyPage.Hide();
+        BindLevelPointClicks();
     }
 
-    private void FitToCurrentViewport()
-    {
-        if (FitToViewport)
-            ApplyViewportFit(GetViewportRect().Size);
-    }
+    /// <summary>
+    /// 战斗准备菜单的节点。漫画卡牌冲击演出与控制器的入口在 ReadyPageHologram 上：
+    /// 由外部逻辑自行调用 PlayIntro() / PlayOutro()。
+    /// </summary>
+    public ReadyPageHologram ReadyPage => _readyPage;
 
-    public void ApplyViewportFit(Vector2 viewportSize)
-    {
-        // 书页网格、桌面背景和 CanvasLayer 里的按钮一起按同一比例缩放。
-        if (viewportSize.X <= 0f || viewportSize.Y <= 0f)
-            return;
-        float s = Mathf.Min(viewportSize.X / DesignSize.X, viewportSize.Y / DesignSize.Y) * ViewportFill;
-        Vector2 offset = (viewportSize - DesignSize * s) * 0.5f;
-        Scale = new Vector2(s, s);
-        Position = offset;
-        // CanvasLayer 不继承父 Node2D 的缩放，需要单独套用同一变换。
-        _uiLayer.Transform = new Transform2D(new Vector2(s, 0f), new Vector2(0f, s), offset);
-    }
+    public bool IsReadyPageTransitioning => _readyPage != null && _readyPage.IsTransitioning;
+
+    /// <summary>外部调用：让战斗准备菜单播放底部射光→平铺展开到立起的出场动画。</summary>
+    public void PlayReadyPageIntro() => _readyPage?.PlayIntro();
+
+    /// <summary>外部调用：让战斗准备菜单压平收束回底光并隐藏的离场动画。</summary>
+    public void PlayReadyPageOutro() => _readyPage?.PlayOutro();
 
     public override void _UnhandledInput(InputEvent @event)
     {
@@ -807,5 +784,35 @@ public partial class BookFlipStage : Node2D
             button.AddThemeColorOverride("font_disabled_color", new Color(0.80f, 0.74f, 0.64f, 0.62f));
             button.MouseDefaultCursorShape = Control.CursorShape.PointingHand;
         }
+    }
+    private void BindLevelPointClicks()
+    {
+        foreach (SpreadPage page in _pageContainer.Pages)
+        {
+            BindLevelPointClicksRecursive(page);
+        }
+    }
+
+    private void BindLevelPointClicksRecursive(Node node)
+    {
+        foreach (Node child in node.GetChildren())
+        {
+            if (child is LevelPoint point)
+            {
+                point.Clicked += OnLevelPointClicked;
+            }
+
+            BindLevelPointClicksRecursive(child);
+        }
+    }
+
+    private void OnLevelPointClicked(LevelPoint point)
+    {
+        // 菜单已经打开或正在播放动画时，不重复触发
+        if (_readyPage.Visible || _readyPage.IsTransitioning)
+            return;
+
+        GD.Print($"打开战斗准备界面：{point.Name}");
+        PlayReadyPageIntro();
     }
 }

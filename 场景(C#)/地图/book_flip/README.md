@@ -1,19 +1,14 @@
 # book_flip · 可移植书本翻页模块
 
-这是翻书功能唯一需要复制的文件夹。它包含场景、C# 脚本、着色器、原始页面、字体、效果和示例页面。三个脚本已经全部统一为 C#：`scripts/BookFlipStage.cs`、`scripts/PageContainer.cs`、`scripts/SpreadPage.cs`，没有 `.gd` 运行脚本。
+翻书功能文件夹，包含场景、C# 脚本、着色器、原始页面、字体、效果和示例页面。三个运行脚本已经全部统一为 C#：`scripts/BookFlipStage.cs`、`scripts/PageContainer.cs`、`scripts/SpreadPage.cs`，没有 `.gd` 运行脚本。当前项目里它位于 `res://场景(C#)/地图/book_flip/`，场景内资源引用已按这个位置改好。
 
-## 移植到另一个 Godot 项目
+## 当前项目：固定适配 1280×720
 
-1. 把整个 `book_flip/` 文件夹复制到目标 Godot 项目的**根目录**（让它成为 `res://book_flip/`，请保留这个名字，内部 `res://book_flip/...` 引用依赖它）。
-2. 在目标项目中把 `res://book_flip/book_flip.tscn` 设为主场景，或把该场景实例化到你的场景里并铺满画面。无需安装插件、autoload 或复制其他文件。
-3. 目标项目建议设置（编辑器 → 项目设置）：
-   - 显示 → 窗口 → 大小 → 视口宽度：`1920`，视口高度：`1080`
-   - 显示 → 窗口 → 拉伸 → 模式：`canvas_items`；宽高比：`keep`
-   - 这样书本会自动按 16:9 设计尺寸铺满游戏画面，并随窗口缩放；不同宽高比只会在游戏窗口内留边。
-4. 本模块**不会把操作系统窗口切到全屏**。它只负责让书在 1920×1080 游戏画面里接近满屏显示；要不要把 OS 窗口全屏是目标项目自己的窗口设置。
-5. 如果目标项目已有不同的画面缩放方案，也可以保留自己的 Project Settings，只要确保实例化的书本场景最终被缩放/裁切到合适的 16:9 区域。
-
-> 当前 demo 的 `project.godot` 采用 1920×1080 设计分辨率、默认 1600×900 可缩放窗口；复制 `book_flip/` 后目标项目推荐同样设置。
+- 本项目窗口固定为 1280×720。`book_flip.tscn` 的 `BookFlip` 根节点在场景里静态设置 `scale = (0.6666667, 0.6666667)`、`position = (0,0)`；内部仍用 1920×1080 设计绘图纸，显示到屏幕正好是 1280×720。
+- **已删除运行时自适应代码**：`BookFlipStage.cs` 不再有 `FitToViewport`、`ViewportFill`、`ApplyViewportFit`，也不监听视口尺寸变化。在编辑器里改 `BookFlip` 的 scale/position 不会再被运行时覆盖。
+- UI 的 CanvasLayer 不做整体缩放：翻页按钮容器 `UI/Buttons` 在场景里静态缩放为 `(0.6666667,0.6666667)`、左上角 `(462,660)`，实际按钮大小 168×54，底部停在 y=714。
+- `UI/战斗准备菜单` 也放在不缩放的 CanvasLayer 下，去掉 `top_level` 后直接使用自身全屏锚点，运行时实际 rect 为 `(0,0,1280,720)`、scale=(1,1)。不再需要 `_readyPage.Scale = 1/_uiLayer.Scale.X` 或修改 `_readyPage.GlobalPosition` 的补偿代码。
+- 如果以后要换分辨率，直接修改场景里的静态缩放/布局，不再依赖代码自动适配。
 
 ## 回到编辑器修改页面
 
@@ -35,16 +30,41 @@
 
 可选示例特效：`effects/soft_page_glint.tscn`，拖进某页的 `EffectLayer` 即可（默认未启用）。
 
-## 画面适配与页面点击
+## 页面点击
 
-- `BookFlipStage` 根节点默认 `FitToViewport=true`，把整个 1920×1080 设计等比缩放并居中到宿主逻辑视口（本项目是 1280×720，实际缩放 0.666667）；`ViewportFill`（默认 1.0）控制整体大小，调小可四周留边。
-- `ForwardPageInput=true` 时，停稳状态下书页上的鼠标事件会按页面局部坐标转发到对应 SubViewport。页面里的 `LevelPoint`（Area2D `HitBox`）和 Control 按钮都能收到点击；C# `HitBox.InputEvent += ...` 不需要改。翻页动画进行中不转发；全屏装饰 Control 请设 `MouseFilter = Ignore`，避免盖住 Area2D。
-- 不要只改 `Background` / `BookBase` / 按钮的 scale 来缩书：书页网格由 `BookFlipStage.cs` 生成，应统一用 `FitToViewport`、`ViewportFill`。
+- `ForwardPageInput=true` 时，停稳状态下书页上的鼠标事件会按页面局部坐标（1920×1080）转发到对应 SubViewport。页面里的 `LevelPoint`（Area2D `HitBox`）和 Control 按钮都能收到点击；C# `HitBox.InputEvent += ...` 不需要改。翻页动画进行中不转发；全屏装饰 Control 请设 `MouseFilter = Ignore`，避免盖住 Area2D。
+- 缩放是根节点场景自带的静态 scale，点击换算用 `MakeInputLocal` 会自动考虑这个 scale，所以 1280×720 下点击坐标仍然正确。
+
+## 战斗准备菜单：轻柔的右侧锚定出场/离场
+
+`UI/战斗准备菜单` 挂的是 `场景(C#)/地图/PrepareOrder/ReadyPageHologram.cs`。文件名/类名是为了兼容现有引用而保留的；当前视觉是**配合弱 UI 与左侧淡化渐变的轻柔展开**，不再是全息，也不再是强冲击的漫画速度线。
+
+- `HoloContent`（CanvasGroup）的 `ready_page_holo.gdshader` 保留全部原色、原有面板和左侧渐变，只叠一层很淡的中性 Ben-Day 网点；没有黄色高光、青色荧光、扫描线、色散或闪光。
+- `book_flip.tscn` 已移除 `ReadyPageBeams` 黄色速度线节点及其材质引用，原来的 `ready_page_beam.gdshader` 也已删除。
+- 出场约 **0.42 秒**：`PivotOffset=(1280,360)` 固定在屏幕右边缘中心；只让 `scale.x` 从 `StartWidthScale=0.90` 平滑舒展到 `1.0`，`scale.y` 始终为 `1.0`，没有位移、没有旋转、没有回弹过冲。同时 `fade` 从 0 柔和升到 1。菜单右边缘全程锚在屏幕右缘（实测面板 `right` 始终为 1279，不出现右侧空缺）。
+- 离场约 **0.24 秒**：在同一个右边缘枢轴上，`scale.x` 柔和收窄回 0.90，同时淡出，随后自动 `Hide()`；同样没有位移或旋转。结束后尺寸、旋转与 shader fade 都恢复到可供下次使用的状态。
+
+玩法逻辑调用：
+
+```csharp
+// BookFlipStage 里的便捷入口：
+PlayReadyPageIntro();   // 自动 Show() 并播放出场
+PlayReadyPageOutro();   // 播放离场，结束后自动 Hide()
+bool busy = IsReadyPageTransitioning;
+
+// 或者直接操作菜单节点：
+_readyPage.PlayIntro();
+_readyPage.PlayOutro();
+```
+
+当前 `BookFlipStage` 已把 `LevelPoint.Clicked` 绑到 `OnLevelPointClicked()`，并在关卡点被点时调用 `PlayReadyPageIntro()`；菜单的 `返回按钮X` 会触发 `CloseClicked` 然后 `PlayOutro()`。`ReadyPageHologram` 也仍然提供 `[Signal] IntroFinished` / `OutroFinished`。
+
+可调导出参数：`IntroDuration`、`OutroDuration`、`StartWidthScale`。动画中途再次调用会取消旧 Tween，重新从当前目标状态过渡。
 
 ## 布局速查
 
 - `scripts/BookFlipStage.cs` 的 `DisplayW=840`、`DisplayH=945`、`BookCenter=(960,490.5)`、`CameraDistance=10000` 决定书在游戏画面里的大小、位置和立体透视。
-- `book_flip.tscn` 的 `BookBase` 位置/缩放、按钮的 1920×1080 设计坐标，以及 `assets/book/book_base.png` 需要与这些数值保持一致。
+- `book_flip.tscn` 的 `BookFlip` 静态缩放 `(0.6666667,0.6666667)`、`BookBase` 位置 `(12,-48)`/缩放 `(0.5,0.5)`、按钮容器缩放 `(0.6666667,0.6666667)`，以及 `assets/book/book_base.png` 需要与这些数值保持一致。
 - `book_base.png`、桌面背景和 `assets/book/layout.json` 由 demo 根目录的 `tools/build_assets.py` 生成；只修改页面内容时不需要重新生成它们。
 - 纸张弯曲、颜色、队列等可调导出参数都仍然在 `BookFlip` 根节点的检查器里。
 
