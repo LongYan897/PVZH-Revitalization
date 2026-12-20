@@ -357,7 +357,7 @@ public partial class NodeCard : Control
     /// <summary>
     /// 绑定初始位置，拖动结束后会回到这里
     /// </summary>
-    public void BindOrigin(Vector2 position, float duration = 0.9f)
+    public void BindOrigin(Vector2 position, float duration = 0.5f)
     {
         _boundOriginPos = position + new Vector2(-404.4f, 195.2f);
         _cardOriginPos = position + new Vector2(-404.4f, 195.2f);
@@ -366,7 +366,7 @@ public partial class NodeCard : Control
     /// <summary>
     /// 绑定初始位置，拖动结束后会回到这里
     /// </summary>
-    public async Task BindOriginTask(Vector2 position, float duration = 0.9f)
+    public async Task BindOriginTask(Vector2 position, float duration = 0.5f)
     {
         _boundOriginPos = position + new Vector2(-404.4f, 195.2f);
         _cardOriginPos = position + new Vector2(-404.4f, 195.2f);
@@ -971,17 +971,17 @@ public partial class NodeCard : Control
         }
     }
     private bool _returning;
-    private void ReturnToOrigin(float duration = 0.9f)
+    private void ReturnToOrigin(float duration = 0.5f)
     {
         _ = ReturnToOriginAsync(duration);
     }
 
-    private async Task ReturnToOriginTask(float duration = 0.9f)
+    private async Task ReturnToOriginTask(float duration = 0.5f)
     {
         await ReturnToOriginAsync(duration);
     }
 
-    private async Task ReturnToOriginAsync(float duration = 0.9f)
+    private async Task ReturnToOriginAsync(float duration = 0.5f)
     {
         KillReturnTween();
         KillClickTween();
@@ -995,7 +995,7 @@ public partial class NodeCard : Control
             .SetEase(Tween.EaseType.Out);
 
         _returnTween = CreateTween();
-        _returnTween.SetEase(Tween.EaseType.Out);
+        _returnTween.SetEase(Tween.EaseType.InOut);
         _returnTween.SetTrans(Tween.TransitionType.Quad);
         _returnTween.TweenProperty(this, "position", _cardOriginPos, duration);
 

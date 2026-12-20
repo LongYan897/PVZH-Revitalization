@@ -108,14 +108,14 @@ position = Vector2(0, -2.5)
 scale = Vector2(0.8, 0.7777778)
 texture = ExtResource("2_c28si")
 
-[node name="护盾" parent="." unique_id=922182681 instance=ExtResource("1_0mxsn")]
+[node name="动画" parent="." unique_id=922182681 instance=ExtResource("1_0mxsn")]
 unique_name_in_owner = true
 show_behind_parent = true
 z_index = -20
-position = Vector2(0, -75)
+position = Vector2(2, -77)
 scale = Vector2(0.28, 0.28)
 
-[node name="SpineNode" parent="护盾" index="0" unique_id=273388558]
+[node name="SpineNode" parent="动画" index="0" unique_id=273388558]
 skeleton_data_res = ExtResource("4_h240s")
 preview_skin = "default"
 preview_animation = "shieldIntro"
@@ -212,4 +212,4 @@ z_index = -1
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("4_fs5i2")
 
-[editable path="护盾"]
+[editable path="动画"]
