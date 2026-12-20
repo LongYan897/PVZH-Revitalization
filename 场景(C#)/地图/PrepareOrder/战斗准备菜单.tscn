@@ -1,55 +1,27 @@
 [gd_scene format=3 uid="uid://c466o5d5hb65n"]
 
-[ext_resource type="Script" uid="uid://cjmmhbp1b5312" path="res://addons/StyleboxFancy/StyleBorder.gd" id="1_2ci3r"]
-[ext_resource type="Script" uid="uid://bkl6g25jwb47h" path="res://addons/StyleboxFancy/StyleBoxFancy.gd" id="2_6fvs6"]
 [ext_resource type="Texture2D" uid="uid://d0gouwst0iet" path="res://场景(C#)/地图/关卡点/icon_x #188244.png" id="3_1ys4p"]
 [ext_resource type="Texture2D" uid="uid://dopuc0tyuav36" path="res://素材/粒子特效/圆形渐变粒子.png" id="3_5njm5"]
 [ext_resource type="FontFile" uid="uid://rm3h54fev3jd" path="res://素材/字体/拙黑拼贴体.ttf" id="3_6fvs6"]
 [ext_resource type="Texture2D" uid="uid://d1s2r18f4xmi5" path="res://素材(C#)/英雄/cornerimage_solarflare.png" id="4_duvn2"]
 [ext_resource type="Texture2D" uid="uid://bp5vn1thny1lr" path="res://素材(C#)/卡包/卡套/deckCustomBackground.png" id="7_ic3nt"]
 [ext_resource type="Texture2D" uid="uid://bgx8svrhwphx5" path="res://素材/ui/界面ui/button_tint #186351.png" id="8_353ko"]
+[ext_resource type="Texture2D" uid="uid://cxxrufuofsvtk" path="res://场景(C#)/地图/PrepareOrder/featureunlock_edit.png" id="8_gaaud"]
 [ext_resource type="Shader" uid="uid://bbm04vnk72bpm" path="res://场景(C#)/地图/PrepareOrder/ready_page_holo.gdshader" id="9_holo"]
 [ext_resource type="Script" uid="uid://siyf84ety1ht" path="res://场景(C#)/地图/PrepareOrder/ReadyPageHologram.cs" id="10_holo_script"]
-[ext_resource type="Texture2D" uid="uid://boashcdjduijy" path="res://场景(C#)/地图/PrepareOrder/vs_social.png" id="11_gaaud"]
 [ext_resource type="Texture2D" uid="uid://72d1nbg2d4qf" path="res://素材(C#)/英雄/cornerimage_cyborg.png" id="12_3ocpa"]
+[ext_resource type="FontFile" uid="uid://1xp65eljivh2" path="res://素材/字体/ZCOOLKuaiLe-Regular.ttf" id="12_gaaud"]
+[ext_resource type="Texture2D" uid="uid://dccoe6td4xgfr" path="res://场景(C#)/地图/PrepareOrder/ready_page_paper.png" id="13_paper"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ready_holo"]
 resource_local_to_scene = true
 shader = ExtResource("9_holo")
-shader_parameter/fade = 1.0
-shader_parameter/impact = 0.0
-shader_parameter/halftone_strength = 0.2
-shader_parameter/halftone_density = 115.0
-shader_parameter/shine_strength = 0.045
-shader_parameter/shine_speed = 0.035
-shader_parameter/ink_color = Color(0.045, 0.06, 0.105, 1)
-shader_parameter/sticker_color = Color(1, 0.8, 0.27, 1)
-shader_parameter/flash_color = Color(1, 0.94, 0.72, 1)
+shader_parameter/holo_amount = 0.0
+shader_parameter/sweep = 1.0
+shader_parameter/ink_color = Color(0.24, 0.145, 0.075, 1)
+shader_parameter/gold_color = Color(1, 0.87, 0.59, 1)
 
-[sub_resource type="Resource" id="Resource_rlucy"]
-script = ExtResource("1_2ci3r")
-color = Color(0, 0.23433338, 0.37, 1)
-width_right = 600
-metadata/_custom_type_script = "uid://cjmmhbp1b5312"
-
-[sub_resource type="Resource" id="Resource_gaaud"]
-script = ExtResource("1_2ci3r")
-color = Color(0, 0.23529412, 0.36862746, 1)
-blend = true
-width_right = 200
-metadata/_custom_type_script = "uid://cjmmhbp1b5312"
-
-[sub_resource type="StyleBox" id="StyleBox_hnifw"]
-resource_local_to_scene = false
-resource_name = ""
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-script = ExtResource("2_6fvs6")
-color = Color(0, 0, 0, 0)
-borders = Array[ExtResource("1_2ci3r")]([SubResource("Resource_rlucy"), SubResource("Resource_gaaud")])
-metadata/_custom_type_script = "uid://bkl6g25jwb47h"
+[sub_resource type="StyleBoxEmpty" id="StyleBox_paper_empty"]
 
 [sub_resource type="Gradient" id="Gradient_gaaud"]
 offsets = PackedFloat32Array(0, 0.5018797, 1)
@@ -67,31 +39,6 @@ gravity = Vector3(50, -100, 0)
 scale_min = 0.19999999
 scale_max = 0.5
 color_ramp = SubResource("GradientTexture1D_b0cnw")
-
-[sub_resource type="Resource" id="Resource_jdqed"]
-script = ExtResource("1_2ci3r")
-color = Color(0, 0, 0, 0.5254902)
-width_right = 600
-metadata/_custom_type_script = "uid://cjmmhbp1b5312"
-
-[sub_resource type="Resource" id="Resource_3ocpa"]
-script = ExtResource("1_2ci3r")
-color = Color(0, 0, 0, 0.5254902)
-blend = true
-width_right = 200
-metadata/_custom_type_script = "uid://cjmmhbp1b5312"
-
-[sub_resource type="StyleBox" id="StyleBox_vk48a"]
-resource_local_to_scene = false
-resource_name = ""
-content_margin_left = -1.0
-content_margin_top = -1.0
-content_margin_right = -1.0
-content_margin_bottom = -1.0
-script = ExtResource("2_6fvs6")
-color = Color(0, 0, 0, 0)
-borders = Array[ExtResource("1_2ci3r")]([SubResource("Resource_jdqed"), SubResource("Resource_3ocpa")])
-metadata/_custom_type_script = "uid://bkl6g25jwb47h"
 
 [node name="战斗准备菜单" type="Control" unique_id=1528983003]
 layout_mode = 3
@@ -111,17 +58,26 @@ clear_margin = 8.0
 offset_left = 414.0
 offset_right = 1279.0
 offset_bottom = 720.0
-theme_override_styles/panel = SubResource("StyleBox_hnifw")
+theme_override_styles/panel = SubResource("StyleBox_paper_empty")
+
+[node name="PaperBackdrop" type="TextureRect" parent="HoloContent/背景底版" unique_id=507150434]
+layout_mode = 0
+offset_right = 865.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = ExtResource("13_paper")
+expand_mode = 1
 
 [node name="Hero" type="Control" parent="HoloContent/背景底版" unique_id=55107591]
 anchors_preset = 0
-offset_left = 192.99998
-offset_top = 128.0
-offset_right = 420.0
-offset_bottom = 355.0
-scale = Vector2(0.85, 0.85)
+offset_left = 285.0
+offset_top = 356.0
+offset_right = 512.00006
+offset_bottom = 583.0
+scale = Vector2(0.8, 0.8)
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="HoloContent/背景底版/Hero" unique_id=1052802599]
+visible = false
 position = Vector2(116, 114)
 amount = 100
 amount_ratio = 0.5
@@ -135,41 +91,83 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -113.500015
-offset_top = -24.705883
-offset_right = 113.499985
-offset_bottom = 202.29411
+offset_right = 113.49999
+offset_bottom = 227.0
 grow_horizontal = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 texture_normal = ExtResource("4_duvn2")
 
-[node name="CardsButton" type="TextureButton" parent="HoloContent/背景底版/Hero" unique_id=17281720]
+[node name="Label" type="Label" parent="HoloContent/背景底版/Hero/HeroButton" unique_id=1076775815]
 layout_mode = 0
-offset_left = 65.88239
-offset_top = 280.0
-offset_right = 277.88242
-offset_bottom = 534.0
-scale = Vector2(0.8, 0.8)
+offset_left = 3.5903035e-05
+offset_top = -45.88237
+offset_right = 227.05887
+offset_bottom = 1.1764374
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("3_6fvs6")
+theme_override_font_sizes/font_size = 42
+text = "英雄"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CardsButton" type="Control" parent="HoloContent/背景底版/Hero" unique_id=1222975683]
+anchors_preset = 0
+offset_left = 324.99997
+offset_top = 1.249999
+offset_right = 537.5
+offset_bottom = 253.74997
+
+[node name="Card" type="TextureButton" parent="HoloContent/背景底版/Hero/CardsButton" unique_id=17281720]
+self_modulate = Color(0.86, 0.79, 0.69, 1)
+layout_mode = 0
+offset_top = -1.25
+offset_right = 212.00006
+offset_bottom = 252.75
+scale = Vector2(0.85, 0.85)
 texture_normal = ExtResource("7_ic3nt")
+
+[node name="更改按钮" type="TextureButton" parent="HoloContent/背景底版/Hero/CardsButton" unique_id=1994043048]
+layout_mode = 0
+offset_left = 116.25
+offset_top = 146.25002
+offset_right = 282.25
+offset_bottom = 312.25
+scale = Vector2(0.35, 0.35)
+texture_normal = ExtResource("8_gaaud")
+
+[node name="Label" type="Label" parent="HoloContent/背景底版/Hero/CardsButton" unique_id=144093239]
+layout_mode = 0
+offset_top = -47.500008
+offset_right = 180.0
+offset_bottom = -0.44120026
+theme_override_constants/outline_size = 6
+theme_override_fonts/font = ExtResource("3_6fvs6")
+theme_override_font_sizes/font_size = 42
+text = "卡组"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="ReadyPanel" type="Panel" parent="HoloContent/背景底版" unique_id=1208258865]
 layout_mode = 0
 offset_left = -4.0
 offset_right = 865.0
 offset_bottom = 93.0
-theme_override_styles/panel = SubResource("StyleBox_vk48a")
+theme_override_styles/panel = SubResource("StyleBox_paper_empty")
 
 [node name="ReadyLabel" type="Label" parent="HoloContent/背景底版/ReadyPanel" unique_id=402823827]
 layout_mode = 0
 offset_left = 145.0
 offset_right = 868.0
 offset_bottom = 93.0
+theme_override_colors/font_color = Color(0.19, 0.11, 0.055, 1)
 theme_override_fonts/font = ExtResource("3_6fvs6")
-theme_override_font_sizes/font_size = 48
-text = "准备界面"
+theme_override_font_sizes/font_size = 50
+text = "出征准备"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="返回按钮X" type="TextureButton" parent="HoloContent/背景底版" unique_id=164623106]
+self_modulate = Color(1, 0.935, 0.79, 1)
 layout_mode = 0
 offset_left = 782.0
 offset_top = 10.0
@@ -178,7 +176,7 @@ offset_bottom = 85.0
 texture_normal = ExtResource("3_1ys4p")
 
 [node name="StartButton" type="NinePatchRect" parent="HoloContent/背景底版" unique_id=1450089197]
-self_modulate = Color(0.039215688, 0.8784314, 0.28235295, 1)
+self_modulate = Color(0.18, 0.56, 0.24, 1)
 layout_mode = 0
 offset_left = 393.0
 offset_top = 615.0
@@ -196,6 +194,7 @@ patch_margin_bottom = 42
 layout_mode = 0
 offset_right = 587.5
 offset_bottom = 175.0
+theme_override_colors/font_color = Color(1, 0.955, 0.82, 1)
 theme_override_constants/outline_size = 20
 theme_override_fonts/font = ExtResource("3_6fvs6")
 theme_override_font_sizes/font_size = 121
@@ -209,16 +208,41 @@ offset_right = 587.5
 offset_bottom = 175.0
 flat = true
 
-[node name="VS" type="TextureRect" parent="HoloContent/背景底版" unique_id=1805239253]
+[node name="EnemyShowButton" type="NinePatchRect" parent="HoloContent/背景底版" unique_id=1314446793]
+self_modulate = Color(0.7673342, 2.1466314e-05, 0.5489463, 1)
 layout_mode = 0
-offset_left = 444.0
-offset_top = 253.0
-offset_right = 617.0
-offset_bottom = 394.0
-scale = Vector2(0.8, 0.8)
-texture = ExtResource("11_gaaud")
+offset_left = 689.0
+offset_top = 559.0
+offset_right = 944.0
+offset_bottom = 711.5
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("8_353ko")
+region_rect = Rect2(0, 0, 255, 250)
+patch_margin_left = 32
+patch_margin_top = 34
+patch_margin_right = 32
+patch_margin_bottom = 42
+
+[node name="StartLabel" type="Label" parent="HoloContent/背景底版/EnemyShowButton" unique_id=2077992201]
+layout_mode = 0
+offset_right = 255.0
+offset_bottom = 140.0
+theme_override_colors/font_color = Color(1, 0.955, 0.82, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("3_6fvs6")
+theme_override_font_sizes/font_size = 44
+text = "敌人信息"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="HoloContent/背景底版/EnemyShowButton" unique_id=1717653973]
+layout_mode = 0
+offset_right = 255.0
+offset_bottom = 140.0
+flat = true
 
 [node name="Enemy" type="Control" parent="HoloContent/背景底版" unique_id=646238108]
+visible = false
 anchors_preset = 0
 offset_left = 628.00006
 offset_top = 128.0
@@ -227,6 +251,7 @@ offset_bottom = 355.0
 scale = Vector2(0.85, 0.85)
 
 [node name="GPUParticles2D" type="GPUParticles2D" parent="HoloContent/背景底版/Enemy" unique_id=1458213630]
+visible = false
 position = Vector2(116, 114)
 amount = 100
 amount_ratio = 0.5
@@ -248,6 +273,7 @@ pivot_offset_ratio = Vector2(0.5, 0.5)
 texture_normal = ExtResource("12_3ocpa")
 
 [node name="CardsButton" type="TextureButton" parent="HoloContent/背景底版/Enemy" unique_id=1749376964]
+self_modulate = Color(0.86, 0.79, 0.69, 1)
 layout_mode = 0
 offset_left = -9.536743e-05
 offset_top = 280.0
@@ -255,3 +281,36 @@ offset_right = 211.99991
 offset_bottom = 534.0
 scale = Vector2(0.8, 0.8)
 texture_normal = ExtResource("7_ic3nt")
+
+[node name="IntroduceLabel" type="Control" parent="HoloContent/背景底版" unique_id=633807098]
+anchors_preset = 0
+offset_left = 128.0
+offset_top = 128.0
+offset_right = 801.0
+offset_bottom = 321.0
+
+[node name="Title" type="Label" parent="HoloContent/背景底版/IntroduceLabel" unique_id=1920257219]
+layout_mode = 0
+offset_top = -7.0
+offset_right = 730.0
+offset_bottom = 96.0
+theme_override_colors/font_color = Color(0.76, 0.44523335, 0.22040002, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("12_gaaud")
+theme_override_font_sizes/font_size = 42
+text = "关卡1-1
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Detail" type="Label" parent="HoloContent/背景底版/IntroduceLabel" unique_id=2044931498]
+layout_mode = 0
+offset_top = 54.0
+offset_right = 730.0
+offset_bottom = 205.0
+theme_override_colors/font_color = Color(0.8431839, 0.8431839, 0.84318376, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("12_gaaud")
+theme_override_font_sizes/font_size = 30
+text = "该关卡的介绍文本"
+horizontal_alignment = 1

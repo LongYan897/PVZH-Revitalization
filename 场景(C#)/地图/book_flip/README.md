@@ -35,20 +35,15 @@
 - `ForwardPageInput=true` 时，停稳状态下书页上的鼠标事件会按页面局部坐标（1920×1080）转发到对应 SubViewport。页面里的 `LevelPoint`（Area2D `HitBox`）和 Control 按钮都能收到点击；C# `HitBox.InputEvent += ...` 不需要改。翻页动画进行中不转发；全屏装饰 Control 请设 `MouseFilter = Ignore`，避免盖住 Area2D。
 - 缩放是根节点场景自带的静态 scale，点击换算用 `MakeInputLocal` 会自动考虑这个 scale，所以 1280×720 下点击坐标仍然正确。
 
-## 战斗准备菜单：右侧棱彩光刃全息刷写出场/离场
+## 战斗准备菜单：羊皮纸作战简报 + 暖色纸边刷写
 
-`UI/战斗准备菜单` 挂的是 `场景(C#)/地图/PrepareOrder/ReadyPageHologram.cs`。文件名/类名是为了兼容现有引用而保留的。当前效果是**针对弱 UI、左侧淡化渐变的细层棱彩光刃刷写**：面板不再整个出现或缩放展开，而是被一道带全息箔光的光刃从右向左逐列刷出来，不会出现突然展开的感觉；也不是把整屏洗成青色的简单全息、黄色速度线或强冲击。
+`UI/战斗准备菜单` 挂的是 `场景(C#)/地图/PrepareOrder/ReadyPageHologram.cs`。文件名/类名是为了兼容现有引用而保留的；当前右侧已经统一改为**与手绘地图同一世界观的实物纸张**，不再是科技蓝面板/棱彩全息。
 
-- `HoloContent`（CanvasGroup）的 `ready_page_holo.gdshader` 保留全部原色、原有面板和左侧渐变。叠加的是一组很窄的冷色棱镜光带：青→蓝紫→兰紫的斜向箔光、带内细竖向光丝、只在带内出现的轻微红蓝色散、两条青/兰紫细光边、稀疏的四角星状高光，以及平时很轻的周期性珠光。没有黄色光，没有整屏扫描线。**shader 没有整屏 fade 或模糊；唯一的 alpha 是 `reveal_mask` 约 4px 抗锯齿的硬边刷写遮罩，刷出来的每个像素都是 100% 不透明的原 UI。**
-- `book_flip.tscn` 已移除 `ReadyPageBeams` 黄色速度线节点及其材质引用，原来的 `ready_page_beam.gdshader` 也已删除。
-- 出场约 **0.56 秒**：菜单始终 `scale=1`、`position=0`、`rotation=0`，完全不缩放/不位移。`sweep` 从 0→1（Sine InOut）驱动 `front_x` 从屏幕右缘外一直走到面板左侧；只有 `SCREEN_UV.x >= front_x` 的部分显示，未刷到的部分硬边隐藏。光刃中心略在 revealed 一侧，带冷色棱彩、细光丝和星点，是看清整个展开过程的特效。面板右边缘全程固定在屏幕右缘（实测 1279，不出现右侧空缺）。
-- 离场约 **0.32 秒**：`sweep` 从 1→0，光刃反向向右移动，逐列擦除面板，直到所有内容在右边缘消失，随后自动 `Hide()`；没有整体透明淡出、缩放、位移或旋转。
-- 待机时 `holo_amount=0`，只有 `IdleSheenStrength` 控制的低强度珠光会约每 7 秒从左侧到右侧经过一次；如需完全静态可把它设为 0。
-- **边界 GPU 粒子**：`book_flip.tscn` 的 `UI` 下新增两个 `GPUParticles2D`：
-  - `ReadyPageEdgeDust`：青蓝到兰紫/粉色的柔和光尘，64 粒、寿命 0.85 秒，复用 `素材/粒子特效/圆形渐变粒子.png`；
-  - `ReadyPageEdgeGlints`：32 粒细小的四角星屑，寿命 0.60 秒，带角度旋转；星光贴图由 `ReadyPageHologram.BuildSparkTexture()` 运行时生成，不需要额外导入资源。
-  - 两个粒子节点 `z_index=12/13`，在菜单之上、但只在 `PlayIntro()/PlayOutro()` 的扫光进行时 `emitting=true`。`ApplySweep()` 每帧（通过 TweenMethod）把发射器位置设到当前光刃 `front_x`（限制在面板左缘到屏幕右缘之间），因此粒子始终贴着正在变化的竖边；两端有约 1250px 宽的 `visibility_rect`，避免折返时被剔除。
-  - `local_coords=false`：粒子发射后留在世界坐标，光刃继续移动时会拖出短短的光屑尾迹并自然淡出；动画结束后立即 `emitting=false`，不会常驻遮挡菜单。
+- 新增 `PrepareOrder/ready_page_paper.png`（865×720，带 `.import`）作为 `背景底版/PaperBackdrop`：暖羊皮纸、左侧毛边与淡出、纸纤维与折痕、右侧深棕皮革装订线 + 金线缝线 + 黄铜铆钉、右上/右下黄铜包角、标题下双墨线和小菱形、左下暗红火漆印（叶片纹）。`背景底版` 与 `ReadyPanel` 的原深蓝 StyleBox 已换成 `StyleBoxEmpty`，不再显示蓝色圆角面板。
+- 文案与局部：标题改为深墨色“出征准备”；`VS` 和返回叉号改为暖墨/浅金；两侧空白牌槽加了暖色罩染；绿色“开始”按钮压成偏橄榄的实物绿，文字改暖米白；Hero/Enemy 周围原本发白的 `GPUParticles2D` 已隐藏。Hero/Enemy 圆形头像、卡牌与 StartButton 的位置/点击逻辑不变。
+- `ready_page_holo.gdshader` 现在是**纸边揭示**：不改变原色，不采用青蓝全息色或整屏淡入；根据 `sweep/front_x` 做硬边遮罩（约4px抗锯齿），边界带幅度更大的纸张毛边起伏。已揭开一侧靠近边缘依次叠有深墨色撕边（约15px宽）、奶白高光细线、约43px宽的暖金压线、沿纸边流动的金色细闪，以及约100px宽的深纸卷阴影；没有 alpha 淡入、模糊、扫描线或冷色色散。菜单始终 `scale=1`、`position=0`、`rotation=0`。
+- 出场约 **0.56 秒**、离场约 **0.32 秒**：沿用 `sweep 0→1 / 1→0` 的右→左揭示、左→右擦除。右边缘始终锚定屏幕右缘。
+- **边界 GPU 粒子**：`book_flip.tscn` 的 `UI` 下仍是 `ReadyPageEdgeDust`（76粒、0.95s、`圆形渐变粒子.png`）和 `ReadyPageEdgeGlints`（40粒、0.70s、运行时四角星贴图），颜色已从青蓝/兰紫改为暖米白→金→焦糖色、亮度和尺度都比之前提高；`z_index=12/13`，只在入离场时发射，`ApplySweep` 让发射器实时贴住纸边，`local_coords=false` 留下短尾迹并自然散掉。没有冷色全息光。
 
 玩法逻辑调用：
 
@@ -65,7 +60,7 @@ _readyPage.PlayOutro();
 
 当前 `BookFlipStage` 已把 `LevelPoint.Clicked` 绑到 `OnLevelPointClicked()`，并在关卡点被点时调用 `PlayReadyPageIntro()`；菜单的 `返回按钮X` 会触发 `CloseClicked` 然后 `PlayOutro()`。`ReadyPageHologram` 也仍然提供 `[Signal] IntroFinished` / `OutroFinished`。
 
-可调导出参数：`IntroDuration`、`OutroDuration`、`IdleSheenStrength`。扫光内部各层的强度和色带宽度在 `ready_page_holo.gdshader` 的 0.32/0.27/0.20 等系数里调整。动画中途再次调用会取消旧 Tween，重新从当前目标状态过渡。
+可调导出参数：`IntroDuration`、`OutroDuration`。纸边墨线/金边强度在 `ready_page_holo.gdshader` 里调整。动画中途再次调用会取消旧 Tween，重新从当前目标状态过渡。
 
 ## 布局速查
 

@@ -16,7 +16,7 @@ shader = ExtResource("4_shadow_shader")
 
 [sub_resource type="Gradient" id="Gradient_edge_dust"]
 offsets = PackedFloat32Array(0, 0.16, 0.64, 1)
-colors = PackedColorArray(0.84, 0.98, 1, 0, 0.84, 0.98, 1, 0.8, 0.64, 0.58, 1, 0.42, 0.98, 0.64, 0.9, 0)
+colors = PackedColorArray(1, 0.95, 0.8, 0, 1, 0.92, 0.72, 0.95, 1, 0.78, 0.45, 0.5, 0.9, 0.55, 0.28, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_edge_dust"]
 gradient = SubResource("Gradient_edge_dust")
@@ -27,18 +27,18 @@ emission_shape = 3
 emission_box_extents = Vector3(10, 352, 1)
 direction = Vector3(0, -1, 0)
 spread = 90.0
-initial_velocity_min = 10.0
-initial_velocity_max = 38.0
+initial_velocity_min = 12.0
+initial_velocity_max = 46.0
 gravity = Vector3(0, -9, 0)
 damping_min = 14.0
 damping_max = 32.0
-scale_min = 0.035
-scale_max = 0.11
+scale_min = 0.05
+scale_max = 0.17
 color_ramp = SubResource("GradientTexture1D_edge_dust")
 
 [sub_resource type="Gradient" id="Gradient_edge_glint"]
 offsets = PackedFloat32Array(0, 0.12, 0.52, 0.8, 1)
-colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.92, 0.66, 0.96, 1, 0.8, 0.96, 0.7, 1, 0.38, 1, 0.65, 0.93, 0)
+colors = PackedColorArray(1, 1, 0.92, 0, 1, 0.97, 0.8, 0.92, 1, 0.86, 0.52, 0.8, 1, 0.72, 0.35, 0.38, 0.93, 0.5, 0.22, 0)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_edge_glint"]
 gradient = SubResource("Gradient_edge_glint")
@@ -58,8 +58,8 @@ angle_min = -35.0
 angle_max = 35.0
 angular_velocity_min = -55.0
 angular_velocity_max = 55.0
-scale_min = 0.08
-scale_max = 0.26
+scale_min = 0.11
+scale_max = 0.40
 color_ramp = SubResource("GradientTexture1D_edge_glint")
 
 [node name="BookFlip" type="Node2D" unique_id=1689339198]
@@ -122,8 +122,8 @@ z_index = 10
 z_index = 12
 position = Vector2(1280, 360)
 emitting = false
-amount = 64
-lifetime = 0.85
+amount = 76
+lifetime = 0.95
 randomness = 0.55
 local_coords = false
 texture = ExtResource("12_edge_dust")
@@ -134,8 +134,8 @@ visibility_rect = Rect2(-1250, -520, 2500, 1040)
 z_index = 13
 position = Vector2(1280, 360)
 emitting = false
-amount = 32
-lifetime = 0.60
+amount = 40
+lifetime = 0.70
 randomness = 0.65
 local_coords = false
 process_material = SubResource("ParticleProcessMaterial_edge_glint")
