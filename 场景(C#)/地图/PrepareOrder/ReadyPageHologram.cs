@@ -12,8 +12,8 @@ using System.Collections.Generic;
 /// First the paper wipes in from right to left exactly as before. Only the
 /// level name and its description (HoloContent/背景底版/IntroduceLabel/Title and
 /// Detail) are hidden in the source UI during that reveal and drawn by one
-/// dedicated CanvasGroup per line. rune_text_imprint.gdshader writes them from
-/// left to right with a narrow molten-gold leading edge, a soft thin aura and
+/// dedicated CanvasGroup per line. rune_text_imprint.gdshader writes both lines
+/// at the same time from left to right, with a narrow molten-gold leading edge, a soft thin aura and
 /// sparse rising glints, then settles back to their untouched original colours.
 /// The overlay uses the same paper edge as the main sheet. On completion the
 /// source labels are shown again and the overlays are hidden, so the resting UI
@@ -92,12 +92,12 @@ public partial class ReadyPageHologram : Control
         }
     }
 
-    // 只给关卡名和关卡说明加印记：先把关卡名从左到右写成，再让说明文字
-    // 接着显形。所有秒数均从 PlayIntro() 开始计时，总时长 1.16s。
+    // 只给关卡名和关卡说明加印记：两行同时从左到右落印，避免先后接力拖慢
+    // 入场。所有秒数均从 PlayIntro() 开始计时，总时长 0.66s。
     private static readonly RuneTextSpec[] RuneTextSpecs =
     {
-        new("HoloContent/背景底版/IntroduceLabel/Title", "IntroText_Level", 0.22f, 0.78f, 0.31f),
-        new("HoloContent/背景底版/IntroduceLabel/Detail", "IntroText_Detail", 0.68f, 1.16f, 0.73f),
+        new("HoloContent/背景底版/IntroduceLabel/Title", "IntroText_Level", 0.18f, 0.66f, 0.31f),
+        new("HoloContent/背景底版/IntroduceLabel/Detail", "IntroText_Detail", 0.18f, 0.66f, 0.73f),
     };
 
     private const string RuneTextShaderPath =

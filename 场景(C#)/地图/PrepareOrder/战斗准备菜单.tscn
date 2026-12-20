@@ -178,9 +178,9 @@ texture_normal = ExtResource("3_1ys4p")
 [node name="StartButton" type="NinePatchRect" parent="HoloContent/背景底版" unique_id=1450089197]
 self_modulate = Color(0.18, 0.56, 0.24, 1)
 layout_mode = 0
-offset_left = 393.0
+offset_left = 378.0
 offset_top = 615.0
-offset_right = 980.5
+offset_right = 965.5
 offset_bottom = 797.5
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("8_353ko")
