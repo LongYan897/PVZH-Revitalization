@@ -1,6 +1,9 @@
-using System.Collections.Generic;
 using Godot;
 using Map;
+using Scene;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using Controller;
 /// <summary>
 /// A top-down, hand-painted 2D book with genuinely bending sheets of paper.
 /// Page content comes from PageContainer: one SubViewport per 1920×1080 spread.
@@ -9,7 +12,7 @@ using Map;
 /// Every button press goes into a FIFO queue and accelerates the active turn.
 /// </summary>
 [GlobalClass]
-public partial class BookFlipStage : Node2D
+public partial class BookFlipStage : SubMenuScene
 {
     [Signal]
     public delegate void TurnStartedEventHandler(int direction);
@@ -104,7 +107,12 @@ public partial class BookFlipStage : Node2D
         public float Depth;
         public int A, B, C, D;
     }
-
+    public override Task _Load()
+    {
+        Main.SceneContainer.GetNode<Control>("%设置按钮").Hide();
+        return Task.CompletedTask;
+    }
+    public override bool HideReturnButton => true;
     public override void _Ready()
     {
         _pageContainer = GetNode<PageContainer>("PageContainer");
@@ -129,6 +137,14 @@ public partial class BookFlipStage : Node2D
         BindLevelPointClicks();
     }
 
+    public override void _WhenEnterTree()
+    {
+        var ui = GetNode<CanvasLayer>("UI");
+
+        bool isBackground = GetParent() == Main.SubSceneContainer;
+
+        ui.Visible = !isBackground;
+    }
     /// <summary>
     /// 战斗准备菜单的节点。漫画卡牌冲击演出与控制器的入口在 ReadyPageHologram 上：
     /// 由外部逻辑自行调用 PlayIntro() / PlayOutro()。

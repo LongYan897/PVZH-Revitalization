@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://cxxrufuofsvtk" path="res://场景(C#)/地图/PrepareOrder/featureunlock_edit.png" id="8_gaaud"]
 [ext_resource type="Shader" uid="uid://bbm04vnk72bpm" path="res://场景(C#)/地图/PrepareOrder/ready_page_holo.gdshader" id="9_holo"]
 [ext_resource type="Script" uid="uid://siyf84ety1ht" path="res://场景(C#)/地图/PrepareOrder/ReadyPageHologram.cs" id="10_holo_script"]
+[ext_resource type="Script" uid="uid://ccc6dm65mtnlc" path="res://脚本(C#)/场景/子场景/SubMenu.cs" id="11_3ocpa"]
 [ext_resource type="Texture2D" uid="uid://72d1nbg2d4qf" path="res://素材(C#)/英雄/cornerimage_cyborg.png" id="12_3ocpa"]
 [ext_resource type="FontFile" uid="uid://1xp65eljivh2" path="res://素材/字体/ZCOOLKuaiLe-Regular.ttf" id="12_gaaud"]
 [ext_resource type="Texture2D" uid="uid://dccoe6td4xgfr" path="res://场景(C#)/地图/PrepareOrder/ready_page_paper.png" id="13_paper"]
@@ -202,7 +203,17 @@ text = "开始"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="HoloContent/背景底版/StartButton" unique_id=669831311]
+[node name="SubMenu" type="Control" parent="HoloContent/背景底版/StartButton" unique_id=1481281572]
+anchors_preset = 0
+offset_right = 587.5
+offset_bottom = 175.0
+script = ExtResource("11_3ocpa")
+SubScene = "res://场景(C#)/战斗场景.tscn"
+ShowLoading = false
+IsConstant = true
+IsPersistNess = true
+
+[node name="Button" type="Button" parent="HoloContent/背景底版/StartButton/SubMenu" unique_id=669831311]
 layout_mode = 0
 offset_right = 587.5
 offset_bottom = 175.0
