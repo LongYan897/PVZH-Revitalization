@@ -39,19 +39,24 @@ public partial class PlayerQuestSubScene : SubMenuScene
     private readonly Dictionary<Quest.Quest, NodeQuest> _unacceptedNodes = new();
 
     private static Quest.Quest _shownQuest;
+
     private static bool IsWaiting(Quest.Quest quest) =>
-        quest.CompletedAt != null && QuestRefreshService.GetRefreshInterval(quest.Type) != null;
+        quest.State != QuestState.Pending;
 
     public override async Task _Load()
     {
         Instance = this;
         var board = Instance.GetNodeOrNull<Node2D>("%任务板");
         if (board != null) board.Visible = false;
+        if (QuestRefreshService.Instance != null)
+            QuestRefreshService.Instance.QuestRefreshed += OnQuestRefreshed;
         await BuildUp();
     }
 
     public override void _ExitTree()
     {
+        if (QuestRefreshService.Instance != null)
+            QuestRefreshService.Instance.QuestRefreshed -= OnQuestRefreshed;
         if (_shownQuest != null)
             _shownQuest.ProgressChanged -= OnShownProgressChanged;
         _shownQuest = null;
@@ -67,12 +72,12 @@ public partial class PlayerQuestSubScene : SubMenuScene
         InitPage(PagePath2, QuestTab.Event);
         InitPage(PagePath3, QuestTab.Special);
 
-        foreach (var q in PlayerManager.HostPlayer.Asset.Quests.Where(q => q.IsAccepted || IsWaiting(q)))
-            GetNode<Container>("%已接取任务").AddChild(NodeQuest.Create(q,true));
+        foreach (var q in PlayerManager.HostPlayer.Asset.Quests.Where(q => q.State != QuestState.Pending))
+            GetNode<Container>("%已接取任务").AddChild(NodeQuest.Create(q, true));
 
-        foreach (var q in PlayerManager.HostPlayer.Asset.Quests.Where(q => !q.IsAccepted && !IsWaiting(q)).OrderBy(q => q.Rank))
+        foreach (var q in PlayerManager.HostPlayer.Asset.Quests.Where(q => q.State == QuestState.Pending).OrderBy(q => q.Rank))
         {
-            var node = NodeQuest.Create(q,false);
+            var node = NodeQuest.Create(q, false);
             GetNode<Container>("%未接取任务").AddChild(node);
             _unacceptedNodes[q] = node;
         }
@@ -293,6 +298,7 @@ public partial class PlayerQuestSubScene : SubMenuScene
             slot.Visible = false;
         }
     }
+
     private const int FlavorBaseFontSize = 34;
     private const int FlavorBaseChars = 31;
     private const int FlavorShrinkPerChar = 2;
@@ -322,6 +328,8 @@ public partial class PlayerQuestSubScene : SubMenuScene
 
     public static async Task GetQuest(Quest.Quest quest)
     {
+        if (Instance == null || !Instance.IsInsideTree()) return;
+
         var node = NodeQuest.GetNode(quest);
         if (node == null) return;
 
@@ -379,7 +387,7 @@ public partial class PlayerQuestSubScene : SubMenuScene
         tween1.TweenProperty(pivot, "scale", targetScale, 0.3f)
             .SetEase(Tween.EaseType.InOut)
             .SetTrans(Tween.TransitionType.Quad);
-        tween2.Parallel().TweenProperty(node, "modulate",new Color(1,1,1)* 3f, 0.3f)
+        tween2.Parallel().TweenProperty(node, "modulate", new Color(1, 1, 1) * 3f, 0.3f)
             .SetEase(Tween.EaseType.InOut)
             .SetTrans(Tween.TransitionType.Quad);
         tween2.TweenProperty(node, "modulate", new Color(1, 1, 1) * 1f, 0.3f)

@@ -61,7 +61,7 @@ public partial class CardDesPanel : Panel
     private const float PadX = 20f;
     private const float PadY = 16f;
 
-    private void FitToContent()
+    private async Task FitToContent()
     {
         _blocker.AnchorLeft = 0;
         _blocker.AnchorTop = 0;
@@ -81,7 +81,14 @@ public partial class CardDesPanel : Panel
         _rtl.FitContent = true;
         _rtl.ScrollActive = false;
 
+        _rtl.Position = new Vector2(PadX, PadY);
+        _rtl.Size = new Vector2(MaxTextWidth, 0);
+
+        await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+
         float h = _rtl.GetContentHeight();
+        if (h <= 0f) h = _rtl.Size.Y;
 
         _rtl.Position = new Vector2(PadX, PadY);
         _rtl.Size = new Vector2(MaxTextWidth, h);
@@ -122,7 +129,7 @@ public partial class CardDesPanel : Panel
     {
         await _rtl.SetContentAsync(desc);
         await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
-        FitToContent();
+        await FitToContent();
     }
 
     public static async void ShowAt(string desc, Vector2 globalPos)
