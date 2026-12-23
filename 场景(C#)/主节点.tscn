@@ -180,6 +180,7 @@ script = ExtResource("13_00smb")
 metadata/_custom_type_script = "uid://dbc5cu5atvore"
 
 [node name="钻石2" type="TextureRect" parent="Scene/Button/钻石" unique_id=1142997298]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = -22.0
 offset_right = 88.4762

@@ -19,6 +19,7 @@ namespace Controller;
 [GlobalClass]
 public partial class Main : Node
 {
+    private static Main Instance;
     public static Node Animator { get; private set; }
     public static Node AmmoAnimator { get; private set; }
     public static Node CardContainer { get; private set; }
@@ -34,8 +35,17 @@ public partial class Main : Node
     public static Node SceneContainer { get; private set; }
     public static Node SubSceneContainer { get; private set; }
     public static Loading Load { get; private set; }
+    public static Vector2 GetGlobal<T>(string nodePath) where T : Node
+    {
+        if (GenericExtension.Equal<T,Node2D>())
+            return (Instance.GetNode<T>(nodePath) as Node2D).GlobalPosition;
+        if (GenericExtension.Equal<T, Control>())
+            return (Instance.GetNode<T>(nodePath) as Control).GlobalPosition;
+        return new();
+    }
     public override async void _Ready()
     {
+        Instance = this;
         //初始化各各组件
         HpType.Init();
         AtkType.Init();

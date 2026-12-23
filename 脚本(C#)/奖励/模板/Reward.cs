@@ -6,6 +6,7 @@ using Scene;
 using System;
 using System.Linq;
 using System.Text.Json.Nodes;
+using System.Threading.Tasks;
 
 namespace Rewards;
 
@@ -146,10 +147,10 @@ public class Reward
     /// 应用到玩家资产
     /// </summary>
     /// <param name="asset">目标资产</param>
-    public void ApplyTo(PlayerAsset asset)
+    public async Task ApplyTo(PlayerAsset asset)
     {
         if (asset == null) return;
-
+        await RewardView.GetTask(this);
         switch (Type)
         {
             case RewardType.Diamond:
