@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://脚本(C#)/动画支持/SpineNode.cs" id="1_spinenode"]
+[ext_resource type="Shader" uid="uid://dje43hn8dhiwj" path="res://着色器/特效着色器.gdshader" id="2_shader"]
+[ext_resource type="Script" uid="uid://kh0wp3c6pr4f" path="res://脚本(C#)/动画支持/Spine.gd" id="3_spinegd"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8qj5q"]
+shader = ExtResource("2_shader")
+shader_parameter/tint_color = Color(1, 1, 1, 1)
+shader_parameter/tint_intensity = 0.0
+
+[node name="SpineNode" type="Node2D"]
+script = ExtResource("1_spinenode")
+
+[node name="SpineNode" type="SpineSprite" parent="."]
+normal_material = SubResource("ShaderMaterial_8qj5q")
+script = ExtResource("3_spinegd")

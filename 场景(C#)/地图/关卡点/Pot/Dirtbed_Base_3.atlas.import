@@ -1,0 +1,16 @@
+[remap]
+
+importer="spine.atlas"
+type="SpineAtlasResource"
+uid="uid://bdhovc1e0l023"
+path="res://.godot/imported/Dirtbed_Base_3.atlas-73aca64d4d95d8e5129dcd5a8872226c.spatlas"
+
+[deps]
+
+source_file="res://场景(C#)/地图/关卡点/Pot/Dirtbed_Base_3.atlas"
+dest_files=["res://.godot/imported/Dirtbed_Base_3.atlas-73aca64d4d95d8e5129dcd5a8872226c.spatlas"]
+
+[params]
+
+normal_map_prefix="n"
+specular_map_prefix="s"

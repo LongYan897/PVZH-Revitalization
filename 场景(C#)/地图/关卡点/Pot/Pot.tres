@@ -1,0 +1,9 @@
+[gd_resource type="SpineSkeletonDataResource" format=3 uid="uid://b43071752lwil"]
+
+[ext_resource type="SpineAtlasResource" uid="uid://bdhovc1e0l023" path="res://场景(C#)/地图/关卡点/Pot/Dirtbed_Base_3.atlas" id="1_atlas"]
+[ext_resource type="SpineSkeletonFileResource" uid="uid://da34xjdthuwpq" path="res://场景(C#)/地图/关卡点/Pot/Dirtbed_Base_3.skel" id="2_skel"]
+
+[resource]
+atlas_res = ExtResource("1_atlas")
+skeleton_file_res = ExtResource("2_skel")
+default_mix = 0.5

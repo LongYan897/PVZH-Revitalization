@@ -9,7 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://cttmd6dojjj8w" path="res://场景(C#)/地图/book_flip/pages/spread_02.tscn" id="7_page2"]
 [ext_resource type="PackedScene" uid="uid://dgvwimuu5jdm2" path="res://场景(C#)/地图/book_flip/pages/spread_03.tscn" id="8_page3"]
 [ext_resource type="PackedScene" uid="uid://c466o5d5hb65n" path="res://场景(C#)/地图/PrepareOrder/战斗准备菜单.tscn" id="10_bsane"]
-[ext_resource type="Texture2D" path="res://素材/粒子特效/圆形渐变粒子.png" id="12_edge_dust"]
+[ext_resource type="Texture2D" uid="uid://dopuc0tyuav36" path="res://素材/粒子特效/圆形渐变粒子.png" id="12_edge_dust"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_shadow"]
 shader = ExtResource("4_shadow_shader")
@@ -47,19 +47,19 @@ gradient = SubResource("Gradient_edge_glint")
 particle_flag_disable_z = true
 emission_shape = 3
 emission_box_extents = Vector3(7, 350, 1)
+angle_min = -35.0
+angle_max = 35.0
 direction = Vector3(0, -1, 0)
 spread = 115.0
 initial_velocity_min = 15.0
 initial_velocity_max = 55.0
+angular_velocity_min = -55.0
+angular_velocity_max = 55.0
 gravity = Vector3(0, -16, 0)
 damping_min = 18.0
 damping_max = 46.0
-angle_min = -35.0
-angle_max = 35.0
-angular_velocity_min = -55.0
-angular_velocity_max = 55.0
 scale_min = 0.11
-scale_max = 0.40
+scale_max = 0.4
 color_ramp = SubResource("GradientTexture1D_edge_glint")
 
 [node name="BookFlip" type="Node2D" unique_id=1689339198]
@@ -118,28 +118,26 @@ layer = 5
 [node name="战斗准备菜单" parent="UI" unique_id=1528983003 instance=ExtResource("10_bsane")]
 z_index = 10
 
-[node name="ReadyPageEdgeDust" type="GPUParticles2D" parent="UI"]
+[node name="ReadyPageEdgeDust" type="GPUParticles2D" parent="UI" unique_id=192651006]
 z_index = 12
 position = Vector2(1280, 360)
 emitting = false
 amount = 76
+texture = ExtResource("12_edge_dust")
 lifetime = 0.95
 randomness = 0.55
-local_coords = false
-texture = ExtResource("12_edge_dust")
-process_material = SubResource("ParticleProcessMaterial_edge_dust")
 visibility_rect = Rect2(-1250, -520, 2500, 1040)
+process_material = SubResource("ParticleProcessMaterial_edge_dust")
 
-[node name="ReadyPageEdgeGlints" type="GPUParticles2D" parent="UI"]
+[node name="ReadyPageEdgeGlints" type="GPUParticles2D" parent="UI" unique_id=1522316565]
 z_index = 13
 position = Vector2(1280, 360)
 emitting = false
 amount = 40
-lifetime = 0.70
+lifetime = 0.7
 randomness = 0.65
-local_coords = false
-process_material = SubResource("ParticleProcessMaterial_edge_glint")
 visibility_rect = Rect2(-1250, -520, 2500, 1040)
+process_material = SubResource("ParticleProcessMaterial_edge_glint")
 
 [node name="Buttons" type="HBoxContainer" parent="UI" unique_id=682110012]
 offset_left = 462.0
