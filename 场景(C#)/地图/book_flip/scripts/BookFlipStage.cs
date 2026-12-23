@@ -135,6 +135,7 @@ public partial class BookFlipStage : SubMenuScene
         UpdateButtons();
         _readyPage.Hide();
         BindLevelPointClicks();
+        PreloadStartTarget();
     }
 
     public override void _WhenEnterTree()
@@ -154,7 +155,11 @@ public partial class BookFlipStage : SubMenuScene
     public bool IsReadyPageTransitioning => _readyPage != null && _readyPage.IsTransitioning;
 
     /// <summary>外部调用：让战斗准备菜单播放底部射光→平铺展开到立起的出场动画。</summary>
-    public void PlayReadyPageIntro() => _readyPage?.PlayIntro();
+    public void PlayReadyPageIntro()
+    {
+        PreloadStartTarget();
+        _readyPage?.PlayIntro();
+    }
 
     /// <summary>外部调用：让战斗准备菜单压平收束回底光并隐藏的离场动画。</summary>
     public void PlayReadyPageOutro() => _readyPage?.PlayOutro();
@@ -830,5 +835,13 @@ public partial class BookFlipStage : SubMenuScene
 
         GD.Print($"打开战斗准备界面：{point.Name}");
         PlayReadyPageIntro();
+    }
+
+    private void PreloadStartTarget()
+    {
+        SubMenu startMenu = GetNodeOrNull<SubMenu>(
+            "UI/战斗准备菜单/HoloContent/背景底版/StartButton/SubMenu");
+        if (startMenu != null)
+            GildedPageRift.Prewarm(startMenu, GetTree());
     }
 }

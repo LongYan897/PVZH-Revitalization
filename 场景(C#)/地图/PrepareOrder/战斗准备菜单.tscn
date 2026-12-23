@@ -212,6 +212,8 @@ SubScene = "res://场景(C#)/战斗场景.tscn"
 ShowLoading = false
 IsConstant = true
 IsPersistNess = true
+UseGildedPageRift = true
+RiftCoverDuration = 2.0
 
 [node name="Button" type="Button" parent="HoloContent/背景底版/StartButton/SubMenu" unique_id=669831311]
 layout_mode = 0
