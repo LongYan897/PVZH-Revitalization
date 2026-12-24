@@ -11,7 +11,8 @@ const PREVIEW_MARGIN := 4.0
 var tree: Tree
 var search_edit: LineEdit
 var preview_inner: Control
-var detail_edit: TextEdit
+var detail_box: VBoxContainer
+var save_detail_btn: Button
 var status_label: Label
 
 var open_godot_btn: Button
@@ -22,10 +23,12 @@ var save_frame_btn: Button
 var cancel_frame_btn: Button
 
 var _entries: Array = []
+var _fields: Array = []
 var _selected_class: String = ""
 var _selected_icon_path: String = ""
 var _cs_path_cache: Dictionary = {}
 var _frame_cache: Dictionary = {}
+var _detail_editors: Dictionary = {}
 
 var scene_editor_window: Window
 
@@ -49,7 +52,7 @@ func _ready() -> void:
 	toolbar.add_child(refresh_btn)
 
 	search_edit = LineEdit.new()
-	search_edit.placeholder_text = "按类名或标题过滤"
+	search_edit.placeholder_text = "按类名或字段值过滤"
 	search_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	search_edit.text_changed.connect(func(_t): _apply_filter())
 	toolbar.add_child(search_edit)
@@ -64,24 +67,13 @@ func _ready() -> void:
 	split.add_child(left)
 
 	tree = Tree.new()
-	tree.columns = 4
-	tree.set_column_title(0, "类名")
-	tree.set_column_title(1, "标题")
-	tree.set_column_title(2, "阵营")
-	tree.set_column_title(3, "稀有度")
-	tree.set_column_expand(0, true)
-	tree.set_column_expand(1, true)
-	tree.set_column_expand(2, false)
-	tree.set_column_expand(3, false)
-	tree.set_column_custom_minimum_width(2, 44)
-	tree.set_column_custom_minimum_width(3, 56)
 	tree.hide_root = true
 	tree.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	tree.item_selected.connect(_on_tree_selected)
 	left.add_child(tree)
 
 	var right := VBoxContainer.new()
-	right.custom_minimum_size = Vector2(220, 0)
+	right.custom_minimum_size = Vector2(260, 0)
 	right.add_theme_constant_override("separation", 4)
 	split.add_child(right)
 
@@ -152,14 +144,20 @@ func _ready() -> void:
 
 	var detail_scroll := ScrollContainer.new()
 	detail_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	detail_scroll.custom_minimum_size = Vector2(0, 100)
+	detail_scroll.custom_minimum_size = Vector2(0, 120)
 	right.add_child(detail_scroll)
 
-	detail_edit = TextEdit.new()
-	detail_edit.editable = false
-	detail_edit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	detail_edit.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	detail_scroll.add_child(detail_edit)
+	detail_box = VBoxContainer.new()
+	detail_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	detail_box.add_theme_constant_override("separation", 2)
+	detail_scroll.add_child(detail_box)
+
+	save_detail_btn = Button.new()
+	save_detail_btn.text = "保存修改"
+	save_detail_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	save_detail_btn.disabled = true
+	save_detail_btn.pressed.connect(_on_save_all_detail)
+	right.add_child(save_detail_btn)
 
 	status_label = Label.new()
 	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -195,8 +193,30 @@ func _reload() -> void:
 		})
 
 	_entries.sort_custom(func(a, b): return str(a["class_name"]) < str(b["class_name"]))
+	_collect_fields()
+	_setup_tree_columns()
 	_apply_filter()
-	_set_status("已加载 %d 张卡牌" % _entries.size(), false)
+	_set_status("已加载 %d 张卡牌（%d 个字段）" % [_entries.size(), _fields.size()], false)
+
+func _collect_fields() -> void:
+	var set := {}
+	for entry in _entries:
+		var d: Dictionary = entry["data"]
+		for k in d.keys():
+			set[str(k)] = true
+	_fields = set.keys()
+	_fields.sort()
+
+func _setup_tree_columns() -> void:
+	tree.columns = 1 + _fields.size()
+	tree.set_column_title(0, "类名")
+	tree.set_column_expand(0, true)
+	tree.set_column_custom_minimum_width(0, 140)
+	for i in _fields.size():
+		var col := i + 1
+		tree.set_column_title(col, str(_fields[i]))
+		tree.set_column_expand(col, true)
+		tree.set_column_custom_minimum_width(col, 60)
 
 func _scan_cs_files(dir_path: String, out_cache: Dictionary) -> void:
 	var dir := DirAccess.open(dir_path)
@@ -227,6 +247,49 @@ func _load_json() -> Dictionary:
 		return parsed
 	return {}
 
+func _normalize_for_json(v):
+	if v is float:
+		if abs(v) < 1e15 and v == floor(v):
+			return int(v)
+		return v
+	if v is Array:
+		var out := []
+		for x in v:
+			out.append(_normalize_for_json(x))
+		return out
+	if v is Dictionary:
+		var out := {}
+		for k in v.keys():
+			out[k] = _normalize_for_json(v[k])
+		return out
+	return v
+
+func _write_cards_json(cards: Dictionary) -> bool:
+	var dir := CARDS_JSON_PATH.get_base_dir()
+	if not DirAccess.dir_exists_absolute(dir):
+		DirAccess.make_dir_recursive_absolute(dir)
+	var f := FileAccess.open(CARDS_JSON_PATH, FileAccess.WRITE)
+	if f == null:
+		return false
+	f.store_string(JSON.stringify(_normalize_for_json(cards), "\t"))
+	f.close()
+	return true
+
+func _format_value(v) -> String:
+	if v is bool:
+		return "true" if v else "false"
+	if v is int:
+		return str(v)
+	if v is float:
+		if abs(v) < 1e15 and v == floor(v):
+			return str(int(v))
+		return str(v)
+	if v is Array or v is Dictionary:
+		return JSON.stringify(v)
+	if v == null:
+		return ""
+	return str(v)
+
 func _apply_filter() -> void:
 	tree.clear()
 	var root_item := tree.create_item()
@@ -234,16 +297,23 @@ func _apply_filter() -> void:
 	for entry in _entries:
 		var cls := str(entry["class_name"])
 		var data: Dictionary = entry["data"]
-		var title_text := str(data.get("Title", ""))
+
 		if not q.is_empty():
-			if not cls.to_lower().contains(q) and not title_text.to_lower().contains(q):
+			var hit := cls.to_lower().contains(q)
+			if not hit:
+				for k in _fields:
+					if _format_value(data.get(k)).to_lower().contains(q):
+						hit = true
+						break
+			if not hit:
 				continue
+
 		var item := tree.create_item(root_item)
 		item.set_text(0, cls)
-		item.set_text(1, title_text)
-		item.set_text(2, str(data.get("Camp", "")))
-		item.set_text(3, str(data.get("Rarity", "")))
+		for i in _fields.size():
+			item.set_text(i + 1, _format_value(data.get(_fields[i])))
 		item.set_metadata(0, cls)
+
 	_selected_class = ""
 	_selected_icon_path = ""
 	_clear_preview()
@@ -287,27 +357,193 @@ func _scene_file_ok(scene_path: String) -> bool:
 	return ResourceLoader.exists(scene_path)
 
 func _show_detail(entry: Dictionary) -> void:
+	_clear_detail()
 	var data: Dictionary = entry["data"]
-	var cs_path := str(entry["cs_path"])
-
-	var lines: Array = []
-	lines.append("类名: %s" % entry["class_name"])
-	lines.append("C#: %s" % (cs_path if not cs_path.is_empty() else "未找到"))
-	lines.append("---")
 	var keys := data.keys()
 	keys.sort()
+
 	for k in keys:
+		var key := str(k)
 		var v = data[k]
-		if v is Array:
-			lines.append("%s: %s" % [k, JSON.stringify(v)])
-		elif v is bool:
-			lines.append("%s: %s" % [k, "true" if v else "false"])
-		else:
-			lines.append("%s: %s" % [k, str(v)])
-	detail_edit.text = "\n".join(lines)
+
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 4)
+		detail_box.add_child(row)
+
+		var lbl := Label.new()
+		lbl.text = key
+		lbl.custom_minimum_size = Vector2(80, 0)
+		lbl.add_theme_font_size_override("font_size", 11)
+		row.add_child(lbl)
+
+		var editor := _make_field_editor(key, v)
+		editor.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(editor)
+		_detail_editors[key] = editor
+
+	if keys.is_empty():
+		var empty_lbl := Label.new()
+		empty_lbl.text = "该卡无字段"
+		empty_lbl.add_theme_font_size_override("font_size", 11)
+		empty_lbl.add_theme_color_override("font_color", Color(1, 1, 1, 0.5))
+		detail_box.add_child(empty_lbl)
+
+	save_detail_btn.disabled = keys.is_empty()
+
+func _make_field_editor(key: String, v) -> Control:
+	if v is bool:
+		var cb := CheckBox.new()
+		cb.button_pressed = v
+		cb.toggled.connect(func(pressed: bool): _on_field_edit(key, pressed, cb))
+		return cb
+
+	if v is int or v is float:
+		var sp := SpinBox.new()
+		sp.min_value = -1e9
+		sp.max_value = 1e9
+		sp.allow_greater = true
+		sp.allow_lesser = true
+		var is_int_like :bool = (v is int) or (v is float and abs(v) < 1e15 and v == floor(v))
+		sp.step = 1 if is_int_like else 0.01
+		sp.set_value_no_signal(float(v))
+		sp.value_changed.connect(func(val: float):
+			var out = int(round(val)) if is_int_like else val
+			_on_field_edit(key, out, sp)
+		)
+		return sp
+
+	var le := LineEdit.new()
+	le.text = _format_value(v)
+	le.text_submitted.connect(func(_t): _commit_line_field(key, le))
+	le.focus_exited.connect(func(): _commit_line_field(key, le))
+	return le
+
+func _commit_line_field(key: String, le: LineEdit) -> void:
+	if _selected_class.is_empty():
+		return
+	var entry := _find_entry(_selected_class)
+	if entry.is_empty():
+		return
+	var data: Dictionary = entry["data"]
+	if not data.has(key):
+		return
+	var original = data[key]
+	var res := _parse_text_for(original, le.text)
+	if not res["ok"]:
+		le.text = _format_value(original)
+		_set_status("解析失败：%s" % str(res["error"]), true)
+		return
+	if _value_equal(original, res["value"]):
+		return
+	_on_field_edit(key, res["value"], le)
+
+func _value_equal(a, b) -> bool:
+	if typeof(a) != typeof(b):
+		return false
+	if a is Array:
+		if a.size() != b.size():
+			return false
+		for i in a.size():
+			if not _value_equal(a[i], b[i]):
+				return false
+		return true
+	if a is Dictionary:
+		if a.size() != b.size():
+			return false
+		for k in a.keys():
+			if not b.has(k):
+				return false
+			if not _value_equal(a[k], b[k]):
+				return false
+		return true
+	return a == b
+
+func _parse_text_for(original, text: String) -> Dictionary:
+	var t := text.strip_edges()
+	if original is Array:
+		var parsed = JSON.parse_string(t)
+		if not (parsed is Array):
+			return {"ok": false, "error": "需要 JSON 数组"}
+		return {"ok": true, "value": parsed}
+	if original is Dictionary:
+		var parsed = JSON.parse_string(t)
+		if not (parsed is Dictionary):
+			return {"ok": false, "error": "需要 JSON 对象"}
+		return {"ok": true, "value": parsed}
+	if original == null:
+		if t.is_empty():
+			return {"ok": true, "value": null}
+		return {"ok": true, "value": text}
+	return {"ok": true, "value": text}
+
+func _on_field_edit(key: String, new_value, source_editor: Control = null) -> void:
+	if _selected_class.is_empty():
+		return
+	var entry := _find_entry(_selected_class)
+	if entry.is_empty():
+		return
+	var data: Dictionary = entry["data"]
+	var original = data.get(key)
+
+	var cards := _load_json()
+	cards["%s.%s" % [_selected_class, key]] = new_value
+	if not _write_cards_json(cards):
+		if source_editor != null:
+			_set_editor_value(source_editor, original)
+		_set_status("保存 cards.json 失败", true)
+		return
+
+	data[key] = new_value
+	_update_tree_item(_selected_class, key)
+
+	if key == "Icon":
+		edit_frame_btn.disabled = not _is_editable_icon(str(data.get("Icon", "")))
+	if key == "Icon" or key == "Type" or key == "Rarity":
+		_refresh_preview(entry)
+
+	_set_status("已保存：%s.%s = %s" % [_selected_class, key, _format_value(new_value)], false)
+
+func _set_editor_value(editor: Control, v) -> void:
+	if editor is CheckBox:
+		editor.set_pressed_no_signal(bool(v))
+	elif editor is SpinBox:
+		editor.set_value_no_signal(float(v) if (v is int or v is float) else 0.0)
+	elif editor is LineEdit:
+		editor.text = _format_value(v)
+
+func _update_tree_item(cls: String, field: String) -> void:
+	var item := tree.get_selected()
+	if item == null:
+		return
+	if str(item.get_metadata(0)) != cls:
+		return
+	var idx := _fields.find(field)
+	if idx < 0:
+		return
+	var entry := _find_entry(cls)
+	if entry.is_empty():
+		return
+	var data: Dictionary = entry["data"]
+	item.set_text(idx + 1, _format_value(data.get(field, "")))
+
+func _on_save_all_detail() -> void:
+	if _selected_class.is_empty():
+		return
+	for key in _detail_editors.keys():
+		var editor = _detail_editors[key]
+		if not is_instance_valid(editor):
+			continue
+		if editor is LineEdit:
+			_commit_line_field(str(key), editor)
 
 func _clear_detail() -> void:
-	detail_edit.text = ""
+	_detail_editors.clear()
+	if detail_box == null:
+		return
+	for c in detail_box.get_children():
+		detail_box.remove_child(c)
+		c.queue_free()
+	save_detail_btn.disabled = true
 
 func _clear_preview() -> void:
 	for c in preview_inner.get_children():
@@ -323,8 +559,8 @@ func _refresh_preview(entry: Dictionary) -> void:
 
 	var icon_ok := _scene_file_ok(_selected_icon_path)
 	var icon_info := _load_icon_info(_selected_icon_path) if icon_ok else {}
-	var type_text := str(data.get("Type", "单位"))
-	var rarity := str(data.get("Rarity", "普通"))
+	var type_text := str(data.get("Type", ""))
+	var rarity := str(data.get("Rarity", ""))
 	var is_fighter := type_text.begins_with("单位")
 
 	var frame_tex := _frame_texture_for(type_text, rarity) if icon_ok else null
@@ -579,9 +815,9 @@ func _on_edit_frame() -> void:
 	_ensure_window()
 	scene_editor_window.set_frame_textures(
 		null,
-		_frame_texture_for(str(data.get("Type", "单位")), str(data.get("Rarity", "普通"))),
-		_frame_position_for(str(data.get("Type", "单位"))),
-		_frame_scale_for(str(data.get("Type", "单位")))
+		_frame_texture_for(str(data.get("Type", "")), str(data.get("Rarity", ""))),
+		_frame_position_for(str(data.get("Type", ""))),
+		_frame_scale_for(str(data.get("Type", "")))
 	)
 	scene_editor_window.set_icon_texture(icon_info["texture"])
 	if scene_editor_window.icon != null:

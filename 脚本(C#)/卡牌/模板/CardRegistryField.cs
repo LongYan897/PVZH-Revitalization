@@ -49,4 +49,6 @@ public static class CardRegistryField
     public static string 下回合 => "直到僵尸出牌阶段开始。";
     [URL]
     public static string 收到伤害 => "卡牌对_单位_造成=Health=。";
+    [URL]
+    public static string 洗进 => "把卡牌加入战斗中的卡组。";
 }
