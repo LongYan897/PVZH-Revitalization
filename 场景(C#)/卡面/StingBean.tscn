@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://brmiqoc8yu4a3"]
+
+[ext_resource type="Texture2D" uid="uid://chbw4cn56v8fc" path="res://素材(C#)/卡牌/叮刺豆/e093a94c-1a47-42e8-a23c-c6db1bf1b1eb #193574.png" id="1_2ejrk"]
+
+[node name="卡面" type="Control" unique_id=1992806175]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="卡牌图标" type="TextureRect" parent="." unique_id=931873623]
+layout_mode = 0
+offset_left = -9.0
+offset_top = -6.0
+offset_right = 162.0
+offset_bottom = 178.0
+texture = ExtResource("1_2ejrk")
+expand_mode = 1
+stretch_mode = 3

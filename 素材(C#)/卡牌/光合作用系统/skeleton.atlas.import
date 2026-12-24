@@ -1,0 +1,16 @@
+[remap]
+
+importer="spine.atlas"
+type="SpineAtlasResource"
+uid="uid://f6t7jfmmcysh"
+path="res://.godot/imported/skeleton.atlas-6955d0b6e9288fb372ac37116525b9e0.spatlas"
+
+[deps]
+
+source_file="res://素材(C#)/卡牌/光合作用系统/skeleton.atlas"
+dest_files=["res://.godot/imported/skeleton.atlas-6955d0b6e9288fb372ac37116525b9e0.spatlas"]
+
+[params]
+
+normal_map_prefix="n"
+specular_map_prefix="s"

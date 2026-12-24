@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://ctcrsbkk3j40t"]
+
+[ext_resource type="Texture2D" uid="uid://drwkdaacoyusb" path="res://素材(C#)/卡牌/锤子/e515e49a-69b0-48de-9e6c-d975b274d2dd #73522.png" id="1_esc8b"]
+
+[node name="卡面" type="Control" unique_id=1616882083]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="卡牌图标" type="TextureRect" parent="." unique_id=800891879]
+layout_mode = 0
+offset_left = 23.0
+offset_top = 18.0
+offset_right = 255.0
+offset_bottom = 202.0
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_esc8b")
+expand_mode = 1
+stretch_mode = 3

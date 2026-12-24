@@ -1,0 +1,9 @@
+[gd_resource type="SpineSkeletonDataResource" format=3 uid="uid://odaq5xgfclnv"]
+
+[ext_resource type="SpineAtlasResource" uid="uid://bwypyo46s2ofh" path="res://素材(C#)/卡牌/双发射手/豌豆射手.atlas" id="1_etudn"]
+[ext_resource type="SpineSkeletonFileResource" uid="uid://cvdrlkq5svhsw" path="res://素材(C#)/卡牌/双发射手/豌豆射手 .skel" id="2_ykywm"]
+
+[resource]
+atlas_res = ExtResource("1_etudn")
+skeleton_file_res = ExtResource("2_ykywm")
+default_mix = 0.5

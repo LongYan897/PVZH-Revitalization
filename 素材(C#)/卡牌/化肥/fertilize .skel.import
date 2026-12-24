@@ -1,0 +1,14 @@
+[remap]
+
+importer="spine.skel"
+type="SpineSkeletonFileResource"
+uid="uid://1nmgqpscn7r5"
+path="res://.godot/imported/fertilize .skel-9675b02e9f62cc0f60ece4f0c0a662ce.spskel"
+
+[deps]
+
+source_file="res://素材(C#)/卡牌/化肥/fertilize .skel"
+dest_files=["res://.godot/imported/fertilize .skel-9675b02e9f62cc0f60ece4f0c0a662ce.spskel"]
+
+[params]
+

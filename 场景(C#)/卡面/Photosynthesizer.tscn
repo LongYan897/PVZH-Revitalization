@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://d2y0apaujh56d"]
+
+[ext_resource type="Texture2D" uid="uid://dj0644b1irxob" path="res://素材(C#)/卡牌/光合作用系统/Gravitational Pull #168601.png" id="1_eqvqt"]
+
+[node name="卡面" type="Control" unique_id=193725697]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="卡牌图标" type="TextureRect" parent="." unique_id=161846663]
+layout_mode = 0
+offset_left = -1.0
+offset_top = -12.0
+offset_right = 251.0
+offset_bottom = 172.0
+texture = ExtResource("1_eqvqt")
+expand_mode = 1
+stretch_mode = 3

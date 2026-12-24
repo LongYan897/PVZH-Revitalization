@@ -1,0 +1,16 @@
+[remap]
+
+importer="spine.atlas"
+type="SpineAtlasResource"
+uid="uid://dpnwcnwd8gyyn"
+path="res://.godot/imported/skeleton.atlas-afb9fa43c193cbc9b46d9150ca4471d7.spatlas"
+
+[deps]
+
+source_file="res://素材(C#)/卡牌/香蕉导弹/skeleton.atlas"
+dest_files=["res://.godot/imported/skeleton.atlas-afb9fa43c193cbc9b46d9150ca4471d7.spatlas"]
+
+[params]
+
+normal_map_prefix="n"
+specular_map_prefix="s"

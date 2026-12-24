@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c4nwcu4jc5x7h"]
+
+[ext_resource type="Texture2D" uid="uid://cbn62ekmtdm22" path="res://素材(C#)/卡牌/莓果轰击/a5d5a695-ec1a-47c5-aea8-3812dbd2a7f0 #161772.png" id="1_1p3qh"]
+
+[node name="卡面" type="Control" unique_id=1025964865]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="卡牌图标" type="TextureRect" parent="." unique_id=1435712316]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 11.0
+offset_right = 248.0
+offset_bottom = 195.0
+texture = ExtResource("1_1p3qh")
+expand_mode = 1
+stretch_mode = 3

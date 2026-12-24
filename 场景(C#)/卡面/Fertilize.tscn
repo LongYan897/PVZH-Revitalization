@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cn1xfm8m8x2ss"]
+
+[ext_resource type="Texture2D" uid="uid://dpcsrrkb7mcbq" path="res://素材(C#)/卡牌/化肥/b527676a-df7a-4e75-8b93-f93a92c0fd4d #179259.png" id="1_y7ljv"]
+
+[node name="卡面" type="Control" unique_id=1351063008]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="卡牌图标" type="TextureRect" parent="." unique_id=1607773829]
+layout_mode = 0
+offset_left = 53.0
+offset_top = 22.0
+offset_right = 229.0
+offset_bottom = 206.0
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("1_y7ljv")
+expand_mode = 1
+stretch_mode = 3

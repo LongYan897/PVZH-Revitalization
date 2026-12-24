@@ -1,0 +1,16 @@
+[remap]
+
+importer="spine.atlas"
+type="SpineAtlasResource"
+uid="uid://b23meb4cwcmyx"
+path="res://.godot/imported/skeleton.atlas-1f8af9985f119a999c8fbfade050e6c7.spatlas"
+
+[deps]
+
+source_file="res://素材(C#)/卡牌/海军上将豆/skeleton.atlas"
+dest_files=["res://.godot/imported/skeleton.atlas-1f8af9985f119a999c8fbfade050e6c7.spatlas"]
+
+[params]
+
+normal_map_prefix="n"
+specular_map_prefix="s"

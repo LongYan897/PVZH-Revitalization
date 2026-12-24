@@ -1,0 +1,13 @@
+fertilize.png
+size:256,155
+filter:Linear,Linear
+supersizeplantfood_body
+bounds:2,2,151,172
+rotate:90
+supersizeplantfood_glow
+bounds:176,61,78,92
+offsets:1,1,80,94
+supersizeplantfood_tip_left
+bounds:212,24,41,35
+supersizeplantfood_tip_right
+bounds:176,16,34,43

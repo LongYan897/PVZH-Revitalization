@@ -1,0 +1,16 @@
+[remap]
+
+importer="spine.atlas"
+type="SpineAtlasResource"
+uid="uid://dyaw8hw1umaw4"
+path="res://.godot/imported/蔓越莓.atlas-fd98ea5acdf0a3eed50a1011a14b0abe.spatlas"
+
+[deps]
+
+source_file="res://素材(C#)/卡牌/蔓越莓/蔓越莓.atlas"
+dest_files=["res://.godot/imported/蔓越莓.atlas-fd98ea5acdf0a3eed50a1011a14b0abe.spatlas"]
+
+[params]
+
+normal_map_prefix="n"
+specular_map_prefix="s"

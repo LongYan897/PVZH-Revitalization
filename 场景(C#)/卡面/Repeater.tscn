@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dv4ke7d6bvmod"]
+
+[ext_resource type="Texture2D" uid="uid://cj2hd5tl7k8k0" path="res://素材(C#)/卡牌/双发射手/e3e91f0b-767f-4f69-b325-47c7573e29c8.png" id="1_cviuc"]
+
+[node name="卡面" type="Control" unique_id=369316267]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="卡牌图标" type="TextureRect" parent="." unique_id=1206298563]
+layout_mode = 0
+offset_left = 15.0
+offset_top = -7.0
+offset_right = 226.0
+offset_bottom = 177.0
+texture = ExtResource("1_cviuc")
+expand_mode = 1
+stretch_mode = 3

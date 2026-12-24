@@ -66,7 +66,9 @@ var frame_status_label: Label
 
 const RARITIES := ["基础", "普通", "罕见", "稀有", "超稀有", "传说", "活动", "令牌"]
 const CATEGORIES_PLANT := ["猛长", "光能", "守卫", "爆花", "聪明"]
-const CATEGORIES_ZOMBIE := ["有脑", "疯狂", "狡猾", "野兽", "健壮"]
+const CATEGORIES_ZOMBIE := ["狡猾", "健壮", "疯狂", "有脑", "猛兽"]
+# 游戏里的存档值是“野兽”；“猛兽”只是创建器里显示的派系名。
+const ZOMBIE_CATEGORY_VALUES := {"猛兽": "野兽"}
 const CARD_TYPE_TEXTS := ["单位", "锦囊", "环境"]
 const TARGET_OPTIONS := [
 	{"key": "Fighters", "label": "战斗单位"},
@@ -117,6 +119,7 @@ func _ready() -> void:
 	faction = OptionButton.new()
 	faction.add_item("植物", 0)
 	faction.add_item("僵尸", 1)
+	faction.item_selected.connect(_on_faction_selected)
 	col_faction.add_child(faction)
 
 	var col_type := VBoxContainer.new()
@@ -829,6 +832,9 @@ func _on_faction_selected(_index: int) -> void:
 	category_option.clear()
 	for c in list:
 		category_option.add_item(c)
+		var value: String = ZOMBIE_CATEGORY_VALUES.get(c, "")
+		if not value.is_empty():
+			category_option.set_item_metadata(category_option.item_count - 1, value)
 	var idx := list.find(prev_text)
 	category_option.select(idx if idx >= 0 else 0)
 	_refresh_tags()
@@ -1042,6 +1048,9 @@ func _print_entry(clean: String, entry: Dictionary) -> void:
 
 func _option_text(option: OptionButton, fallback: String) -> String:
 	if option != null and option.item_count > 0 and option.selected >= 0:
+		var value = option.get_item_metadata(option.selected)
+		if value != null and not str(value).is_empty():
+			return str(value)
 		return option.get_item_text(option.selected)
 	return fallback
 
