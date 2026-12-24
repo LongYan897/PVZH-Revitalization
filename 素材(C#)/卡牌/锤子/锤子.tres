@@ -1,0 +1,9 @@
+[gd_resource type="SpineSkeletonDataResource" format=3 uid="uid://kl0yty2kq5ur"]
+
+[ext_resource type="SpineAtlasResource" uid="uid://dqbt4qy3e1xs6" path="res://素材(C#)/卡牌/锤子/skeleton.atlas" id="1_jeqb3"]
+[ext_resource type="SpineSkeletonFileResource" uid="uid://byrraihc3g8cr" path="res://素材(C#)/卡牌/锤子/skeleton.skel" id="2_dlxnm"]
+
+[resource]
+atlas_res = ExtResource("1_jeqb3")
+skeleton_file_res = ExtResource("2_dlxnm")
+default_mix = 0.5

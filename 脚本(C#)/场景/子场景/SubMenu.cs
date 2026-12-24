@@ -32,6 +32,22 @@ public partial class SubMenu : Control
     /// </summary>
     [Export]
     public bool IsSameSub { get; set; } = false;
+    /// <summary>
+    /// BookFlip 的「开始」按钮：先完整播放鎏金书缝转场，再加载目标场景，
+    /// 等目标场景可显示后从书缝中揭开它。其它菜单保持原来的直接跳转。
+    /// </summary>
+    [ExportGroup("鎏金书缝转场")]
+    [Export]
+    public bool UseGildedPageRift { get; set; } = false;
+    /// <summary>墨潮从按钮涌出到完全盖住画面的秒数。</summary>
+    [Export(PropertyHint.Range, "0.10,5.00,0.01")]
+    public float RiftCoverDuration { get; set; } = GildedPageRift.DefaultCoverDuration;
+    /// <summary>墨纸盖住后、加载目标场景前，中央金色书脊停留的秒数；0 表示不停留。</summary>
+    [Export(PropertyHint.Range, "0.00,3.00,0.01")]
+    public float RiftHoldDuration { get; set; } = GildedPageRift.DefaultHoldDuration;
+    /// <summary>目标场景就绪后，书缝向两侧展开并露出画面的秒数。</summary>
+    [Export(PropertyHint.Range, "0.10,5.00,0.01")]
+    public float RiftRevealDuration { get; set; } = GildedPageRift.DefaultRevealDuration;
     private SubMenuScene SubmenuScene;
     private float InitScale;
     public void ResetPress() => canPress = true;
@@ -57,17 +73,30 @@ public partial class SubMenu : Control
     {
         GetNode<Button>("Button").MouseFilter = enable ? MouseFilterEnum.Stop : MouseFilterEnum.Ignore;
     }
+    private bool _entering;
     private async void Enter()
     {
-        if (!canPress) return;
-        if (!IsConstant)
-            canPress = false;
-        Tween tween = CreateTween();
-        tween.TweenProperty(this, "scale", (InitScale - 0.05f) * new Vector2(1, 1), 0.1f);
-        tween.TweenProperty(this, "scale", InitScale * new Vector2(1, 1), 0.1f);
-        await ToSignal(tween, Tween.SignalName.Finished);
-        EnterField();
-        SceneManager.JumpToSub(this);
+        if (!canPress || _entering) return;
+        _entering = true;
+        try
+        {
+            if (!IsConstant)
+                canPress = false;
+            Tween tween = CreateTween();
+            tween.TweenProperty(this, "scale", (InitScale - 0.05f) * new Vector2(1, 1), 0.1f);
+            tween.TweenProperty(this, "scale", InitScale * new Vector2(1, 1), 0.1f);
+            await ToSignal(tween, Tween.SignalName.Finished);
+            EnterField();
+            if (UseGildedPageRift)
+                await GildedPageRift.PlayAsync(
+                    this, RiftCoverDuration, RiftHoldDuration, RiftRevealDuration);
+            else
+                SceneManager.JumpToSub(this);
+        }
+        finally
+        {
+            _entering = false;
+        }
     }
     protected virtual void EnterField()
     { }

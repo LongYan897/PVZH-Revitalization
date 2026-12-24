@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://ncbarnga03wa"]
+
+[ext_resource type="Script" uid="uid://dq1u6ide3ay2u" path="res://脚本(C#)/场景/子场景/RewardClaimSubMenu.cs" id="1_wvnor"]
+
+[node name="领取奖励" type="Node2D" unique_id=1132554160]
+script = ExtResource("1_wvnor")
+metadata/_custom_type_script = "uid://dq1u6ide3ay2u"
+
+[node name="辅助" type="Node2D" parent="." unique_id=2031573150]
+position = Vector2(640, 360)
+
+[node name="奖励1" type="Node2D" parent="辅助" unique_id=1157782444]
+unique_name_in_owner = true
+
+[node name="奖励2" type="Node2D" parent="辅助" unique_id=1833649527]
+unique_name_in_owner = true
+position = Vector2(-104, 0)
+
+[node name="奖励3" type="Node2D" parent="辅助" unique_id=2110351532]
+unique_name_in_owner = true
+position = Vector2(104, 0)
+
+[node name="背景" type="ColorRect" parent="." unique_id=597820996]
+modulate = Color(1, 1, 1, 0)
+offset_left = -34.0
+offset_top = -38.0
+offset_right = 1326.0
+offset_bottom = 772.0
+mouse_default_cursor_shape = 2
+color = Color(0, 0, 0, 0.38039216)

@@ -52,6 +52,10 @@ public partial class HeroHealth : Node2D
             Camp.Zombie => $"z{i}",
             _ => null
         };
+        // %动画 是血条图标内部的小护盾（护盾槽位 / shieldIntro）；
+        // shield 是战斗场景顶部的大号护盾，满盾时在人物中间播放。
+        var shieldAnim = GetNode<SpineHandler>("%动画");
+        shield.Visible = false;
 
         var hpNode = GetNode<Sprite2D>("生命值");
         var originScale = hpNode.Scale;
@@ -73,12 +77,23 @@ public partial class HeroHealth : Node2D
             .SetDelay(0.15f)
             .SetEase(Tween.EaseType.Out);
 
+        if (_hurtScaleTween != null && _hurtScaleTween.IsValid())
+            _hurtScaleTween.Kill();
+        Scale = _baseScale;
+
+        //_hurtScaleTween = CreateTween();
+        //_hurtScaleTween.TweenProperty(this, "scale", _baseScale * new Vector2(1.15f, 0.85f), 0.15f)
+        //    .SetEase(Tween.EaseType.InOut).SetTrans(Tween.TransitionType.Quad);
+        //_hurtScaleTween.TweenProperty(this, "scale", _baseScale * new Vector2(0.9f, 1.1f), 0.15f)
+        //    .SetEase(Tween.EaseType.InOut).SetTrans(Tween.TransitionType.Quad);
+        //_hurtScaleTween.TweenProperty(this, "scale", _baseScale, 0.15f)
+        //    .SetEase(Tween.EaseType.InOut).SetTrans(Tween.TransitionType.Quad);
         if (hero.Shield.Current + i >= 8 && shieldAmount > 0)
         {
-            GetNode<SpineHandler>("%护盾").Visible = true;
-            GetNode<SpineHandler>("%护盾").SetAttachment("护盾槽位", str);
+            shieldAnim.Visible = true;
+            shieldAnim.SetAttachment("护盾槽位", str);
 
-            var introTask = GetNode<SpineHandler>("%护盾").SetAnimationTask(0, "shieldIntro", false);
+            var introTask = shieldAnim.SetAnimationTask(0, "shieldIntro", false);
 
             Tween tween3 = CreateTween();
             tween3.TweenMethod(Callable.From((float v) =>
@@ -108,6 +123,8 @@ public partial class HeroHealth : Node2D
                 _ => null
             }
             ), ToSignal(tween2, Tween.SignalName.Finished).ToTask());
+            // 播完隐藏，避免 Spine 停在最后一帧，留下一个紫色轮盘
+            shield.Visible = false;
             return;
         }
 
@@ -115,10 +132,10 @@ public partial class HeroHealth : Node2D
         GetNode<Label>("%数值").Text = $"{final}";
         if (shieldAmount <= 0) return;
 
-        GetNode<SpineHandler>("%护盾").Visible = true;
-        GetNode<SpineHandler>("%护盾").SetAttachment("护盾槽位", str);
+        shieldAnim.Visible = true;
+        shieldAnim.SetAttachment("护盾槽位", str);
 
-        var introTask2 = GetNode<SpineHandler>("%护盾").SetAnimationTask(0, "shieldIntro", false);
+        var introTask2 = shieldAnim.SetAnimationTask(0, "shieldIntro", false);
 
         Tween tween = CreateTween();
         tween.TweenMethod(Callable.From((float v) =>
@@ -130,11 +147,14 @@ public partial class HeroHealth : Node2D
         await Task.WhenAll(introTask2, addShieldTask2);
     }
     private ShaderMaterial _shieldMat;
+    private Vector2 _baseScale = Vector2.One;
+    private Tween _hurtScaleTween;
 
     public void SetReady()
     {
-        GetNode<SpineHandler>("%护盾").Visible = false;
-        GetNode<SpineHandler>("%护盾").LoadSkeletonData("res://素材/ui/护盾/动画/护盾动画.tres");
+        _baseScale = Scale;
+        GetNode<SpineHandler>("%动画").Visible = false;
+        GetNode<SpineHandler>("%动画").LoadSkeletonData("res://素材/ui/护盾/动画/护盾动画.tres");
 
         var sp = GetNode<Sprite2D>("%护盾高亮");
         _shieldMat = (ShaderMaterial)sp.Material.Duplicate();

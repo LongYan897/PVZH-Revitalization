@@ -1,0 +1,14 @@
+[remap]
+
+importer="spine.skel"
+type="SpineSkeletonFileResource"
+uid="uid://blxj0kw7mimv2"
+path="res://.godot/imported/豌豆射手.skel-2f318c5731dc2cea2b5ad7feae533771.spskel"
+
+[deps]
+
+source_file="res://素材(C#)/卡牌/寒冰射手/豌豆射手.skel"
+dest_files=["res://.godot/imported/豌豆射手.skel-2f318c5731dc2cea2b5ad7feae533771.spskel"]
+
+[params]
+

@@ -1,0 +1,14 @@
+[remap]
+
+importer="spine.skel"
+type="SpineSkeletonFileResource"
+uid="uid://bhms8rk00up5c"
+path="res://.godot/imported/Tombstone_2.skel-0b9ec79df32d9eb38d51fafa57547cb2.spskel"
+
+[deps]
+
+source_file="res://场景(C#)/地图/关卡点/Tomb/Tombstone_2.skel"
+dest_files=["res://.godot/imported/Tombstone_2.skel-0b9ec79df32d9eb38d51fafa57547cb2.spskel"]
+
+[params]
+

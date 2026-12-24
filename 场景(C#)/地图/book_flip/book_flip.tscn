@@ -6,16 +6,64 @@
 [ext_resource type="Shader" uid="uid://cnmckrgempqo2" path="res://场景(C#)/地图/book_flip/scripts/soft_shadow.gdshader" id="4_shadow_shader"]
 [ext_resource type="Script" uid="uid://d0k62d3lbwjys" path="res://场景(C#)/地图/book_flip/scripts/PageContainer.cs" id="5_page_container"]
 [ext_resource type="PackedScene" uid="uid://dpsbh8303h6km" path="res://场景(C#)/地图/book_flip/pages/spread_01.tscn" id="6_page1"]
-[ext_resource type="Script" path="res://场景(C#)/地图/book_flip/scripts/spread_page.gd" id="7_8ava3"]
 [ext_resource type="PackedScene" uid="uid://cttmd6dojjj8w" path="res://场景(C#)/地图/book_flip/pages/spread_02.tscn" id="7_page2"]
 [ext_resource type="PackedScene" uid="uid://dgvwimuu5jdm2" path="res://场景(C#)/地图/book_flip/pages/spread_03.tscn" id="8_page3"]
 [ext_resource type="PackedScene" uid="uid://c466o5d5hb65n" path="res://场景(C#)/地图/PrepareOrder/战斗准备菜单.tscn" id="10_bsane"]
+[ext_resource type="Texture2D" uid="uid://dopuc0tyuav36" path="res://素材/粒子特效/圆形渐变粒子.png" id="12_edge_dust"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_shadow"]
 shader = ExtResource("4_shadow_shader")
 
+[sub_resource type="Gradient" id="Gradient_edge_dust"]
+offsets = PackedFloat32Array(0, 0.16, 0.64, 1)
+colors = PackedColorArray(1, 0.95, 0.8, 0, 1, 0.92, 0.72, 0.95, 1, 0.78, 0.45, 0.5, 0.9, 0.55, 0.28, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_edge_dust"]
+gradient = SubResource("Gradient_edge_dust")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_edge_dust"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(10, 352, 1)
+direction = Vector3(0, -1, 0)
+spread = 90.0
+initial_velocity_min = 12.0
+initial_velocity_max = 46.0
+gravity = Vector3(0, -9, 0)
+damping_min = 14.0
+damping_max = 32.0
+scale_min = 0.05
+scale_max = 0.17
+color_ramp = SubResource("GradientTexture1D_edge_dust")
+
+[sub_resource type="Gradient" id="Gradient_edge_glint"]
+offsets = PackedFloat32Array(0, 0.12, 0.52, 0.8, 1)
+colors = PackedColorArray(1, 1, 0.92, 0, 1, 0.97, 0.8, 0.92, 1, 0.86, 0.52, 0.8, 1, 0.72, 0.35, 0.38, 0.93, 0.5, 0.22, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_edge_glint"]
+gradient = SubResource("Gradient_edge_glint")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_edge_glint"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(7, 350, 1)
+angle_min = -35.0
+angle_max = 35.0
+direction = Vector3(0, -1, 0)
+spread = 115.0
+initial_velocity_min = 15.0
+initial_velocity_max = 55.0
+angular_velocity_min = -55.0
+angular_velocity_max = 55.0
+gravity = Vector3(0, -16, 0)
+damping_min = 18.0
+damping_max = 46.0
+scale_min = 0.11
+scale_max = 0.4
+color_ramp = SubResource("GradientTexture1D_edge_glint")
+
 [node name="BookFlip" type="Node2D" unique_id=1689339198]
-scale = Vector2(0.667, 0.667)
+scale = Vector2(0.6666667, 0.6666667)
 script = ExtResource("1_stage")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=925267712]
@@ -57,7 +105,6 @@ script = ExtResource("5_page_container")
 
 [node name="Spread01_Camp" parent="PageContainer" unique_id=736276234 instance=ExtResource("6_page1")]
 layout_mode = 0
-script = ExtResource("7_8ava3")
 
 [node name="Spread02_Islands" parent="PageContainer" unique_id=1285179374 instance=ExtResource("7_page2")]
 layout_mode = 0
@@ -68,11 +115,36 @@ layout_mode = 0
 [node name="UI" type="CanvasLayer" parent="." unique_id=1603328464]
 layer = 5
 
+[node name="战斗准备菜单" parent="UI" unique_id=1528983003 instance=ExtResource("10_bsane")]
+z_index = 10
+
+[node name="ReadyPageEdgeDust" type="GPUParticles2D" parent="UI" unique_id=192651006]
+z_index = 12
+position = Vector2(1280, 360)
+emitting = false
+amount = 76
+texture = ExtResource("12_edge_dust")
+lifetime = 0.95
+randomness = 0.55
+visibility_rect = Rect2(-1250, -520, 2500, 1040)
+process_material = SubResource("ParticleProcessMaterial_edge_dust")
+
+[node name="ReadyPageEdgeGlints" type="GPUParticles2D" parent="UI" unique_id=1522316565]
+z_index = 13
+position = Vector2(1280, 360)
+emitting = false
+amount = 40
+lifetime = 0.7
+randomness = 0.65
+visibility_rect = Rect2(-1250, -520, 2500, 1040)
+process_material = SubResource("ParticleProcessMaterial_edge_glint")
+
 [node name="Buttons" type="HBoxContainer" parent="UI" unique_id=682110012]
-offset_left = 693.0
-offset_top = 990.0
-offset_right = 1227.0
-offset_bottom = 1068.0
+offset_left = 462.0
+offset_top = 660.0
+offset_right = 996.0
+offset_bottom = 738.0
+scale = Vector2(0.6666667, 0.6666667)
 mouse_filter = 2
 theme_override_constants/separation = 30
 alignment = 1
@@ -88,22 +160,3 @@ custom_minimum_size = Vector2(252, 78)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 text = "下一页"
-
-[node name="ReadyOrder" type="Control" parent="." unique_id=1515014649]
-z_index = 10
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="战斗准备菜单" parent="ReadyOrder" unique_id=1528983003 instance=ExtResource("10_bsane")]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.0
-offset_left = 673.0
-offset_top = 360.0
-offset_right = 673.0
-offset_bottom = 360.0
-grow_vertical = 1

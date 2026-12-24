@@ -1,0 +1,9 @@
+[gd_resource type="SpineSkeletonDataResource" format=3 uid="uid://cl6yqjtkrgry3"]
+
+[ext_resource type="SpineAtlasResource" uid="uid://dpnwcnwd8gyyn" path="res://素材(C#)/卡牌/香蕉导弹/skeleton.atlas" id="1_f642g"]
+[ext_resource type="SpineSkeletonFileResource" uid="uid://bchq2lvdh4xd8" path="res://素材(C#)/卡牌/香蕉导弹/skeleton.skel" id="2_rq5ag"]
+
+[resource]
+atlas_res = ExtResource("1_f642g")
+skeleton_file_res = ExtResource("2_rq5ag")
+default_mix = 0.5

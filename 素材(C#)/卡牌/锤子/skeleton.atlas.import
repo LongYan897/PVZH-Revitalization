@@ -1,0 +1,16 @@
+[remap]
+
+importer="spine.atlas"
+type="SpineAtlasResource"
+uid="uid://dqbt4qy3e1xs6"
+path="res://.godot/imported/skeleton.atlas-63e62cb83b6ea35aa50d5503501cec47.spatlas"
+
+[deps]
+
+source_file="res://素材(C#)/卡牌/锤子/skeleton.atlas"
+dest_files=["res://.godot/imported/skeleton.atlas-63e62cb83b6ea35aa50d5503501cec47.spatlas"]
+
+[params]
+
+normal_map_prefix="n"
+specular_map_prefix="s"

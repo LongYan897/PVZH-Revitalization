@@ -1,0 +1,14 @@
+[remap]
+
+importer="spine.skel"
+type="SpineSkeletonFileResource"
+uid="uid://02wfonjqstuh"
+path="res://.godot/imported/skeleton .skel-bb571c643bd91ba6977a56bece48d7d3.spskel"
+
+[deps]
+
+source_file="res://素材(C#)/卡牌/光合作用系统/skeleton .skel"
+dest_files=["res://.godot/imported/skeleton .skel-bb571c643bd91ba6977a56bece48d7d3.spskel"]
+
+[params]
+

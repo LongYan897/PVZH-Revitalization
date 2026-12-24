@@ -1,0 +1,16 @@
+[remap]
+
+importer="spine.atlas"
+type="SpineAtlasResource"
+uid="uid://tccloduqvlu3"
+path="res://.godot/imported/Tombstone_2.atlas-53c1db7543dd4aa33851273dbbe686c3.spatlas"
+
+[deps]
+
+source_file="res://场景(C#)/地图/关卡点/Tomb/Tombstone_2.atlas"
+dest_files=["res://.godot/imported/Tombstone_2.atlas-53c1db7543dd4aa33851273dbbe686c3.spatlas"]
+
+[params]
+
+normal_map_prefix="n"
+specular_map_prefix="s"

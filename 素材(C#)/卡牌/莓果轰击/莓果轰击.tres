@@ -1,0 +1,9 @@
+[gd_resource type="SpineSkeletonDataResource" format=3 uid="uid://dsub8obsxvxg"]
+
+[ext_resource type="SpineAtlasResource" uid="uid://bmccjmbruyo37" path="res://素材(C#)/卡牌/莓果轰击/莓果轰击-1.atlas" id="1_12ry5"]
+[ext_resource type="SpineSkeletonFileResource" uid="uid://cr3dnlj2q35vd" path="res://素材(C#)/卡牌/莓果轰击/莓果轰击-1 .skel" id="2_64hkr"]
+
+[resource]
+atlas_res = ExtResource("1_12ry5")
+skeleton_file_res = ExtResource("2_64hkr")
+default_mix = 0.5

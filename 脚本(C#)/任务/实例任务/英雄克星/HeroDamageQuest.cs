@@ -1,5 +1,6 @@
 using Battle;
 using Card;
+using Play;
 
 namespace Quest;
 
@@ -15,7 +16,7 @@ public class HeroDamageQuest : Quest
             {
                 if (args[0] is AtkStack stack)
                 {
-                    return stack.TargetsHero();
+                    return stack.TargetsHero(PlayerManager.GuestPlayer);
                 }
             }
             return false;

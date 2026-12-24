@@ -1,0 +1,16 @@
+[remap]
+
+importer="spine.atlas"
+type="SpineAtlasResource"
+uid="uid://cpwwn7j8t8mj7"
+path="res://.godot/imported/豌豆射手.atlas-0de51ceba3bafaa97b067408eac3b658.spatlas"
+
+[deps]
+
+source_file="res://素材(C#)/卡牌/寒冰射手/豌豆射手.atlas"
+dest_files=["res://.godot/imported/豌豆射手.atlas-0de51ceba3bafaa97b067408eac3b658.spatlas"]
+
+[params]
+
+normal_map_prefix="n"
+specular_map_prefix="s"

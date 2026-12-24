@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bn4t3ujotjgxi"]
+
+[ext_resource type="Texture2D" uid="uid://ca57vpql2e5s4" path="res://素材(C#)/卡牌/香蕉导弹/BananaBomb_inhand.png" id="1_bh55c"]
+
+[node name="卡面" type="Control" unique_id=1207273729]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="卡牌图标" type="TextureRect" parent="." unique_id=578443964]
+layout_mode = 0
+offset_left = 21.0
+offset_top = 14.0
+offset_right = 170.0
+offset_bottom = 116.0
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("1_bh55c")
+expand_mode = 1
+stretch_mode = 3

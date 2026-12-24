@@ -16,5 +16,6 @@ public class CellPhoneZombie : FighterCardModel
             await CardCmd.Draw(null, card);
         }
     }
-    protected override List<Buff> InitBuffs => [];
+    protected override List<Buff> InitBuffs => [
+        new CellBuff()];
 }

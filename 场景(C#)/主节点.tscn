@@ -5,12 +5,12 @@
 [ext_resource type="Shader" uid="uid://bv5be4khi3m7r" path="res://着色器/背景.gdshader" id="2_n74wj"]
 [ext_resource type="Texture2D" uid="uid://ca5340u4hjfsi" path="res://素材/ui/背景图/背景图.png" id="3_n74wj"]
 [ext_resource type="Texture2D" uid="uid://bq12i1lmf6wk3" path="res://素材(C#)/卡包/HUD_gem_1.png" id="5_2lx20"]
-[ext_resource type="FontFile" uid="uid://dn6al23n2nvrj" path="res://素材/字体/CAFBD___.ttf" id="6_1cjfr"]
 [ext_resource type="Script" uid="uid://dbc5cu5atvore" path="res://脚本(C#)/游戏控制/GemCenter.cs" id="13_00smb"]
 [ext_resource type="PackedScene" uid="uid://dgw0vod6b082d" path="res://场景(C#)/主界面按钮/任务.tscn" id="13_quj4d"]
 [ext_resource type="PackedScene" uid="uid://b5x4veawhq8g4" path="res://场景(C#)/主界面按钮/僵尸任务.tscn" id="14_2lx20"]
 [ext_resource type="PackedScene" uid="uid://btfi7ovrmvcct" path="res://场景(C#)/主界面按钮/设置按钮.tscn" id="15_00smb"]
 [ext_resource type="PackedScene" uid="uid://dy7pegrhba8bu" path="res://场景(C#)/主界面按钮/每日挑战.tscn" id="15_1cjfr"]
+[ext_resource type="FontFile" uid="uid://b61u0diq1brcc" path="res://素材/字体/CAFBL___.ttf" id="16_otykl"]
 [ext_resource type="Script" uid="uid://b1u3rt0arf1cc" path="res://脚本(C#)/辅助类/DotLabel.cs" id="16_ulybo"]
 [ext_resource type="PackedScene" uid="uid://b82k587le8ukv" path="res://场景(C#)/主界面按钮/对战.tscn" id="18_1pb50"]
 [ext_resource type="PackedScene" uid="uid://d4jtuyxkgf5da" path="res://场景(C#)/主界面按钮/植物任务.tscn" id="19_quj4d"]
@@ -111,7 +111,8 @@ offset_right = 214.0
 offset_bottom = 787.0
 scale = Vector2(0.4, 0.4)
 pivot_offset_ratio = Vector2(1, 1)
-SubScene = "res://场景(C#)/任务.tscn"
+SubScene = "res://场景(C#)/地图/book_flip/book_flip.tscn"
+IsPersistNess = true
 
 [node name="僵尸任务" parent="Scene/ButtomScene" unique_id=1153394981 instance=ExtResource("14_2lx20")]
 unique_name_in_owner = true
@@ -179,6 +180,7 @@ script = ExtResource("13_00smb")
 metadata/_custom_type_script = "uid://dbc5cu5atvore"
 
 [node name="钻石2" type="TextureRect" parent="Scene/Button/钻石" unique_id=1142997298]
+unique_name_in_owner = true
 layout_mode = 0
 offset_left = -22.0
 offset_right = 88.4762
@@ -198,7 +200,7 @@ texture = ExtResource("5_2lx20")
 layout_mode = 0
 offset_right = 300.0
 offset_bottom = 61.0
-theme_override_fonts/font = ExtResource("6_1cjfr")
+theme_override_fonts/font = ExtResource("16_otykl")
 theme_override_font_sizes/font_size = 54
 text = "0"
 horizontal_alignment = 1

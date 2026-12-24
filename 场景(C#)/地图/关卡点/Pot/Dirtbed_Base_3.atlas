@@ -1,0 +1,85 @@
+Dirtbed_Base_3.png
+size:268,618
+filter:Linear,Linear
+Dirtbed_Base_1
+bounds:2,501,176,115
+光效1
+bounds:247,8,15,139
+offsets:0,0,15,142
+前方细根
+bounds:131,21,28,21
+前方细根 · 投影与反光
+bounds:247,169,30,19
+offsets:0,0,30,20
+rotate:90
+前方细根 · 柔光
+bounds:45,2,27,21
+右侧卷根
+bounds:56,25,38,41
+rotate:90
+右侧卷根 · 柔光
+bounds:108,44,42,44
+offsets:0,1,42,46
+rotate:90
+土壤与护角反光
+bounds:2,131,161,71
+offsets:1,2,163,74
+地面投影
+bounds:2,430,176,69
+offsets:1,1,178,71
+左下细根
+bounds:247,149,18,18
+左下细根 · 柔光
+bounds:74,2,21,21
+offsets:1,1,23,22
+左侧卷根
+bounds:163,37,62,76
+rotate:90
+左侧卷根 · 投影与反光
+bounds:99,14,30,28
+左侧卷根 · 柔光
+bounds:165,138,61,80
+offsets:1,0,62,80
+rotate:90
+散落土块
+bounds:2,88,159,41
+offsets:1,1,161,43
+正面主根
+bounds:2,54,32,52
+rotate:90
+正面主根 · 投影与反光
+bounds:2,16,36,41
+offsets:0,0,36,43
+rotate:90
+正面主根 · 柔光
+bounds:56,65,21,50
+rotate:90
+泥土
+bounds:180,473,143,85
+offsets:2,2,146,88
+rotate:90
+盆口散光
+bounds:167,246,95,58
+offsets:1,1,97,60
+盆底光环
+bounds:165,101,77,35
+offsets:1,1,79,37
+盆沿金光
+bounds:166,201,92,43
+offsets:1,1,94,45
+石台与护角
+bounds:2,323,165,105
+offsets:1,1,167,107
+石台灯带
+bounds:2,265,163,56
+offsets:1,1,166,58
+花盆主体
+bounds:180,373,98,80
+offsets:1,1,100,82
+rotate:90
+边缘散光
+bounds:2,204,162,59
+offsets:2,1,165,61
+陶片与裂口高光
+bounds:169,306,96,65
+offsets:1,1,98,67

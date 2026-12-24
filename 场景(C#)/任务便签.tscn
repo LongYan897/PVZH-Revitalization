@@ -34,6 +34,14 @@ shader_parameter/edge_softness = 0.0
 shader_parameter/gray_brightness = 0.50400002394
 shader_parameter/gray_tint = Color(1, 1, 1, 1)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1ubkj"]
+shader = ExtResource("3_opjxv")
+shader_parameter/color = Color(0.0333333, 1, 0, 1)
+shader_parameter/strength = 1.0
+shader_parameter/brightness = 0.0
+shader_parameter/saturation = 1.0
+shader_parameter/contrast = 1.0
+
 [node name="任务便签" type="Control" unique_id=441583057]
 custom_minimum_size = Vector2(644, 141)
 layout_mode = 3
@@ -184,3 +192,22 @@ horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("11_jp73t")
 metadata/_custom_type_script = "uid://cjskgkp8ethp7"
+
+[node name="已完成" type="Node2D" parent="." unique_id=214376145]
+unique_name_in_owner = true
+visible = false
+
+[node name="背景4" type="Sprite2D" parent="已完成" unique_id=1709789775]
+unique_name_in_owner = true
+modulate = Color(0, 0.29, 0.14016667, 0.7882353)
+position = Vector2(321.5, 63.603683)
+rotation = -0.02272508
+texture = ExtResource("4_wfbyv")
+
+[node name="完成按钮" type="Sprite2D" parent="已完成" unique_id=258725074]
+unique_name_in_owner = true
+material = SubResource("ShaderMaterial_1ubkj")
+position = Vector2(314.99997, 68.99999)
+rotation = -0.24532937
+scale = Vector2(1.3526428, 1.3526429)
+texture = ExtResource("9_e3bgc")

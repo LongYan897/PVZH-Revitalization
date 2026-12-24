@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bvao3nwx18x2c"]
+
+[ext_resource type="Texture2D" uid="uid://b27v0ywlkj4ov" path="res://素材(C#)/卡牌/海军豆/353d7ec7-66b8-49b3-abd0-25c990b85948 #131311.png" id="1_hnm5x"]
+
+[node name="卡面" type="Control" unique_id=1819246047]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="卡牌图标" type="TextureRect" parent="." unique_id=311172760]
+layout_mode = 0
+offset_left = 15.0
+offset_top = -6.0
+offset_right = 170.0
+offset_bottom = 178.0
+texture = ExtResource("1_hnm5x")
+expand_mode = 1
+stretch_mode = 3

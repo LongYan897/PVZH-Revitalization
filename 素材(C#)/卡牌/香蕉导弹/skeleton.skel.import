@@ -1,0 +1,14 @@
+[remap]
+
+importer="spine.skel"
+type="SpineSkeletonFileResource"
+uid="uid://bchq2lvdh4xd8"
+path="res://.godot/imported/skeleton.skel-ac16104ecd1cf7c87961ff479112c5c8.spskel"
+
+[deps]
+
+source_file="res://素材(C#)/卡牌/香蕉导弹/skeleton.skel"
+dest_files=["res://.godot/imported/skeleton.skel-ac16104ecd1cf7c87961ff479112c5c8.spskel"]
+
+[params]
+

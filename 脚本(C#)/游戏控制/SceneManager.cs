@@ -135,7 +135,17 @@ public static class SceneManager
     /// <param name="subMenu">子目录按钮</param>
     public static async void JumpToSub(SubMenu subMenu)
     {
-        if (subMenu == null || _changing) return;
+        await JumpToSubAsync(subMenu);
+    }
+
+    /// <summary>
+    /// 与 <see cref="JumpToSub"/> 相同，但会等目标场景的 _Load 完成、场景已可见后
+    /// 才返回 true。转场控制器用它把「覆盖 → 切场景 → 揭示」串起来，不改变原有
+    /// 菜单跳转、加载界面和返回栈的行为。
+    /// </summary>
+    public static async Task<bool> JumpToSubAsync(SubMenu subMenu)
+    {
+        if (subMenu == null || _changing) return false;
         _changing = true;
 
         bool showLoading = subMenu.ShowLoading;
@@ -151,7 +161,7 @@ public static class SceneManager
             if (scene == null)
             {
                 EnableSubmenu();
-                return;
+                return false;
             }
             scene.Visible = false;
             scene.Position = Vector2.Left * (1280f - 720f) / 2 + Vector2.Down * (1280f - 720f) / 2;
@@ -169,6 +179,7 @@ public static class SceneManager
             await LoadTask;
             scene.Visible = true;
             if (showLoading) await LoadEnd();
+            return true;
         }
         catch (Exception e)
         {
@@ -176,6 +187,7 @@ public static class SceneManager
             if (pushed && Menus.Count > 0) Menus.RemoveAt(Menus.Count - 1);
             if (scene != null && GodotObject.IsInstanceValid(scene)) scene.QueueFree();
             EnableSubmenu();
+            return false;
         }
         finally
         {

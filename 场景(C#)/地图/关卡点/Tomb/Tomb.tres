@@ -1,0 +1,9 @@
+[gd_resource type="SpineSkeletonDataResource" format=3 uid="uid://bufrn4w68s1xm"]
+
+[ext_resource type="SpineAtlasResource" uid="uid://tccloduqvlu3" path="res://场景(C#)/地图/关卡点/Tomb/Tombstone_2.atlas" id="1_atlas"]
+[ext_resource type="SpineSkeletonFileResource" uid="uid://bhms8rk00up5c" path="res://场景(C#)/地图/关卡点/Tomb/Tombstone_2.skel" id="2_skel"]
+
+[resource]
+atlas_res = ExtResource("1_atlas")
+skeleton_file_res = ExtResource("2_skel")
+default_mix = 0.5

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c8375nwwtjne8"]
+
+[ext_resource type="Texture2D" uid="uid://c53jtxygftts2" path="res://素材(C#)/卡牌/寒冰射手/177fd8b4-532b-4d34-9ea9-a134ff807b1e #105656.png" id="1_frkc0"]
+
+[node name="卡面" type="Control" unique_id=512869505]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="卡牌图标" type="TextureRect" parent="." unique_id=616623560]
+layout_mode = 0
+offset_left = 17.0
+offset_top = -4.0
+offset_right = 208.0
+offset_bottom = 180.0
+texture = ExtResource("1_frkc0")
+expand_mode = 1
+stretch_mode = 3

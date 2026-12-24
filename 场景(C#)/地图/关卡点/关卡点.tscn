@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://dwxhxfjolf140"]
 
-[ext_resource type="Texture2D" uid="uid://dytrjyrjwxibw" path="res://场景(C#)/地图/关卡点/关卡点.png" id="1_8n8b7"]
 [ext_resource type="Script" uid="uid://dpwoj8gjaswt8" path="res://脚本(C#)/地图/LevelPoint.cs" id="1_mcu2b"]
+[ext_resource type="SpineSkeletonDataResource" uid="uid://b43071752lwil" path="res://场景(C#)/地图/关卡点/Pot/Pot.tres" id="2_potdata"]
+[ext_resource type="PackedScene" path="res://场景(C#)/SpineNode.tscn" id="3_spinenode"]
+[ext_resource type="SpineSkeletonDataResource" uid="uid://bufrn4w68s1xm" path="res://场景(C#)/地图/关卡点/Tomb/Tomb.tres" id="4_tombdata"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fgm4k"]
 radius = 23.0
@@ -10,11 +12,19 @@ height = 66.0
 [node name="关卡点" type="Node2D" unique_id=1622178823]
 script = ExtResource("1_mcu2b")
 
-[node name="SpineSprite" type="SpineSprite" parent="." unique_id=509665769]
+[node name="AnimationGroup" type="Node2D" parent="." unique_id=1806311520]
+scale = Vector2(0.5, 0.5)
 
-[node name="texture" type="Sprite2D" parent="." unique_id=935918467]
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("1_8n8b7")
+[node name="Pot" parent="AnimationGroup" unique_id=509665769 instance=ExtResource("3_spinenode")]
+unique_name_in_owner = true
+skeleton_data_res = ExtResource("2_potdata")
+preview_animation = "idle"
+
+[node name="Tomb" parent="AnimationGroup" unique_id=1382677251 instance=ExtResource("3_spinenode")]
+unique_name_in_owner = true
+position = Vector2(3, -21)
+skeleton_data_res = ExtResource("4_tombdata")
+preview_animation = "idle"
 
 [node name="HitBox" type="Area2D" parent="." unique_id=1592269307]
 

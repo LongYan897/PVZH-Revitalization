@@ -1,5 +1,6 @@
 using Battle;
 using Card;
+using Controller;
 using Godot;
 using Pack;
 using Play;
@@ -8,6 +9,7 @@ using Rewards;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace Quest;
 
@@ -98,7 +100,6 @@ public abstract class Quest : IBattleHook
         HookManager.Unregister(this);
         QuestManager.Remove(this);
         State = QuestState.Completed;
-        CompletedAt = DateTime.Now;
         Completed?.Invoke(this);
     }
 
@@ -118,12 +119,7 @@ public abstract class Quest : IBattleHook
     public string Title { get; }
 
     /// <summary>
-    /// 描述(支持 _XXX_ / =XXX= / =XXX={N} / $XXX$ / _#ABC#XXX_ / ==XXX== 等关键字语法)
-    /// </summary>
-    public string Description { get; }
-
-    /// <summary>
-    /// 特别描述(支持与 <see cref="Description"/> 相同的关键字语法)
+    /// 特别描述
     /// </summary>
     public string Flavor { get; }
 
@@ -147,6 +143,10 @@ public abstract class Quest : IBattleHook
     /// </summary>
     public IReadOnlyList<QuestCondition> Conditions { get; }
 
+    /// <summary>
+    /// 该任务是否已经被领取
+    /// </summary>
+    public bool HasClaimed => _claimed;
     /// <summary>
     /// 任务的总进度(0~1)，默认取所有目标的平均值
     /// </summary>
@@ -184,15 +184,24 @@ public abstract class Quest : IBattleHook
     /// </summary>
     /// <param name="player">目标玩家</param>
     /// <returns>是否成功领取</returns>
-    public bool Claim(Player player)
+    public async Task<bool> Claim(Player player)
     {
         if (player == null) return false;
         if (!IsCompleted) return false;
         if (_claimed) return false;
+
         _claimed = true;
-        foreach (var reward in Rewards)
-            reward?.ApplyTo(player.Asset);
-        return true;
+        try
+        {
+            await RewardManager.CallingViews([.. Rewards]);
+            CompletedAt = DateTime.Now;
+            return true;
+        }
+        catch
+        {
+            _claimed = false;
+            throw;
+        }
     }
 
     private bool _claimed;

@@ -38,9 +38,11 @@ mouse_filter = 2
 
 [node name="关卡点1" parent="." unique_id=1622178823 instance=ExtResource("4_hqfsg")]
 position = Vector2(261, 620)
+CampField = 1
 
 [node name="关卡点2" parent="." unique_id=1760738974 instance=ExtResource("4_hqfsg")]
 position = Vector2(444, 721)
+CampField = 1
 
 [node name="关卡点3" parent="." unique_id=323567503 instance=ExtResource("4_hqfsg")]
 position = Vector2(623, 810)

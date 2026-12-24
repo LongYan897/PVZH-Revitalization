@@ -1,0 +1,14 @@
+[remap]
+
+importer="spine.skel"
+type="SpineSkeletonFileResource"
+uid="uid://dt5iym2ua1q37"
+path="res://.godot/imported/skeleton .skel-608f0b41f43c72dd3885cfa171189960.spskel"
+
+[deps]
+
+source_file="res://素材(C#)/卡牌/海军上将豆/skeleton .skel"
+dest_files=["res://.godot/imported/skeleton .skel-608f0b41f43c72dd3885cfa171189960.spskel"]
+
+[params]
+

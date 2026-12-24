@@ -1,0 +1,14 @@
+[remap]
+
+importer="spine.skel"
+type="SpineSkeletonFileResource"
+uid="uid://cr3dnlj2q35vd"
+path="res://.godot/imported/莓果轰击-1 .skel-b7f5f77ad6e83956561350259f3566db.spskel"
+
+[deps]
+
+source_file="res://素材(C#)/卡牌/莓果轰击/莓果轰击-1 .skel"
+dest_files=["res://.godot/imported/莓果轰击-1 .skel-b7f5f77ad6e83956561350259f3566db.spskel"]
+
+[params]
+

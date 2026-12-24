@@ -1,0 +1,16 @@
+[remap]
+
+importer="spine.atlas"
+type="SpineAtlasResource"
+uid="uid://c5ofjbq2o8nds"
+path="res://.godot/imported/fertilize.atlas-aa9f7fe0d9a9c6568c184221c2c227f4.spatlas"
+
+[deps]
+
+source_file="res://素材(C#)/卡牌/化肥/fertilize.atlas"
+dest_files=["res://.godot/imported/fertilize.atlas-aa9f7fe0d9a9c6568c184221c2c227f4.spatlas"]
+
+[params]
+
+normal_map_prefix="n"
+specular_map_prefix="s"

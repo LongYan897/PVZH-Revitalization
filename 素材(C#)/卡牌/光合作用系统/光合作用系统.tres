@@ -1,0 +1,9 @@
+[gd_resource type="SpineSkeletonDataResource" format=3 uid="uid://ck2esarybyivu"]
+
+[ext_resource type="SpineAtlasResource" uid="uid://f6t7jfmmcysh" path="res://素材(C#)/卡牌/光合作用系统/skeleton.atlas" id="1_hmajm"]
+[ext_resource type="SpineSkeletonFileResource" uid="uid://02wfonjqstuh" path="res://素材(C#)/卡牌/光合作用系统/skeleton .skel" id="2_eatuj"]
+
+[resource]
+atlas_res = ExtResource("1_hmajm")
+skeleton_file_res = ExtResource("2_eatuj")
+default_mix = 0.5
