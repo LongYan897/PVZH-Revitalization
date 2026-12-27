@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://vrkdl7qkyqq6"]
+
+[ext_resource type="PackedScene" uid="uid://dnq40avln10nq" path="res://场景(C#)/选择单卡.tscn" id="1_bd2kt"]
+
+[node name="选卡" type="Node2D" unique_id=2139683625]
+
+[node name="底色" type="ColorRect" parent="." unique_id=347079671]
+z_index = -100
+offset_left = -1227.0
+offset_top = -314.0
+offset_right = 1968.0
+offset_bottom = 1603.0
+color = Color(0, 0, 0, 0.36078432)
+
+[node name="Frame" type="Control" parent="." unique_id=2004729758]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -125.0
+offset_top = -10.0
+offset_right = 848.0
+offset_bottom = 1206.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+
+[node name="Center" type="Marker2D" parent="Frame" unique_id=2010687304]
+position = Vector2(486.5, 608)
+
+[node name="Node2D" parent="Frame/Center" unique_id=503867864 instance=ExtResource("1_bd2kt")]

@@ -390,6 +390,7 @@ public partial class CardDes : Control
             GetNode<Label>("%稀有标签Label").Text = (Model.Pack ?? Model.Rarity switch
             {
                 Rarity.Token => null,
+                Rarity.Activity => null,
                 _ => Model.CardType switch
                 {
                     CardType.Hero | CardType.Fighter => null,

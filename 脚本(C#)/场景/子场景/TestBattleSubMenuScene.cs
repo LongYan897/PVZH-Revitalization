@@ -64,6 +64,10 @@ public partial class TestBattleSubMenuScene : SubMenuScene
             freshAwaiters = null;
         }
     }
+    public static async Task SeekCards(Player player,params CardModel[] cards)
+    {
+        
+    }
     public static async Task Win(Player player)
     {
         var node = instance.GetNode<Node2D>("%战斗胜利");

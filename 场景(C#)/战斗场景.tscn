@@ -24,6 +24,7 @@
 [ext_resource type="SpineSkeletonDataResource" uid="uid://38rw6wkfuuf6" path="res://素材/ui/护盾/动画/护盾动画.tres" id="14_vw8as"]
 [ext_resource type="PackedScene" uid="uid://cqnmj7yrerbhj" path="res://场景(C#)/重新选卡.tscn" id="16_4cdlk"]
 [ext_resource type="PackedScene" uid="uid://odbebjsvylb2" path="res://场景(C#)/战斗胜利.tscn" id="18_bggyq"]
+[ext_resource type="PackedScene" uid="uid://vrkdl7qkyqq6" path="res://场景(C#)/选卡.tscn" id="24_s08q1"]
 [ext_resource type="Texture2D" uid="uid://bgx8svrhwphx5" path="res://素材/ui/界面ui/button_tint #186351.png" id="25_c5pre"]
 
 [sub_resource type="FontVariation" id="FontVariation_tkg4x"]
@@ -486,7 +487,6 @@ stretch_mode = 5
 
 [node name="投影" type="TextureRect" parent="节点/CanvasLayer2/阶段" unique_id=840892191]
 unique_name_in_owner = true
-visible = false
 self_modulate = Color(1, 1, 1, 0.7019608)
 material = SubResource("ShaderMaterial_y1gsq")
 offset_left = -131.1111
@@ -499,6 +499,7 @@ texture = ExtResource("11_f3g53")
 
 [node name="回合提示" type="Label" parent="节点/CanvasLayer2/阶段/投影" unique_id=939766451]
 unique_name_in_owner = true
+visible = false
 material = SubResource("ShaderMaterial_cu1cr")
 layout_mode = 0
 offset_left = 22.721092
@@ -515,6 +516,7 @@ text = "植物"
 
 [node name="回合提示2" type="Label" parent="节点/CanvasLayer2/阶段/投影" unique_id=584466773]
 unique_name_in_owner = true
+visible = false
 material = SubResource("ShaderMaterial_cu1cr")
 layout_mode = 0
 offset_left = 12.45092
@@ -528,6 +530,15 @@ theme_override_constants/outline_size = 24
 theme_override_fonts/font = SubResource("FontVariation_f3g53")
 theme_override_font_sizes/font_size = 48
 text = "出牌"
+
+[node name="弹出卡牌" type="Control" parent="节点/CanvasLayer2/阶段/投影" unique_id=374147433]
+z_index = -5
+anchors_preset = 0
+offset_left = 119.0
+offset_top = 149.0
+offset_right = 129.0
+offset_bottom = 159.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
 
 [node name="CardsHost" type="Marker2D" parent="节点/CanvasLayer2" unique_id=441186906]
 unique_name_in_owner = true
@@ -545,6 +556,14 @@ position = Vector2(425, 0)
 scale = Vector2(0.6, 0.6)
 metadata/_edit_group_ = true
 metadata/_edit_lock_ = true
+
+[node name="选卡" parent="节点/CanvasLayer2" unique_id=1621558481 instance=ExtResource("24_s08q1")]
+unique_name_in_owner = true
+z_index = 4046
+position = Vector2(425, 0)
+scale = Vector2(0.6, 0.6)
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
 
 [node name="底部" type="Sprite2D" parent="节点/CanvasLayer2" unique_id=1587575397]
 unique_name_in_owner = true
@@ -638,3 +657,4 @@ position = Vector2(360, 500)
 [editable path="节点/CanvasLayer2/费用/费用特效动画"]
 [editable path="节点/CanvasLayer2/阶段/动画"]
 [editable path="节点/CanvasLayer2/重新选卡"]
+[editable path="节点/CanvasLayer2/选卡"]

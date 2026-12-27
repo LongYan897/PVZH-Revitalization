@@ -23,7 +23,7 @@ public class BullseyeAtkType : AtkType
     public override string ExLabel => "=TrueStrike=_必中_";
 
     [URL]
-    public static string 必中 => "不会为对手的格挡槽充能";
+    public static string 必中 => "不会为对手的格挡槽充能。";
 
     private Buff _buff;
 

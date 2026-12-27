@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dnq40avln10nq"]
+
+[ext_resource type="Shader" uid="uid://dv55unic7edlw" path="res://着色器/刷新按钮.gdshader" id="1_vvkcv"]
+[ext_resource type="Texture2D" uid="uid://c32okqv0o4o0m" path="res://素材/抽卡特效/refreshbutton.png" id="5_15v24"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_15v24"]
+shader = ExtResource("1_vvkcv")
+shader_parameter/hue_shift = 0.814000038665
+shader_parameter/luminance_threshold = 0.878000041705
+shader_parameter/softness = 0.1
+
+[node name="Node2D" type="Control" unique_id=503867864]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="卡牌位" type="Control" parent="." unique_id=1896283744]
+anchors_preset = 0
+offset_left = -86.0
+offset_right = 87.0
+offset_bottom = 89.0
+pivot_offset_ratio = Vector2(0.5, 0)
+
+[node name="C" type="Marker2D" parent="卡牌位" unique_id=1131408814]
+unique_name_in_owner = true
+position = Vector2(86, -103)
+
+[node name="刷新卡牌2" type="TextureRect" parent="卡牌位" unique_id=219121281]
+z_index = -1
+material = SubResource("ShaderMaterial_15v24")
+layout_mode = 0
+offset_left = -37.0
+offset_top = -82.0
+offset_right = 209.0
+offset_bottom = 172.00003
+scale = Vector2(0.35, 0.35)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = ExtResource("5_15v24")
+
+[node name="碰撞" type="Button" parent="卡牌位/刷新卡牌2" unique_id=1513213089]
+layout_mode = 0
+offset_right = 245.0
+offset_bottom = 245.0
+scale = Vector2(1.2, 1.2)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_default_cursor_shape = 2
+flat = true

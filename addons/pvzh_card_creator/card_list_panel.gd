@@ -290,6 +290,12 @@ func _format_value(v) -> String:
 		return ""
 	return str(v)
 
+func _format_value_for_tree(v) -> String:
+	var s := _format_value(v)
+	if s.contains("\n"):
+		s = s.replace("\n", "\\n")
+	return s
+
 func _apply_filter() -> void:
 	tree.clear()
 	var root_item := tree.create_item()
@@ -311,7 +317,7 @@ func _apply_filter() -> void:
 		var item := tree.create_item(root_item)
 		item.set_text(0, cls)
 		for i in _fields.size():
-			item.set_text(i + 1, _format_value(data.get(_fields[i])))
+			item.set_text(i + 1, _format_value_for_tree(data.get(_fields[i])))
 		item.set_metadata(0, cls)
 
 	_selected_class = ""
@@ -403,7 +409,7 @@ func _make_field_editor(key: String, v) -> Control:
 		sp.max_value = 1e9
 		sp.allow_greater = true
 		sp.allow_lesser = true
-		var is_int_like :bool = (v is int) or (v is float and abs(v) < 1e15 and v == floor(v))
+		var is_int_like: bool = (v is int) or (v is float and abs(v) < 1e15 and v == floor(v))
 		sp.step = 1 if is_int_like else 0.01
 		sp.set_value_no_signal(float(v))
 		sp.value_changed.connect(func(val: float):
@@ -412,11 +418,39 @@ func _make_field_editor(key: String, v) -> Control:
 		)
 		return sp
 
+	if v is String:
+		var te := TextEdit.new()
+		te.text = v
+		te.custom_minimum_size = Vector2(0, 80)
+		te.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
+		te.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		te.focus_exited.connect(func(): _commit_text_field(key, te))
+		return te
+
 	var le := LineEdit.new()
 	le.text = _format_value(v)
 	le.text_submitted.connect(func(_t): _commit_line_field(key, le))
 	le.focus_exited.connect(func(): _commit_line_field(key, le))
 	return le
+
+func _commit_text_field(key: String, te: TextEdit) -> void:
+	if _selected_class.is_empty():
+		return
+	var entry := _find_entry(_selected_class)
+	if entry.is_empty():
+		return
+	var data: Dictionary = entry["data"]
+	if not data.has(key):
+		return
+	var original = data[key]
+	var res := _parse_text_for(original, te.text)
+	if not res["ok"]:
+		te.text = _format_value(original)
+		_set_status("解析失败：%s" % str(res["error"]), true)
+		return
+	if _value_equal(original, res["value"]):
+		return
+	_on_field_edit(key, res["value"], te)
 
 func _commit_line_field(key: String, le: LineEdit) -> void:
 	if _selected_class.is_empty():
@@ -501,7 +535,7 @@ func _on_field_edit(key: String, new_value, source_editor: Control = null) -> vo
 	if key == "Icon" or key == "Type" or key == "Rarity":
 		_refresh_preview(entry)
 
-	_set_status("已保存：%s.%s = %s" % [_selected_class, key, _format_value(new_value)], false)
+	_set_status("已保存：%s.%s = %s" % [_selected_class, key, _format_value_for_tree(new_value)], false)
 
 func _set_editor_value(editor: Control, v) -> void:
 	if editor is CheckBox:
@@ -509,6 +543,8 @@ func _set_editor_value(editor: Control, v) -> void:
 	elif editor is SpinBox:
 		editor.set_value_no_signal(float(v) if (v is int or v is float) else 0.0)
 	elif editor is LineEdit:
+		editor.text = _format_value(v)
+	elif editor is TextEdit:
 		editor.text = _format_value(v)
 
 func _update_tree_item(cls: String, field: String) -> void:
@@ -524,7 +560,7 @@ func _update_tree_item(cls: String, field: String) -> void:
 	if entry.is_empty():
 		return
 	var data: Dictionary = entry["data"]
-	item.set_text(idx + 1, _format_value(data.get(field, "")))
+	item.set_text(idx + 1, _format_value_for_tree(data.get(field, "")))
 
 func _on_save_all_detail() -> void:
 	if _selected_class.is_empty():
@@ -535,6 +571,8 @@ func _on_save_all_detail() -> void:
 			continue
 		if editor is LineEdit:
 			_commit_line_field(str(key), editor)
+		elif editor is TextEdit:
+			_commit_text_field(str(key), editor)
 
 func _clear_detail() -> void:
 	_detail_editors.clear()
