@@ -356,30 +356,6 @@ z_index = 4040
 position = Vector2(576.6666, 128)
 scale = Vector2(0.8, 0.8)
 
-[node name="卡牌组中心2" type="Marker2D" parent="节点" unique_id=671542422]
-unique_name_in_owner = true
-position = Vector2(80, 140)
-metadata/_edit_lock_ = true
-metadata/_edit_group_ = true
-
-[node name="卡牌组中心" type="Marker2D" parent="节点" unique_id=220082344]
-unique_name_in_owner = true
-position = Vector2(80, 1025)
-metadata/_edit_lock_ = true
-metadata/_edit_group_ = true
-
-[node name="抽卡位置2" type="Marker2D" parent="节点" unique_id=361908283]
-unique_name_in_owner = true
-position = Vector2(360, 420)
-metadata/_edit_lock_ = true
-metadata/_edit_group_ = true
-
-[node name="抽卡位置" type="Marker2D" parent="节点" unique_id=1158534064]
-unique_name_in_owner = true
-position = Vector2(360, 560)
-metadata/_edit_lock_ = true
-metadata/_edit_group_ = true
-
 [node name="CanvasLayer2" type="CanvasLayer" parent="节点" unique_id=1686865514]
 layer = 49
 
@@ -600,14 +576,6 @@ theme_override_fonts/font = SubResource("FontVariation_f3g53")
 theme_override_font_sizes/font_size = 48
 text = "出牌"
 
-[node name="CardsHost" type="Marker2D" parent="节点/CanvasLayer2" unique_id=441186906]
-unique_name_in_owner = true
-position = Vector2(728, 594)
-
-[node name="CardsGuest" type="Marker2D" parent="节点/CanvasLayer2" unique_id=1332192921]
-unique_name_in_owner = true
-position = Vector2(527, 51)
-
 [node name="重新选卡" parent="节点/CanvasLayer2" unique_id=2139683625 instance=ExtResource("22_w6pwb")]
 unique_name_in_owner = true
 visible = false
@@ -827,6 +795,16 @@ texture = ExtResource("33_r08rq")
 [node name="Center" type="Marker2D" parent="节点" unique_id=2047118299]
 unique_name_in_owner = true
 position = Vector2(360, 500)
+
+[node name="CardsHost" type="Marker2D" parent="节点" unique_id=1635679848]
+unique_name_in_owner = true
+position = Vector2(298.3333, 834.99994)
+scale = Vector2(1.6666666, 1.6666666)
+
+[node name="CardsGuest" type="Marker2D" parent="节点" unique_id=476703405]
+unique_name_in_owner = true
+position = Vector2(-74.99999, -73.33333)
+scale = Vector2(1.6666666, 1.6666666)
 
 [editable path="节点/道路层"]
 [editable path="节点/费用2/费用特效动画2"]

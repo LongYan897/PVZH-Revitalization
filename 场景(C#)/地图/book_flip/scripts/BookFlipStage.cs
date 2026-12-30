@@ -1,9 +1,9 @@
+using Controller;
 using Godot;
 using Map;
 using Scene;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using Controller;
 /// <summary>
 /// A top-down, hand-painted 2D book with genuinely bending sheets of paper.
 /// Page content comes from PageContainer: one SubViewport per 1920×1080 spread.
@@ -622,7 +622,10 @@ public partial class BookFlipStage : SubMenuScene
                 cells.Add(new Cell
                 {
                     Depth = points[a].Z + points[b].Z + points[c].Z + points[d].Z,
-                    A = a, B = b, C = c, D = d,
+                    A = a,
+                    B = b,
+                    C = c,
+                    D = d,
                 });
             }
         }

@@ -253,8 +253,8 @@ public class PlayerBox
 
             float scale = DrawScale;
             float cardW = 256f * scale;
-            float startX = 360f - (n - 1) * cardW / 2f - 256f * 0.75f / 2f;
-            float baseY = Player == PlayerManager.HostPlayer ? 640.0f : 500.0f;
+            float startX = 330f - (n - 1) * cardW / 2f - 256f * 0.75f / 2f;
+            float baseY = Player == PlayerManager.HostPlayer ? 560.0f : 440.0f;
 
             var tasks = new List<Task>();
             for (int i = 0; i < n; i++)
@@ -287,8 +287,8 @@ public class PlayerBox
             int n = validCards.Length;
             float scale = DrawScale;
             float cardW = 256f * scale;
-            float startX = 360f - (n - 1) * cardW / 2f - 256f * 0.75f / 2f;
-            float baseY = Player == PlayerManager.HostPlayer ? 840.0f : 600.0f;
+            float startX = 330f - (n - 1) * cardW / 2f - 256f * 0.75f / 2f;
+            float baseY = Player == PlayerManager.HostPlayer ? 760.0f : 640.0f;
 
             var tasks = new List<Task>();
             for (int i = 0; i < n; i++)

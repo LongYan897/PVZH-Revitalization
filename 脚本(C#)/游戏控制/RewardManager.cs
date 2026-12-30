@@ -1,9 +1,6 @@
-using Controller;
 using Rewards;
 using Scene;
-using System;
 using System.Collections.Generic;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace Controller;
@@ -13,7 +10,7 @@ internal static class RewardManager
     private static readonly Dictionary<Reward, RewardView> views = new();
     public static RewardView GetView(Reward reward)
     {
-        if (views.TryGetValue(reward,out var v))
+        if (views.TryGetValue(reward, out var v))
             return v;
         return null;
     }
@@ -22,7 +19,7 @@ internal static class RewardManager
     {
         foreach (var reward in rewards)
             if (reward != null)
-                views.Add(reward,RewardView.Create(reward));
+                views.Add(reward, RewardView.Create(reward));
         await RewardClaimSubMenu.BuildUp(rewards);
     }
 }

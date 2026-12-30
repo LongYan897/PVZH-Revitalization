@@ -109,6 +109,9 @@ public partial class NodeCard : Control
             inst.Key.QueueFree();
         }
     }
+
+    private const int ZIndexStep = 20;
+    private const int ZIndexTop = 4000;
     private CardView CardViewMode;
     private static readonly PackedScene Scene = "res://场景(C#)/卡牌.tscn".Load<PackedScene>();
     public static NodeCard ChoiceCard { get; private set; }
@@ -274,7 +277,7 @@ public partial class NodeCard : Control
     /// </summary>
     public void SetIndex(int index)
     {
-        int target = -4000 + index * 40;
+        int target = -ZIndexTop + index * ZIndexStep;
         var myParent = GetParent();
 
         NodeCard occupant = null;
@@ -308,15 +311,20 @@ public partial class NodeCard : Control
     {
         var myParent = GetParent();
 
-        foreach (var node in instances.Keys)
-        {
-            if (!GodotObject.IsInstanceValid(node)) continue;
-            if (node == this) continue;
+        var others = instances.Keys
+            .Where(n => GodotObject.IsInstanceValid(n) && n != this && n.GetParent() == myParent)
+            .OrderByDescending(n => n.ZIndex)
+            .ThenByDescending(n => n.GetIndex())
+            .ToList();
 
-            node.ZIndex = 3960;
+        int z = ZIndexTop - ZIndexStep;
+        foreach (var node in others)
+        {
+            node.ZIndex = z;
+            z -= ZIndexStep;
         }
 
-        ZIndex = 4000;
+        ZIndex = ZIndexTop;
     }
 
     /// <summary>
@@ -359,8 +367,8 @@ public partial class NodeCard : Control
     /// </summary>
     public void BindOrigin(Vector2 position, float duration = 0.5f)
     {
-        _boundOriginPos = position + new Vector2(-404.4f, 195.2f);
-        _cardOriginPos = position + new Vector2(-404.4f, 195.2f);
+        _boundOriginPos = position;
+        _cardOriginPos = position;
         ReturnToOrigin(duration);
     }
     /// <summary>
@@ -368,8 +376,8 @@ public partial class NodeCard : Control
     /// </summary>
     public async Task BindOriginTask(Vector2 position, float duration = 0.5f)
     {
-        _boundOriginPos = position + new Vector2(-404.4f, 195.2f);
-        _cardOriginPos = position + new Vector2(-404.4f, 195.2f);
+        _boundOriginPos = position;
+        _cardOriginPos = position;
         await ReturnToOriginTask(duration);
     }
     /// <summary>
@@ -1824,13 +1832,13 @@ public partial class NodeCard : Control
             tween.TweenProperty(this, "scale", Scale * 1.1f, 0.1f);
             tween.TweenProperty(this, "scale", Scale * 1f, 0.1f);
             tween.TweenProperty(this, "scale", Scale * 1f, 0.3f);
-            await BindOriginTask(ToCardPos(new Vector2(360f, 430f) - new Vector2(-404.4f, 195.2f)), 0.6f);
+            await BindOriginTask(ToCardPos(new Vector2(360f, 430f)), 0.6f);
             ctx.Target.AutoTargeted(ctx2);
             await ToSignal(GetTree().CreateTimer(0.5f), Timer.SignalName.Timeout);
             if (ctx.Target is Fighter fighter)
-                await BindOriginTask(ToCardPos(fighter.GlobalPosition - new Vector2(-404.4f, 195.2f)));
+                await BindOriginTask(ToCardPos(fighter.GlobalPosition));
             else if (ctx.Target is HeroInstance instance)
-                await BindOriginTask(ToCardPos(instance.GlobalPosition - new Vector2(-404.4f, 195.2f)));
+                await BindOriginTask(ToCardPos(instance.GlobalPosition));
             else if (ctx.Target is NodeRoad road)
             {
                 road.CallTargetKind(ctx.RoadKind);
@@ -1838,13 +1846,13 @@ public partial class NodeCard : Control
                 switch (road.LastTargetKind)
                 {
                     case RoadTargetKind.Line:
-                        await BindOriginTask(ToCardPos(road.GlobalPosition) - new Vector2(-404.4f, 195.2f));
+                        await BindOriginTask(ToCardPos(road.GlobalPosition));
                         break;
 
                     case RoadTargetKind.Grid:
                         if (Model is FighterCardModel && Model.Camp.Plant())
                             road.SwapForGrid();
-                        await BindOriginTask(ToCardPos(road.GetFighterLocation(Model.Camp.Switch(Location.Plant, Location.Zombie)) - new Vector2(-404.4f, 195.2f)));
+                        await BindOriginTask(ToCardPos(road.GetFighterLocation(Model.Camp.Switch(Location.Plant, Location.Zombie))));
                         break;
 
                     case RoadTargetKind.CoopGrid:
@@ -1852,7 +1860,7 @@ public partial class NodeCard : Control
                         {
                             if (Model is FighterCardModel)
                                 road.SwapForCoopGrid();
-                            await BindOriginTask(ToCardPos(road.GetFighterLocation(Location.Plant) - new Vector2(-404.4f, 195.2f)));
+                            await BindOriginTask(ToCardPos(road.GetFighterLocation(Location.Plant)));
                         }
                         break;
 
@@ -1861,17 +1869,17 @@ public partial class NodeCard : Control
                         {
                             if (Model is FighterCardModel)
                                 road.SwapForCoopGrid();
-                            await BindOriginTask(ToCardPos(road.GetFighterLocation(Location.Plant) - new Vector2(-404.4f, 195.2f)));
+                            await BindOriginTask(ToCardPos(road.GetFighterLocation(Location.Plant)));
                         }
                         else if (ctx.TargetType.HasFlag(TargetType.Grids))
                         {
                             if (Model is FighterCardModel && Model.Camp.Plant())
                                 road.SwapForGrid();
-                            await BindOriginTask(ToCardPos(road.GetFighterLocation(Model.Camp.Switch(Location.Plant, Location.Zombie)) - new Vector2(-404.4f, 195.2f)));
+                            await BindOriginTask(ToCardPos(road.GetFighterLocation(Model.Camp.Switch(Location.Plant, Location.Zombie))));
                         }
                         else
                         {
-                            await BindOriginTask(ToCardPos(road.GlobalPosition) - new Vector2(-404.4f, 195.2f));
+                            await BindOriginTask(ToCardPos(road.GlobalPosition));
                         }
                         break;
                 }

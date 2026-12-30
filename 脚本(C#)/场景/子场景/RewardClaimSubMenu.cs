@@ -3,10 +3,7 @@ using Godot;
 using Pack;
 using Play;
 using Rewards;
-using Scene;
 using System;
-using System.Collections.Generic;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace Scene;
@@ -57,10 +54,10 @@ internal partial class RewardClaimSubMenu : SubMenuScene
     {
         var colorRect = GetNode<ColorRect>("背景");
         Tween tween = CreateTween();
-        tween.TweenProperty(colorRect,"modulate",new Color(1,1,1,1),0.2f);
+        tween.TweenProperty(colorRect, "modulate", new Color(1, 1, 1, 1), 0.2f);
         await tween.ToTask();
-        int max = Math.Min(Current.Length,3);
-        for (int i = 0;i<max;i++)
+        int max = Math.Min(Current.Length, 3);
+        for (int i = 0; i < max; i++)
         {
             GetNode<Node2D>($"%奖励{i + 1}").AddChild(RewardManager.GetView(Current[i]));
         }

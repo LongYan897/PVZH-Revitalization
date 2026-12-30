@@ -245,6 +245,7 @@ follow_viewport_enabled = true
 
 [node name="Ammo" type="CanvasLayer" parent="Fighters" unique_id=1230131499]
 layer = 29
+follow_viewport_enabled = true
 
 [node name="FrontDown" type="CanvasLayer" parent="Fighters" unique_id=789388824]
 layer = 31

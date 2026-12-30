@@ -1,7 +1,5 @@
-using System.Threading.Tasks;
 using Battle;
-using Battle.Entity;
-using Play;
+using System.Threading.Tasks;
 
 namespace Card;
 

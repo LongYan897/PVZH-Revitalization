@@ -2,11 +2,12 @@ using Card;
 using Godot;
 using Spine;
 using System;
-using System.Threading.Tasks;
 
 namespace Map;
-public enum LevelPointType{
-	COMMON,
+
+public enum LevelPointType
+{
+    COMMON,
     MINIGAME,
     SPECIAL,
     BOSS,

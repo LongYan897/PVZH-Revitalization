@@ -37,7 +37,7 @@ public partial class Main : Node
     public static Loading Load { get; private set; }
     public static Vector2 GetGlobal<T>(string nodePath) where T : Node
     {
-        if (GenericExtension.Equal<T,Node2D>())
+        if (GenericExtension.Equal<T, Node2D>())
             return (Instance.GetNode<T>(nodePath) as Node2D).GlobalPosition;
         if (GenericExtension.Equal<T, Control>())
             return (Instance.GetNode<T>(nodePath) as Control).GlobalPosition;

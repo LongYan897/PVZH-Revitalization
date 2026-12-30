@@ -286,30 +286,6 @@ z_index = 4040
 position = Vector2(576.6666, 128)
 scale = Vector2(0.8, 0.8)
 
-[node name="卡牌组中心2" type="Marker2D" parent="节点" unique_id=671542422]
-unique_name_in_owner = true
-position = Vector2(80, 140)
-metadata/_edit_lock_ = true
-metadata/_edit_group_ = true
-
-[node name="卡牌组中心" type="Marker2D" parent="节点" unique_id=220082344]
-unique_name_in_owner = true
-position = Vector2(80, 1025)
-metadata/_edit_lock_ = true
-metadata/_edit_group_ = true
-
-[node name="抽卡位置2" type="Marker2D" parent="节点" unique_id=361908283]
-unique_name_in_owner = true
-position = Vector2(360, 420)
-metadata/_edit_lock_ = true
-metadata/_edit_group_ = true
-
-[node name="抽卡位置" type="Marker2D" parent="节点" unique_id=1158534064]
-unique_name_in_owner = true
-position = Vector2(360, 560)
-metadata/_edit_lock_ = true
-metadata/_edit_group_ = true
-
 [node name="CanvasLayer2" type="CanvasLayer" parent="节点" unique_id=1686865514]
 layer = 49
 
@@ -487,6 +463,7 @@ stretch_mode = 5
 
 [node name="投影" type="TextureRect" parent="节点/CanvasLayer2/阶段" unique_id=840892191]
 unique_name_in_owner = true
+visible = false
 self_modulate = Color(1, 1, 1, 0.7019608)
 material = SubResource("ShaderMaterial_y1gsq")
 offset_left = -131.1111
@@ -499,7 +476,6 @@ texture = ExtResource("11_f3g53")
 
 [node name="回合提示" type="Label" parent="节点/CanvasLayer2/阶段/投影" unique_id=939766451]
 unique_name_in_owner = true
-visible = false
 material = SubResource("ShaderMaterial_cu1cr")
 layout_mode = 0
 offset_left = 22.721092
@@ -516,7 +492,6 @@ text = "植物"
 
 [node name="回合提示2" type="Label" parent="节点/CanvasLayer2/阶段/投影" unique_id=584466773]
 unique_name_in_owner = true
-visible = false
 material = SubResource("ShaderMaterial_cu1cr")
 layout_mode = 0
 offset_left = 12.45092
@@ -540,13 +515,21 @@ offset_right = 129.0
 offset_bottom = 159.0
 pivot_offset_ratio = Vector2(0.5, 0.5)
 
-[node name="CardsHost" type="Marker2D" parent="节点/CanvasLayer2" unique_id=441186906]
+[node name="底部" type="Sprite2D" parent="节点/CanvasLayer2" unique_id=1587575397]
 unique_name_in_owner = true
-position = Vector2(728, 594)
+z_index = 12
+position = Vector2(641, 692.99994)
+scale = Vector2(0.75, 0.6)
+texture = ExtResource("7_pqs4j")
 
-[node name="CardsGuest" type="Marker2D" parent="节点/CanvasLayer2" unique_id=1332192921]
+[node name="选卡" parent="节点/CanvasLayer2" unique_id=1621558481 instance=ExtResource("24_s08q1")]
 unique_name_in_owner = true
-position = Vector2(527, 51)
+visible = false
+z_index = 4046
+position = Vector2(425, 0)
+scale = Vector2(0.6, 0.6)
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
 
 [node name="重新选卡" parent="节点/CanvasLayer2" unique_id=2139683625 instance=ExtResource("16_4cdlk")]
 unique_name_in_owner = true
@@ -557,20 +540,15 @@ scale = Vector2(0.6, 0.6)
 metadata/_edit_group_ = true
 metadata/_edit_lock_ = true
 
-[node name="选卡" parent="节点/CanvasLayer2" unique_id=1621558481 instance=ExtResource("24_s08q1")]
+[node name="CardsHost" type="Marker2D" parent="节点" unique_id=441186906]
 unique_name_in_owner = true
-z_index = 4046
-position = Vector2(425, 0)
-scale = Vector2(0.6, 0.6)
-metadata/_edit_lock_ = true
-metadata/_edit_group_ = true
+position = Vector2(298.3333, 834.99994)
+scale = Vector2(1.6666666, 1.6666666)
 
-[node name="底部" type="Sprite2D" parent="节点/CanvasLayer2" unique_id=1587575397]
+[node name="CardsGuest" type="Marker2D" parent="节点" unique_id=1332192921]
 unique_name_in_owner = true
-z_index = 12
-position = Vector2(641, 692.99994)
-scale = Vector2(0.75, 0.6)
-texture = ExtResource("7_pqs4j")
+position = Vector2(-74.99999, -73.33333)
+scale = Vector2(1.6666666, 1.6666666)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="节点" unique_id=1193275412]
 layer = 125
@@ -650,11 +628,15 @@ patch_margin_bottom = 40
 unique_name_in_owner = true
 position = Vector2(360, 500)
 
+[node name="CanvasLayer3" type="CanvasLayer" parent="节点" unique_id=1692042897]
+layer = 49
+follow_viewport_enabled = true
+
 [editable path="节点/道路层"]
 [editable path="节点/费用2/费用特效动画2"]
 [editable path="节点/护盾"]
 [editable path="节点/护盾2"]
 [editable path="节点/CanvasLayer2/费用/费用特效动画"]
 [editable path="节点/CanvasLayer2/阶段/动画"]
-[editable path="节点/CanvasLayer2/重新选卡"]
 [editable path="节点/CanvasLayer2/选卡"]
+[editable path="节点/CanvasLayer2/重新选卡"]
